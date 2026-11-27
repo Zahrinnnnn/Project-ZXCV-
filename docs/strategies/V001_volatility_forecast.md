@@ -50,7 +50,7 @@ If step 1 fails, V001 is rejected and not retuned. The count of versions tried i
 
 ## 7. Limits
 
-- One instrument, one broker, 2026 only (11 months, a strong trend year with price from 3,945 to 5,593). The volatility level moved a lot, which helps scale tests and could also hide a weakness.
+- One instrument, one broker, 2026 only (11 months, a year with a spike to about 5,600 in January and a fall to about 3,430 by November). The volatility level moved a lot, which helps scale tests and could also hide a weakness.
 - Overlapping targets. The day-level t uses one mean per day, not the number of minutes.
 - M1 bars hide the path inside a minute. A tick-based measure would be better, and ticks are only from 2026-11-16.
 - Forecasting volatility does not give a trading edge by itself.

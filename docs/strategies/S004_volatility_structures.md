@@ -11,7 +11,7 @@ The V001 forecast says how far gold will move in the next 10 minutes. It does no
 - **A. Breakout straddle.** Pending orders on both sides of the price, at one forecast move away. The first one filled is the trade. It profits if gold keeps going past the trigger and loses when it whips back.
 - **B. Limit fade.** Limit orders on both sides, at one forecast move away. It buys the dip and sells the rise, and aims at the starting price. It profits if gold oscillates and loses when it trends.
 
-The two are opposite bets. The data so far lean toward B (variance ratio 0.94, 0.96, 0.90 at 5, 15, 60 minutes, S003 continuation negative at all holds) and against A (S002, S003). B has a large tail risk on trending days (2026 price went from 3,945 to 5,593). The test is whether either structure has a positive net payoff after costs.
+The two are opposite bets. The data so far lean toward B (variance ratio 0.94, 0.96, 0.90 at 5, 15, 60 minutes, S003 continuation negative at all holds) and against A (S002, S003). B has a large tail risk on trending days (2026 price spiked to about 5,600 in January and fell to about 3,430 by November). The test is whether either structure has a positive net payoff after costs.
 
 Expected outcome, stated up front: A will probably fail, B might survive step 0 and then the tail risk matters. A fail is a valid result.
 
