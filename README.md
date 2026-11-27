@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-152%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-120%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -38,13 +38,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 | Does volatility regime (`vol_state`) predict what comes next? | ✅ **Works** | Forward volatility ranks low < normal < high < abnormal in both periods |
 | Does a trend regime (`trend_state`) predict trendiness? | ❌ Rejected | Wrong way round out of sample |
 | Does trendiness persist at M5, M15 or H1? | ❌ Rejected | No size passes in both periods |
-| **S001**: fade a big 1-minute move | ❌ **Rejected at step 0**, three versions | Bounce of about **$0.05** after drops, but t = 0.35. The bar was $0.05 (spread only) and $0.15 with slippage |
-| **S002**: break out of a quiet range | ❌ **Rejected at step 0** | Best $0.048 at 15 minutes (t 1.94) against a **$0.15** bar and the placebo |
 | **V001**: forecast the size of the next 5, 10, 30 minutes of movement | ✅ **Passed** research and validation | R-squared 0.37 to 0.52, beats persistence at every horizon. Size only, not direction |
-| **S008**: daily momentum, 20 / 60 / 120 days, 2018 to 2022 | ❌ **Rejected at research** (not enough data to tell) | Positive net but t at most 1.46 against 2.1. The 60-day lookback is closest |
-| **S007**: random-walk strategies (benchmark, variance-ratio trader) | ❌ **Rejected at step 0** | Trader -$0.13 per trade. A call must be right about 55% of the time to pay cost |
-| **S004**: volatility-driven orders (breakout straddle and limit fade) | ❌ **Rejected at step 0**, both | Net -$0.98 and -$0.45 per trade. The fade loses about one cost, so before cost it is zero |
-| **S003**: follow a big 5-minute move, all sessions | ❌ **Rejected at step 0** | Continuation -$0.08 to -$0.24 against a **$0.47** bar. Big moves leaned to reverse |
 | When is trading cheapest? | 📍 London and New York overlap | Spread is the smallest share of movement there |
 
 ### 🩸 The cost problem
@@ -141,7 +135,6 @@ New session or new laptop? Read `docs/HANDOVER.md` first. The database is not in
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
 | `python scripts/cost_profile.py` | Spread by New York hour for the research and validation periods, compared with typical 5-minute moves. Writes CSV to `reports/`. |
 | `python scripts/feature_report.py` | Builds bar features on the research and validation data, runs the future-data test and prints a summary. |
-| `python scripts/shape_study.py` | S001 step 0 on the research period: price change after big 1-minute moves, before costs. Writes a record to `results/`. |
 | `python scripts/horizon_report.py` | Does trendiness persist at M5, M15, H1? Writes a record to `results/`: code commit, data fingerprint, parameters, results. |
 | `python scripts/regime_report.py` | Sessions and baseline regimes: future-data test, what the next 60 minutes did per label, label length, cost by session. |
 | `python scripts/session_report.py` | Spread against movement by session, big-range days and the first-Friday data window. Writes a record to `results/`. |

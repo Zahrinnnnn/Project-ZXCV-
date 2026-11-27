@@ -302,22 +302,9 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
-### S008 daily time-series momentum: rejected at research step 0 (2026-11-27)
 
-`docs/strategies/S008_daily_momentum.md`. Daily bars from 2017 (dataset 5), 3 lookbacks, volatility-targeted. All three positive net but monthly t at most 1.46 against a bar of 2.1. The 60-day lookback is the closest (Sharpe 0.60 against 0.54 always-long, placebo p 0.009). Validation not run, as specified. Seventh rejected idea, and the first with a positive but under-bar result. Record `results/2026-11-27_s008_daily_momentum.json`.
 
-### S007 random-walk strategies: R2 rejected at step 0 (2026-11-27)
 
-`docs/strategies/S007_random_walk_strategies.md`. R1 random-side benchmark: net -0.39 per trade, about one cost, so the simulator is unbiased. R2 variance-ratio trader: -0.13 per trade (t -0.2), halves flip sign, rejected. R3 break-even table: a 10-minute direction call must be right about 55% of the time to pay a typical $0.47 cost. Sixth rejected idea. Record `results/2026-11-27_s007_random_walk_strategies.json`.
-
-### S005 Monte Carlo random-walk null: spec written, waiting for approval (2026-11-27)
-
-`docs/strategies/S005_monte_carlo_null.md`. Runs the unchanged S004 step 0 pipeline on simulated random-walk bars, to measure how often the procedure passes by chance and to check the simulator and cost model for bias. Not a strategy. Plots need `matplotlib` (dev-new-dependency, user's yes). Model 2 (volatility-clustered) later.
-
-### S004 volatility-driven order structures: both rejected at step 0 (2026-11-27)
-
-Spec `docs/strategies/S004_volatility_structures.md`, approved by the user ("run both"). Test span Feb to June 2026, about 5,000 filled trades each, V001 forecast refitted monthly.
-A breakout straddle: -$0.98 per trade (t -4.6) conservative, -$0.39 optimistic. B limit fade: -$0.45 (t -2.7) conservative, -$0.43 optimistic. B's loss is about one round-trip cost, so before cost it is close to zero. The forecast beats plain volatility by only $0.02 to $0.03. Every session negative. Record `results/2026-11-27_s004_volatility_structures_step0.json`. Fourth rejected idea. Not retuned.
 
 ### V001 volatility forecast: passed (2026-11-27)
 
@@ -335,13 +322,6 @@ Direction: returns are close to a random walk. Lag-1 autocorrelation within abou
 Volatility is the predictable part: kurtosis 42.7, the biggest 1% of minutes make 37% of variance, volatility memory 0.39 at lag 1 and 0.26 at lag 60, today's range correlates 0.49 with yesterday's, and after the most active 10% of 10-minute spells the next 10 minutes move 2.5 times the average. The day's high and low often fall at UTC 23 to 0, partly an artefact of cutting the day at UTC midnight.
 Reading: size and timing are predictable, direction is not. Nothing here is a strategy.
 
-### S003 momentum after a large 5-minute move, all sessions: rejected at step 0 (2026-11-27)
-
-Spec `docs/strategies/S003_session_momentum.md`, approved by the user, research period 2026-01-01 to 2026-06-30. Continuation before cost
--$0.081 (t -1.67), -$0.185 (t -0.73), -$0.238 (t -1.26) at 3, 5, 10 minutes, against a $0.47 bar and an average adaptive cost of $0.53.
-Negative at every hold, so large moves leaned to reverse, most in New York and the overlap. Not significant. All sessions below own cost
-except Tokyo at 10 minutes (one cell, not a finding). Record `results/2026-11-27_s003_momentum_step0.json`. Not retuned. Third rejected idea.
-Under the stop rule, no new idea without the user's say.
 
 ### 2026 only, lock removed (2026-11-27, user decision)
 
@@ -384,6 +364,8 @@ Results on live data (research and validation only, same pass bars computed from
   gate's spread logic has little to react to. Rejections are on pre-declared bars, not retuned.
 
 ### Phase 3: Backtesting and first strategy
+
+> 2026-11-27: the strategy specs, code and result records for S001 to S008 were deleted at the user's request. All were rejected. The text below is the history of those tests, and the files it names are in git up to commit `7b4d0ba`. Only V001 (volatility forecast) remains.
 
 **Status:** Started 2026-11-27. Phase 2 is closed except tick features (not
 possible yet) and charts. Strategy specification

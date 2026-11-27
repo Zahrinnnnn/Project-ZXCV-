@@ -1,5 +1,7 @@
 # Handover: Project ZXCV (2026-11-27)
 
+> 2026-11-27: S001 to S008 (specs, code, tests, records) were deleted at the user's request. All were rejected. They are in git history up to commit `7b4d0ba`, and the decisions log in `.claude/CLAUDE.md` keeps what each found. Only V001 remains. References to them below are history.
+
 Read this first in a new Claude Code session, then `.claude/CLAUDE.md` (project rules, mandatory skills,
 decisions log) and `docs/ROADMAP.md` (phase status and every result). This file is the short version.
 
@@ -21,7 +23,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 | 3 Backtest and first strategy | Started. S001 rejected at step 0. Backtester not built (not justified yet) |
 | 4 to 7 | Not started |
 
-152 tests pass (`python -m pytest -q`).
+120 tests pass (`python -m pytest -q`).
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
@@ -63,7 +65,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 2. `git clone https://github.com/Zahrinnnnn/Project-ZXCV-.git`, then `python -m pip install -e ".[dev]"`.
 3. Copy `.env.example` to `.env`. Set `ZXCV_DB_PATH` to a folder outside OneDrive (for example `C:\ZXCV-data\hfm.db`), plus `ZXCV_MT5_PATH` and `ZXCV_MT5_SYMBOL=XAUUSDc`.
    Leave login and server empty unless you want the account check on. Never commit `.env`.
-4. `python -m pytest -q` should pass (152 tests, no terminal needed).
+4. `python -m pytest -q` should pass (120 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
 6. Rebuild the data. The database is NOT in git. Set "Max bars in chart" to Unlimited in the HFM terminal, restart it and scroll back on an XAUUSDc M1 chart, then run
    `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about 322,000 bars, 2026 only, since `data_start` is 2026-01-01).
