@@ -71,9 +71,12 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/main.py` | Safe entry point, research mode |
 | `src/zxcv/broker/mt5_inspect.py` | Read-only MT5 inspection. No order calls |
 | `scripts/inspect_mt5.py` | Runs the inspection and prints a report |
-| `tests/` | 30 tests. Fake MT5, no real terminal |
+| `src/zxcv/core/clock.py` | The only place broker time becomes UTC or Malaysia time |
+| `src/zxcv/data/` | `storage.py` (the one database module), `validation.py`, `historical.py`, `collector.py`, `report.py` |
+| `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py` | Collect bars and ticks, watch live quotes, print the quality report |
+| `tests/` | 52 tests. Fake MT5, no real terminal |
 
-Phase 0 is built and awaiting review. Nothing past Phase 0 exists.
+Phase 0 is pushed. Phase 1 is built and awaiting review. Nothing past Phase 1 exists.
 
 ### Commands
 
@@ -83,6 +86,9 @@ Phase 0 is built and awaiting review. Nothing past Phase 0 exists.
 | `python -m pytest -q` | Tests |
 | `python -m zxcv.main` | Start in research mode |
 | `python scripts/inspect_mt5.py` | Read-only MT5 report. Exit 0 means all checks passed |
+| `python scripts/collect_history.py` | Store bars and ticks in `data/zxcv.db` |
+| `python scripts/monitor_quotes.py --seconds 60` | Store live quote changes |
+| `python scripts/validate_data.py` | Quality report. Exit 0 only if all datasets are ok |
 
 No linter is set up yet.
 
@@ -91,5 +97,7 @@ No linter is set up yet.
 | Date | Decision | Why |
 |------|----------|-----|
 | 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
+| 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |
+| 2026-11-27 | Storage is SQLite (`data/zxcv.db`, not committed). Added `tzdata` to dependencies | SQLite is in the standard library. Windows has no time zone database of its own, and `tzdata` was already installed |
 | 2026-11-27 | Phase 0 built: config, logging, safe entry point, read-only MT5 inspection, 30 tests | PRD section 20 first task |
 | 2026-11-27 | Project folder created with the PRD v0.1 and the nine `dev-*` skills. Skills are mandatory (see top of this file) | Same working rules as earlier projects, written to work for any project |

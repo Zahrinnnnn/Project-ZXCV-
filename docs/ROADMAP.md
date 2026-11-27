@@ -32,12 +32,42 @@ Phase 5. Broker choice is still open (PRD section 19).
 
 ### Phase 1: Data Engine
 
-Deliverables: - Historical bar downloader. - Available tick-data
-collector. - Live quote monitor. - Data validation. - Persistent
-storage. - Data export and inspection utilities.
+**Status:** Built 2026-11-27, not yet committed. Awaiting your review.
+
+Deliverables:
+
+- [x] Historical bar downloader (`scripts/collect_history.py`). Skips the
+  still-forming bar.
+- [x] Available tick-data collector (same script).
+- [x] Live quote monitor (`scripts/monitor_quotes.py`), counts stale stretches.
+- [x] Data validation (`validation.py`): order, duplicates, crossed quotes,
+  gaps.
+- [x] Persistent storage (SQLite, `data/zxcv.db`, ignored by git).
+- [x] Data inspection utility (`scripts/validate_data.py`). Not done: export
+  to CSV.
+- [x] Time zone policy: raw broker time kept, converted to UTC through
+  `Europe/Athens` (broker summer time), shown in Malaysia time.
 
 **Exit criteria:** Data can be collected, stored, reloaded, validated,
 and audited with timestamps and source metadata.
+
+**Result 2026-11-27:** Met on the demo account (52 tests pass). Real run:
+1000 M1 bars, 10,989 ticks (1 hour), 43 live quotes in 20 seconds, all
+validated with no problems and the timezone check passed. Tick spread over
+that one hour: 38 to 89 points, mean 52.4 (about $0.52). The bars have one
+gap of 212 missing bars (3.5 hours), cause not checked.
+
+**Open items:** Check the 3.5 hour bar gap. Timezone is verified for today
+only. The 2026 weekly open pattern fits `Europe/Athens` (broker clock moves
+with European summer time, the market moves with US summer time), but ticks
+across a clock change are not yet tested. The repeated hour when summer time
+ends is mapped to its first pass.
+
+**Market open in Malaysia time (measured from 2026 H1 bars):** the week
+reopens Monday 07:00 while the US is on winter time, and Monday 06:00 while
+the US is on summer time. For about three weeks each in March and
+October the Europe and US clock changes do not line up, and the open moves
+by one hour in broker time.
 
 ### Phase 2: Research foundation
 

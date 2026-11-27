@@ -5,6 +5,7 @@ import os
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dotenv import load_dotenv
 
@@ -24,6 +25,18 @@ class Config:
     log_level: str
     expected_login: int | None
     expected_server: str | None
+    db_path: Path = ROOT / "data" / "zxcv.db"
+    broker_timezone: str = "Europe/Athens"
+    display_timezone: str = "Asia/Kuala_Lumpur"
+
+
+def _zone_name(raw: dict, key: str, default: str) -> str:
+    name = raw.get(key, default)
+    try:
+        ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError, TypeError):
+        raise ConfigError(f"{key} {name!r} is not a valid IANA time zone name") from None
+    return name
 
 
 def load_config(path: Path | None = None, env_file: Path | None = None) -> Config:
@@ -48,6 +61,12 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
     if log_level not in logging.getLevelNamesMapping():
         raise ConfigError(f"log_level {log_level!r} is not a valid level")
 
+    db_text = raw.get("db_path", "data/zxcv.db")
+    if not isinstance(db_text, str) or not db_text.strip():
+        raise ConfigError("db_path must be a non-empty string")
+    broker_timezone = _zone_name(raw, "broker_timezone", "Europe/Athens")
+    display_timezone = _zone_name(raw, "display_timezone", "Asia/Kuala_Lumpur")
+
     if env_file.is_file():
         load_dotenv(env_file, override=False)
     login_text = os.environ.get("ZXCV_MT5_LOGIN", "").strip()
@@ -57,4 +76,5 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
         raise ConfigError("ZXCV_MT5_LOGIN must be a whole number") from None
     expected_server = os.environ.get("ZXCV_MT5_SERVER", "").strip() or None
 
-    return Config(mode, symbol.strip(), log_level, expected_login, expected_server)
+    return Config(mode, symbol.strip(), log_level, expected_login, expected_server,
+                  ROOT / db_text, broker_timezone, display_timezone)

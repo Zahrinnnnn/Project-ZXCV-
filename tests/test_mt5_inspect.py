@@ -1,42 +1,8 @@
 from types import SimpleNamespace as NS
 
+from fake_mt5 import FakeMt5
 from zxcv.broker.mt5_inspect import inspect_mt5, resolve_symbol
 from zxcv.core.config import Config
-
-
-class FakeMt5:
-    """Stands in for the MetaTrader5 module. Any call not defined here fails the test."""
-
-    def __init__(self, init_ok=True, login=111222, server="Demo-1", symbols=("XAUUSD",),
-                 tick=NS(bid=2000.0, ask=2000.3, time=1_700_000_000), connected=True):
-        self.init_ok, self.login, self.server = init_ok, login, server
-        self.symbols, self.tick, self.connected = symbols, tick, connected
-        self.closed = False
-
-    def initialize(self):
-        return self.init_ok
-
-    def last_error(self):
-        return (-10003, "IPC initialize failed")
-
-    def shutdown(self):
-        self.closed = True
-
-    def terminal_info(self):
-        return NS(name="MT5", company="Broker", connected=self.connected, trade_allowed=False)
-
-    def account_info(self):
-        return NS(login=self.login, server=self.server, currency="USD", leverage=100,
-                  trade_allowed=True, trade_mode=0)
-
-    def symbol_info(self, name):
-        return NS(name=name, visible=True, digits=2, point=0.01) if name in self.symbols else None
-
-    def symbols_get(self, group):
-        return tuple(NS(name=s) for s in self.symbols)
-
-    def symbol_info_tick(self, name):
-        return self.tick
 
 
 def cfg(login=None, server=None):

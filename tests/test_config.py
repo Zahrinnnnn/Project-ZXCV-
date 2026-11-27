@@ -29,7 +29,14 @@ def test_defaults_to_research_mode(tmp_path):
 
 
 def test_repo_config_loads_in_research_mode():
-    assert load_config().mode == "research"
+    cfg = load_config()
+    assert cfg.mode == "research"
+    assert (cfg.broker_timezone, cfg.display_timezone) == ("Europe/Athens", "Asia/Kuala_Lumpur")
+
+
+def test_unknown_time_zone_is_refused(tmp_path):
+    with pytest.raises(ConfigError, match="broker_timezone"):
+        load(tmp_path, 'symbol = "XAUUSD"\nbroker_timezone = "Mars/Base"\n')
 
 
 @pytest.mark.parametrize("mode", ["live", "demo", "LIVE", ""])
