@@ -7,6 +7,7 @@ from zxcv.core.config import ConfigError, load_config
 def clean_env(monkeypatch):
     monkeypatch.delenv("ZXCV_MT5_LOGIN", raising=False)
     monkeypatch.delenv("ZXCV_MT5_SERVER", raising=False)
+    monkeypatch.delenv("ZXCV_DB_PATH", raising=False)
 
 
 def write(tmp_path, text):
@@ -32,6 +33,28 @@ def test_repo_config_loads_in_research_mode():
     cfg = load_config()
     assert cfg.mode == "research"
     assert (cfg.broker_timezone, cfg.display_timezone) == ("Europe/Athens", "Asia/Kuala_Lumpur")
+
+
+def test_env_moves_the_database(tmp_path, monkeypatch):
+    cfg = load(tmp_path, 'symbol = "XAUUSD"\n', "ZXCV_DB_PATH=D:\\elsewhere\\x.db\n")
+    monkeypatch.delenv("ZXCV_DB_PATH")  # load_config put it in the real environment
+    assert str(cfg.db_path) == "D:\\elsewhere\\x.db"
+
+
+def test_repo_config_has_the_chosen_periods():
+    from datetime import date
+    cfg = load_config()
+    assert (cfg.data_start, cfg.research_end, cfg.validation_end) == (
+        date(2024, 1, 1), date(2025, 6, 30), date(2026, 3, 31))
+
+
+@pytest.mark.parametrize("text", [
+    'data_start = "2025-01-01"\nresearch_end = "2024-06-30"\n',  # out of order
+    'research_end = "June"\n',
+])
+def test_bad_period_dates_are_refused(tmp_path, text):
+    with pytest.raises(ConfigError):
+        load(tmp_path, 'symbol = "XAUUSD"\n' + text)
 
 
 def test_unknown_time_zone_is_refused(tmp_path):

@@ -2,8 +2,8 @@
 
 ## Product Requirements Document (PRD) and Technical Blueprint
 
-**Document status:** Initial specification\
-**Version:** 0.1\
+**Document status:** Living specification. Implementation in progress: Phase 0 and Phase 1 built (see section 5.1 and `ROADMAP.md`)\
+**Version:** 0.2 (2026-11-27, see document history at the end)\
 **Project type:** Retail quantitative trading system\
 **Primary instrument:** XAUUSD (Gold)\
 **Core stack:** Python + MetaTrader 5 (MT5)\
@@ -149,6 +149,21 @@ strategies using a retail broker and MT5.
 The system should be organized into eight logical engines. They may run
 as modules or services; they do not need to be eight separate
 applications or processes.
+
+### 5.1 Build status (2026-11-27)
+
+| # | Engine | Status | What exists, what is missing |
+|---|--------|--------|------------------------------|
+| 1 | Data | **Built** (Phases 0 and 1), tested on a demo account | Read-only MT5 connection, account and symbol checks, symbol suffix lookup (`XAUUSD.c`), closed bars, ticks, live quote monitor, validation (order, duplicates, crossed quotes, gaps, stale stretches), SQLite storage with broker, server, symbol and time zone on every dataset. Missing: CSV export |
+| 2 | Market Microstructure | Not started | Only spread statistics in the data report. Features come in Phase 2 |
+| 3 | Market Regime | Not started | Phase 2 |
+| 4 | Signal | Not started | Phase 3 |
+| 5 | Risk | Not started | Only the mode guard exists: live and demo modes are refused at startup. Risk engine is Phase 4 |
+| 6 | Execution | Not started | No order code exists. A test fails if any order call appears in the source. Phase 5 |
+| 7 | Trade Management | Not started | Phase 5 |
+| 8 | Research & Intelligence | Not started | Only the research, validation and locked final-test periods are defined (`config/app.toml`, `core/splits.py`). Phase 2 and 3 |
+
+Supporting code that is built: configuration loading and validation, JSON logging with secrets and the account number masked, the time rules (`core/clock.py`), the safe entry point, and the read-only inspection scripts.
 
 ### Engine 1: Data Engine
 
@@ -435,6 +450,8 @@ default.
 
 ## 8. Proposed Technology Stack
 
+**Decided so far (2026-11-27):** TOML config (standard library, no YAML), SQLite, `MetaTrader5`, `python-dotenv`, `tzdata` (Windows has no time zone database), `pytest`. Approved for Phase 2: `pandas`, `numpy`. Not yet approved: SciPy, statsmodels, scikit-learn, plotting packages.
+
 Keep the initial stack simple. Add dependencies only when they solve a
 demonstrated need.
 
@@ -509,6 +526,26 @@ correctly interpreted.
 
 Store original timestamps and clearly document timezone conversions.
 Never assume the broker's server timezone equals Malaysia time or UTC.
+
+### Time zone policy (decided 2026-11-27)
+
+- The raw broker server time is stored exactly as MT5 reports it. It is never overwritten.
+- Reports convert it to UTC through the broker's real zone, `Europe/Athens` (UTC+2 in winter, UTC+3 in summer). This was checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly to Sunday 18:00 New York time, so the mapping holds through every clock change.
+- Each collection run also compares the zone with a live tick and records the result (`tz_verified`). A closed market gives "not verified", which is a warning, not an error.
+- Times are shown to the user in Malaysia time (`Asia/Kuala_Lumpur`, UTC+8, no summer time).
+- Sessions (Tokyo, London, New York) will be defined in each city's local time so summer time is handled. The gold market reopens Monday 07:00 Malaysia time while the US is on winter time, and 06:00 while it is on summer time.
+
+### Research periods (decided 2026-11-27)
+
+Only data from 2024-01-01 is used. Periods are UTC dates in `config/app.toml`:
+
+| Period | Dates | Use |
+|--------|-------|-----|
+| Research | 2024-01-01 to 2025-06-30 | Feature and strategy development |
+| Validation | 2025-07-01 to 2026-03-31 | Checking choices made in research |
+| Final test | 2026-04-01 onward | Locked. Not looked at until Phase 3 and a human decision |
+
+Ticks are kept for the last 14 days only, so tick-based features are exploratory, not evidence.
 
 ### Data retention
 
@@ -681,11 +718,13 @@ session, and regime. - Operational errors.
 
 ## 15. Development Roadmap
 
-Moved to [ROADMAP.md](ROADMAP.md).
+Moved to [ROADMAP.md](ROADMAP.md). Status 2026-11-27: Phase 0 and Phase 1 are built. Phase 2 is next, after review.
 
 ------------------------------------------------------------------------
 
 ## 16. Suggested Repository Structure
+
+*This was the plan. The real layout so far is `src/zxcv/core`, `broker`, `data`, plus `config/`, `scripts/` and `tests/`, listed in `.claude/CLAUDE.md`. The `engines/`, `strategies/`, `backtesting/`, `reporting/` and `safety/` folders do not exist yet.*
 
 Start with a clean modular monolith. Avoid premature microservices.
 
@@ -819,6 +858,25 @@ MVP must be able to:
 
 No automated live order placement is required for the MVP.
 
+**MVP status (2026-11-27):** 12 of 14 met, 2 partly.
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Research mode by default | Met |
+| 2 | Config without exposing secrets | Met |
+| 3 | Connect to one MT5 terminal | Met |
+| 4 | Verify account and server | Met in code. Not yet active: `.env` has no login or server set |
+| 5 | Find the XAUUSD symbol with suffix | Met (`XAUUSD.c`) |
+| 6 | Read bid and ask | Met |
+| 7 | Retrieve bars and ticks | Met |
+| 8 | Persist with timestamps and broker metadata | Met |
+| 9 | Detect stale quotes, missing data, malformed rows | Met |
+| 10 | Spread, returns, volatility, tick-frequency features | Partly: spread only. The rest is Phase 2 |
+| 11 | Data-quality and collection report | Met |
+| 12 | Disconnect cleanly | Met |
+| 13 | Unit tests for validation and risk primitives | Partly: validation is tested. Risk primitives are Phase 4 |
+| 14 | Research mode cannot place live orders | Met: no order code exists, a test checks it, and live mode is refused at startup |
+
 ------------------------------------------------------------------------
 
 ## 18. Key Risks and Mitigations
@@ -862,6 +920,23 @@ No automated live order placement is required for the MVP.
 ------------------------------------------------------------------------
 
 ## 19. Decisions Still to Be Confirmed
+
+**Status 2026-11-27:**
+
+| Decision | Status |
+|----------|--------|
+| Initial broker | Open. Development uses a JustMarkets demo account (`JustMarkets-Demo6`). HFM or JustMarkets for live is still to be chosen |
+| Broker legal entity and account type | Open for live. The demo account is a cent account |
+| MT5 terminal environment | Decided: local Windows 11 machine, terminal installed and logged in |
+| Exact XAUUSD symbol name | Decided for the demo account: `XAUUSD.c`. Re-check on any other account |
+| Account currency | Demo account is `USC` (US cents). The live account may differ. Sizing code must read it from the broker |
+| Initial risk limits | Open. Needed before Phase 4 |
+| Sessions and time zone policy | Time zone decided (see section 9). Preferred sessions open: plan is Tokyo, London and New York in local city time |
+| Holding horizon and trade frequency | Open |
+| Data storage | Decided: SQLite, kept outside OneDrive |
+| Dashboard in MVP | Open. Not needed so far |
+
+The original list follows.
 
 Do not silently invent these values. Ask the user when a decision is
 needed.
@@ -917,7 +992,7 @@ document as the product and architecture baseline.
     ask rather than guessing.
 17. Never expose credentials in source code, logs, examples, or commits.
 
-### First task: Phase 0 only
+### First task: Phase 0 only (done 2026-11-27)
 
 Begin with the following:
 
@@ -960,3 +1035,12 @@ market conditions are unsuitable, risk limits are reached, or no
 validated opportunity exists.
 
 A robust no-trade decision is a successful system decision.
+
+------------------------------------------------------------------------
+
+## Document history
+
+| Version | Date | Change |
+|---------|------|--------|
+| 0.1 | 2026-11-27 | Initial specification |
+| 0.2 | 2026-11-27 | Added build status per engine (5.1), time zone policy and research periods (section 9), decided technology (section 8), MVP status (section 17) and decision status (section 19). Roadmap moved to `ROADMAP.md`. Repository structure marked as a plan |

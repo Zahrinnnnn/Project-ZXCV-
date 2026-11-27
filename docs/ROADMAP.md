@@ -32,44 +32,78 @@ Phase 5. Broker choice is still open (PRD section 19).
 
 ### Phase 1: Data Engine
 
-**Status:** Built 2026-11-27, not yet committed. Awaiting your review.
+**Status:** Built and pushed 2026-11-27 (commit 5d52730). Extended the same day:
+bars by date (`--since`), research periods, history checks. Awaiting your review.
 
 Deliverables:
 
 - [x] Historical bar downloader (`scripts/collect_history.py`). Skips the
-  still-forming bar.
+  still-forming bar. `--since config` fetches everything from `data_start`.
 - [x] Available tick-data collector (same script).
 - [x] Live quote monitor (`scripts/monitor_quotes.py`), counts stale stretches.
 - [x] Data validation (`validation.py`): order, duplicates, crossed quotes,
   gaps.
-- [x] Persistent storage (SQLite, `data/zxcv.db`, ignored by git).
-- [x] Data inspection utility (`scripts/validate_data.py`). Not done: export
-  to CSV.
+- [x] Persistent storage (SQLite). The database lives outside OneDrive at
+  `C:\ZXCV-data\zxcv.db`, set by `ZXCV_DB_PATH` in `.env`. Not committed.
+- [x] Data inspection utilities (`scripts/validate_data.py`,
+  `scripts/check_history.py`). Not done: export to CSV.
 - [x] Time zone policy: raw broker time kept, converted to UTC through
   `Europe/Athens` (broker summer time), shown in Malaysia time.
+- [x] Research periods in `config/app.toml`: research 2024-01-01 to
+  2025-06-30, validation 2025-07-01 to 2026-03-31, final test from 2026-04-01.
+  The final test stays locked until Phase 3. Data before 2024 is not used.
 
 **Exit criteria:** Data can be collected, stored, reloaded, validated,
 and audited with timestamps and source metadata.
 
-**Result 2026-11-27:** Met on the demo account (52 tests pass). Real run:
-1000 M1 bars, 10,989 ticks (1 hour), 43 live quotes in 20 seconds, all
-validated with no problems and the timezone check passed. Tick spread over
-that one hour: 38 to 89 points, mean 52.4 (about $0.52). The bars have one
-gap of 212 missing bars (3.5 hours), cause not checked.
+**Result 2026-11-27:** Met on the demo account (58 tests pass). Stored
+1,029,497 M1 bars (2024-01-01 to 2026-11-27) and 2,679,670 ticks (last 14
+days, 2026-11-13 to 2026-11-27) in 60 seconds. Database 223 MB. Both validated
+with no problems.
 
-**Open items:** Check the 3.5 hour bar gap. Timezone is verified for today
-only. The 2026 weekly open pattern fits `Europe/Athens` (broker clock moves
-with European summer time, the market moves with US summer time), but ticks
-across a clock change are not yet tested. The repeated hour when summer time
-ends is mapped to its first pass.
+- Bar gaps: 973 gaps, 497,411 missing bars. These are closures, not data
+  loss. Weekly reopens: 148. Other gaps over 2 hours: 3.5 hours on the
+  evening after most US holidays (about 02:30 Malaysia time), 3.8 hours twice
+  in early 2024 and 2025, 25 to 28 hours at Christmas and New Year, and 73 to
+  74 hours at Good Friday. Cause of the 3.5 hour gaps was matched by date to
+  US holidays, not confirmed with the broker.
+- Time zone: 147 of 148 weekly reopens convert to Sunday 18:00 New York
+  time exactly. So `Europe/Athens` is right across every clock change from
+  2024 to 2026, including the weeks when the US and Europe are out of step.
+  The exception is 2025-10-26 (the day the broker clock changed): the reopen
+  came 1 hour late, cause not checked. In the same week and in late October
+  2026 the daily break was about 2.1 hours instead of the usual 1.
+- Ticks: spread 4 to 535 points, mean 46.9 (about $0.47). 6 duplicate ticks
+  and 10 gaps over 5 minutes (market closures).
 
-**Market open in Malaysia time (measured from 2026 H1 bars):** the week
-reopens Monday 07:00 while the US is on winter time, and Monday 06:00 while
-the US is on summer time. For about three weeks each in March and
-October the Europe and US clock changes do not line up, and the open moves
-by one hour in broker time.
+**Open items:** The repeated hour when summer time ends is mapped to its
+first pass. Ticks exist for 14 days only, so tick features are exploratory.
+
+**Market open in Malaysia time:** the week reopens Monday 07:00 while the US
+is on winter time, and Monday 06:00 while the US is on summer time. For about
+three weeks each in March and October the Europe and US clock changes do not
+line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
+
+**Status:** Not started. Starts after you review Phase 1.
+
+Plan (refined 2026-11-27):
+
+1. Cost profile first: spread by hour of day and by session. It decides what
+   edge could survive.
+2. Feature library on bars first (research period only). Tick features are
+   exploratory because there are only 14 days of ticks.
+3. Leakage test for every feature: the value at time T computed on data up
+   to T must equal the value computed on the full data.
+4. Sessions (Tokyo, London, New York) defined in each city's local time, so
+   summer time is handled. Flag the daily break and weekly open as no-trade.
+5. Simple, explainable regime baseline: volatility percentile plus a trend
+   strength measure, with an "unknown" state.
+6. Reports as text and CSV. Charts and notebooks wait for a yes to a plotting
+   package.
+7. Needs `pandas` and `numpy` declared as dependencies (approved, both already
+   installed).
 
 Deliverables: - Feature calculation library. - Market microstructure
 feature set. - Regime classification baseline. - Data visualization. -

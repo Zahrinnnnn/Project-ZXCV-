@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 # shortcut: path hack instead of installing the package, switch to `pip install -e .` once scripts multiply
@@ -20,6 +20,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timeframe", default="M1", help="M1 M5 M15 M30 H1 H4 D1")
     parser.add_argument("--bars", type=int, default=1000, help="closed bars to fetch, 0 to skip")
+    parser.add_argument("--since", help="fetch all closed bars from this date (YYYY-MM-DD), or 'config' "
+                        "for data_start in app.toml. Overrides --bars.")
     parser.add_argument("--tick-hours", type=float, default=1, help="hours of ticks, 0 to skip")
     args = parser.parse_args()
     try:
@@ -32,8 +34,10 @@ def main() -> int:
     try:
         with Storage(cfg.db_path) as store, session(mt5, cfg, now) as source:
             ids = []
-            if args.bars > 0:
-                ids.append(collect_bars(mt5, source, store, args.timeframe, args.bars, now))
+            since = cfg.data_start if args.since == "config" else (
+                date.fromisoformat(args.since) if args.since else None)
+            if since is not None or args.bars > 0:
+                ids.append(collect_bars(mt5, source, store, args.timeframe, args.bars, now, since))
             if args.tick_hours > 0:
                 ids.append(collect_ticks(mt5, source, store, args.tick_hours, now))
             for dataset_id in ids:

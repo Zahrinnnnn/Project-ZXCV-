@@ -23,7 +23,8 @@ copy .env.example .env
 |---------|--------------|
 | `python -m zxcv.main` | Starts the app in research mode. Places no orders. |
 | `python scripts/inspect_mt5.py` | Reads terminal, account and XAUUSD symbol info and prints a report. Exit code 0 means every check passed. |
-| `python scripts/collect_history.py --timeframe M1 --bars 1000 --tick-hours 1` | Stores closed bars and recent ticks in `data/zxcv.db`. `0` skips either part. |
+| `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 336` | Stores closed bars from `data_start` and 14 days of ticks. Use `--bars 1000` for the latest bars instead. `0` skips either part. |
+| `python scripts/check_history.py` | Lists unusual bar gaps and checks the weekly reopen against the broker time zone. |
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
@@ -35,7 +36,8 @@ Raw rows keep the broker's own server time, exactly as MT5 reports it. Reports c
 ## Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
-- `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`. Never commit this file.
+- `config/app.toml` also holds the research periods: research 2024-01-01 to 2025-06-30, validation to 2026-03-31, final test after that. The final test is locked until Phase 3. Nothing before `data_start` is used.
+- `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## What the inspection script does and does not do
 

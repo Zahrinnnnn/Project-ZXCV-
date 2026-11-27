@@ -4,6 +4,12 @@ symbol = "XAUUSD"   # canonical name. The broker suffix is resolved when inspect
 log_level = "INFO"
 db_path = "data/zxcv.db"
 
+# Research periods, UTC dates. Nothing before data_start is used. The final test period
+# (after validation_end) stays locked until Phase 3. Chosen 2026-11-27 for 2024 onward data.
+data_start = "2024-01-01"
+research_end = "2025-06-30"
+validation_end = "2026-03-31"
+
 # Broker server clock. Measured 2026-11-27: UTC+2 now, and the weekly market open stays
 # at 01:00 server time all year except a few weeks in March and October. That fits
 # Europe/Athens (UTC+2 winter, UTC+3 summer). Each run re-checks this against a live tick.

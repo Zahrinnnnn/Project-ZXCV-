@@ -73,8 +73,9 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/inspect_mt5.py` | Runs the inspection and prints a report |
 | `src/zxcv/core/clock.py` | The only place broker time becomes UTC or Malaysia time |
 | `src/zxcv/data/` | `storage.py` (the one database module), `validation.py`, `historical.py`, `collector.py`, `report.py` |
-| `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py` | Collect bars and ticks, watch live quotes, print the quality report |
-| `tests/` | 52 tests. Fake MT5, no real terminal |
+| `src/zxcv/core/splits.py` | Which research period a time falls in (research, validation, locked test) |
+| `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
+| `tests/` | 58 tests. Fake MT5, no real terminal |
 
 Phase 0 is pushed. Phase 1 is built and awaiting review. Nothing past Phase 1 exists.
 
@@ -98,6 +99,9 @@ No linter is set up yet.
 |------|----------|-----|
 | 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
 | 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |
+| 2026-11-27 | Only data from 2024-01-01 is used. Periods: research to 2025-06-30, validation to 2026-03-31, final test after, locked until Phase 3. Database moved out of OneDrive via `ZXCV_DB_PATH` | User chose 2024 to 2026. The PRD requires separate research, validation and final test data. A synced folder would re-upload a 200 MB file on every write |
+| 2026-11-27 | Broker zone `Europe/Athens` confirmed on 148 weekly reopens from 2024 to 2026 (147 exact) | Reopen converts to Sunday 18:00 New York time in every normal week |
+| 2026-11-27 | Phase 2 plan refined: costs first, bar features before tick features, leakage test per feature, `pandas` and `numpy` approved as dependencies | See `docs/ROADMAP.md` |
 | 2026-11-27 | Storage is SQLite (`data/zxcv.db`, not committed). Added `tzdata` to dependencies | SQLite is in the standard library. Windows has no time zone database of its own, and `tzdata` was already installed |
 | 2026-11-27 | Phase 0 built: config, logging, safe entry point, read-only MT5 inspection, 30 tests | PRD section 20 first task |
 | 2026-11-27 | Project folder created with the PRD v0.1 and the nine `dev-*` skills. Skills are mandatory (see top of this file) | Same working rules as earlier projects, written to work for any project |

@@ -73,6 +73,10 @@ class FakeMt5:
         self.rates_args = (symbol, timeframe, start_pos, count)
         return self.bars
 
+    def copy_rates_range(self, symbol, timeframe, start, end):
+        self.range_args = (symbol, timeframe, start, end)
+        return self.bars
+
     def copy_ticks_range(self, symbol, start, end, flags):
         self.ticks_args = (symbol, start, end, flags)
         return self.ticks

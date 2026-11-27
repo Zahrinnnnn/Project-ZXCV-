@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 from fake_mt5 import EPOCH, FakeMt5, make_bars, make_tick, make_ticks
@@ -143,6 +143,16 @@ def test_collect_bars_skips_forming_bar_and_stores(store):
         ds = collect_bars(mt5, source, store, "M1", 5, NOW)
     assert mt5.rates_args[2] == 1  # start at position 1, not the open bar
     assert store.get_dataset(ds)["row_count"] == 5
+
+
+def test_collect_bars_since_keeps_only_closed_bars(store):
+    mt5 = live_mt5()
+    mt5.bars = make_bars([NOW_EPOCH - 180, NOW_EPOCH - 120, NOW_EPOCH - 60, NOW_EPOCH])
+    with session(mt5, cfg(), NOW) as source:
+        ds = collect_bars(mt5, source, store, "M1", 0, NOW, since=date(2024, 1, 1))
+    _, _, start, end = mt5.range_args
+    assert start == datetime(2024, 1, 1, tzinfo=timezone.utc) and end.timestamp() == NOW_EPOCH
+    assert store.get_dataset(ds)["row_count"] == 3  # the bar opening at the last tick is still forming
 
 
 def test_collect_bars_refuses_bad_input(store):

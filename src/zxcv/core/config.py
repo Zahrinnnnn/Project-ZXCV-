@@ -4,6 +4,7 @@ import logging
 import os
 import tomllib
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -28,6 +29,16 @@ class Config:
     db_path: Path = ROOT / "data" / "zxcv.db"
     broker_timezone: str = "Europe/Athens"
     display_timezone: str = "Asia/Kuala_Lumpur"
+    data_start: date = date(2024, 1, 1)
+    research_end: date = date(2025, 6, 30)
+    validation_end: date = date(2026, 3, 31)
+
+
+def _date(raw: dict, key: str, default: date) -> date:
+    try:
+        return date.fromisoformat(str(raw.get(key, default)))
+    except ValueError:
+        raise ConfigError(f"{key} must be a date like 2024-01-01") from None
 
 
 def _zone_name(raw: dict, key: str, default: str) -> str:
@@ -66,9 +77,16 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
         raise ConfigError("db_path must be a non-empty string")
     broker_timezone = _zone_name(raw, "broker_timezone", "Europe/Athens")
     display_timezone = _zone_name(raw, "display_timezone", "Asia/Kuala_Lumpur")
+    data_start = _date(raw, "data_start", date(2024, 1, 1))
+    research_end = _date(raw, "research_end", date(2025, 6, 30))
+    validation_end = _date(raw, "validation_end", date(2026, 3, 31))
+    if not data_start < research_end < validation_end:
+        raise ConfigError("dates must satisfy data_start < research_end < validation_end")
 
     if env_file.is_file():
         load_dotenv(env_file, override=False)
+    # The environment can move the database out of a synced folder such as OneDrive.
+    db_path = Path(os.environ.get("ZXCV_DB_PATH", "").strip() or ROOT / db_text)
     login_text = os.environ.get("ZXCV_MT5_LOGIN", "").strip()
     try:
         expected_login = int(login_text) if login_text else None
@@ -77,4 +95,5 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
     expected_server = os.environ.get("ZXCV_MT5_SERVER", "").strip() or None
 
     return Config(mode, symbol.strip(), log_level, expected_login, expected_server,
-                  ROOT / db_text, broker_timezone, display_timezone)
+                  db_path, broker_timezone, display_timezone,
+                  data_start, research_end, validation_end)
