@@ -79,6 +79,7 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
 | `src/zxcv/research/spread_gate.py`, `scripts/spread_gate_report.py` | Spread gate: round-trip cost, spread state against its recent median, optional adaptive slippage, and allow only if expected move is at least 2 times cost. Research code, no orders |
 | `src/zxcv/research/entry_plan.py` | Entry plan that adapts to the live spread: cost, skip if too wide or move too small, entry, stop and target set from bid and ask. Pure function, no orders, no sizing |
+| `src/zxcv/research/coinflip.py`, `volstructures.py`, `rwstrategies.py`, `scripts/coinflip_study.py` | S009: simulator for market and pending orders on M1 bars (two same-bar rules) and the volatility coin flip study by session. Restored from git after the S00x deletion because S009 needs them. Rejected |
 | `src/zxcv/research/volforecast.py`, `scripts/volatility_study.py` | V001: forecast of the next 5, 10, 30 minutes of volatility (size, not direction), least squares on past volatility and time of day. Passed on research and validation |
 | `scripts/gold_behavior.py` | Descriptive study of how gold behaves (size, timing, autocorrelation, volatility clustering), research period |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
@@ -88,7 +89,7 @@ Working principle: research first, validate second, automate execution last. The
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 120 tests. Fake MT5, no real terminal |
+| `tests/` | 133 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -110,6 +111,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | S009 volatility coin flip, all sessions (random side, target and stop one forecast move D away, V001 forecast, 20 seeds) rejected at step 0. Net -$0.39 per trade, t -12.8, every session negative (overlap -$0.33 to New York -$0.43), target reached before stop 44.5%. It is the S007 R1 benchmark again, same number. Versions tried: 1. Stop rule applies | User asked for it as a real strategy. Spec reused the S004 bar. A coin on a random walk loses about one cost. Spec kept in `docs/strategies/S009_vol_coin_flip.md` |
 | 2026-11-27 | **All S00x strategy specs, code, tests and result records deleted** (S001 to S008). Only V001 stays under `docs/strategies/`. This log keeps what each one found, so nothing is retried by mistake. The files are in git history up to commit `7b4d0ba` | User decision. Every strategy had been rejected at step 0 (S008 at research: positive but under the bar) |
 | 2026-11-27 | S008 (daily time-series momentum, lookbacks 20, 60, 120 days, volatility-targeted) rejected at research step 0. All three positive net, monthly t at most 1.46 against a bar of 2.1. 60-day is closest: Sharpe 0.60 against 0.54 always-long, placebo p 0.009. Validation not run, per the spec. Versions tried: 1. Stop rule applies | Pass bar written in the spec before the run, approved by the user. Daily bars from 2017 collected for this. Spec removed 2026-11-27, see git history (last commit with it: 7b4d0ba) |
 | 2026-11-27 | **Slow-horizon data added.** D1 (dataset 5) and H1 (dataset 6) bars from 2017-10-11 collected from HFM. The 2026-only rule stays for M1 research, the slow studies use their own periods in the spec. The stored spread field is 0 before 2020, so cost is a fixed assumption there | User said yes to the slow-horizon test after scalping was rejected five times. Daily cost is under 2% of a move |

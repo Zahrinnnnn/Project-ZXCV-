@@ -1,0 +1,123 @@
+{
+  "name": "s009_vol_coin_flip_step0",
+  "run_at_utc": "2026-11-27T15:32:02+00:00",
+  "code": {
+    "commit": "7c4c6ec952bd6c670e665413784a2359243e25a8",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "seeds": 20,
+    "cost": 0.47000000000000003,
+    "test_start": "2026-02-01"
+  },
+  "results": {
+    "verdict": "REJECTED at step 0",
+    "checks": {
+      "net_above_zero": false,
+      "t_above_bar": false,
+      "enough_trades": true,
+      "both_halves_positive": false,
+      "ci_excludes_zero": false,
+      "tails_ok": false
+    },
+    "conservative": {
+      "trades": 9026.85,
+      "net": -0.3918935297361642,
+      "seed_min": -0.49662051654559025,
+      "seed_max": -0.2695142559204032,
+      "t": -12.83745829217667,
+      "ci95": [
+        -0.5002026829723244,
+        -0.3676938102635449
+      ],
+      "days": 122,
+      "halves": {
+        "feb_mar": -0.4098733272549464,
+        "apr_jun": -0.3803646745581827
+      },
+      "avg_win": 4.6420863289838845,
+      "drawdown": 3732.0481916356575,
+      "worst": -36.12013822628977,
+      "target_before_stop": 0.4450573050371255,
+      "by_session": {
+        "london_ny_overlap": {
+          "trades": 1533.05,
+          "net": -0.3263133715578774
+        },
+        "off_hours": {
+          "trades": 1087.75,
+          "net": -0.3941584741027371
+        },
+        "tokyo": {
+          "trades": 2387.6,
+          "net": -0.4081729995894242
+        },
+        "london": {
+          "trades": 2169.95,
+          "net": -0.3847123198138913
+        },
+        "new_york": {
+          "trades": 1848.5,
+          "net": -0.4319416965623807
+        }
+      }
+    },
+    "optimistic": {
+      "trades": 9026.85,
+      "net": -0.38866161091730583,
+      "seed_min": -0.49180046435632685,
+      "seed_max": -0.26522301477254434,
+      "t": -12.745863339101492,
+      "ci95": [
+        -0.49761676415798173,
+        -0.36497186800199233
+      ],
+      "days": 122,
+      "halves": {
+        "feb_mar": -0.40490948153213957,
+        "apr_jun": -0.3782452767812384
+      },
+      "avg_win": 4.643093706821212,
+      "drawdown": 3706.909280248315,
+      "worst": -36.12013822628977,
+      "target_before_stop": 0.4454548861757554,
+      "by_session": {
+        "london_ny_overlap": {
+          "trades": 1533.05,
+          "net": -0.3263133715578774
+        },
+        "off_hours": {
+          "trades": 1087.75,
+          "net": -0.39132190487838786
+        },
+        "tokyo": {
+          "trades": 2387.6,
+          "net": -0.3988008431325959
+        },
+        "london": {
+          "trades": 2169.95,
+          "net": -0.3830051154404531
+        },
+        "new_york": {
+          "trades": 1848.5,
+          "net": -0.4319416965623807
+        }
+      }
+    }
+  },
+  "notes": ""
+}
