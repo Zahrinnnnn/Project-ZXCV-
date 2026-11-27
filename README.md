@@ -2,7 +2,7 @@
 
 Research-first Python and MT5 system for XAUUSD. Spec: `docs/Project_ZXCV_PRD.md`. Phases: `docs/ROADMAP.md`.
 
-Current state: Phases 0 to 2 built, Phase 3 started (first strategy tested and rejected). The app starts in research mode only. No order code exists. Starting a new session or laptop: read `HANDOVER.md`.
+Current state: Phases 0 to 2 built, Phase 3 started (first strategy tested and rejected). The app starts in research mode only. No order code exists. Starting a new session or laptop: read `docs/HANDOVER.md`.
 
 ## Setup (Windows)
 

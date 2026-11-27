@@ -1043,6 +1043,6 @@ A robust no-trade decision is a successful system decision.
 | Version | Date | Change |
 |---------|------|--------|
 | 0.1 | 2026-11-27 | Initial specification |
-| 0.4 | 2026-11-27 | Engine status and MVP status refreshed. Scalping direction recorded. S001 rejected. See `HANDOVER.md` |
+| 0.4 | 2026-11-27 | Engine status and MVP status refreshed. Scalping direction recorded. S001 rejected. See `docs/HANDOVER.md` |
 | 0.3 | 2026-11-27 | Research periods changed to 2023 to 2025 with all of 2026 locked. Tick limit noted |
 | 0.2 | 2026-11-27 | Added build status per engine (5.1), time zone policy and research periods (section 9), decided technology (section 8), MVP status (section 17) and decision status (section 19). Roadmap moved to `ROADMAP.md`. Repository structure marked as a plan |

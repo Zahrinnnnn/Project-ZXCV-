@@ -78,13 +78,13 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py` | S001 step 0: reversal by move size, research period only |
-| `HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
+| `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
 | `tests/` | 100 tests. Fake MT5, no real terminal |
 
-Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `HANDOVER.md` for the current state and next options.
+Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
 ### Commands
 
