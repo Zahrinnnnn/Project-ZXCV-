@@ -1,8 +1,8 @@
 {
   "name": "s002_breakout_step0",
-  "run_at_utc": "2026-11-27T10:40:43+00:00",
+  "run_at_utc": "2026-11-27T10:56:58+00:00",
   "code": {
-    "commit": "c76997198dc2c2d420258f6e206ddf554f22b968",
+    "commit": "688b229a0b6a260c260d5fcd0873689a64db3d6d",
     "uncommitted_changes": true
   },
   "environment": {
@@ -12,14 +12,14 @@
   },
   "data": {
     "research": {
-      "sha256": "625bcf299a93140e7dc0cfd5da5b27b99ec4be8004e4264f8fe416d692a38de0",
-      "rows": 707094,
-      "first": "2023-01-02T23:00:00+00:00",
-      "last": "2024-12-31T21:56:00+00:00"
+      "sha256": "e3e5121fa8e56057690d44a426fe2d504307a5d659bc4c34adb266edc9d56c00",
+      "rows": 206792,
+      "first": "2024-11-15T06:49:00+00:00",
+      "last": "2025-06-30T23:59:00+00:00"
     }
   },
   "params": {
-    "dataset_id": 3,
+    "dataset_id": 1,
     "holds": [
       5,
       10,
@@ -29,36 +29,36 @@
     "compression_quantile": 0.2,
     "t_bar": 2.8,
     "min_trades": 1000,
-    "cost_bar": 0.29000000000000004,
+    "cost_bar": 0.15000000000000002,
     "slippage_points": 5.0
   },
   "results": {
     "passed": false,
     "hold_5": {
-      "trades": 3965,
-      "days": 494,
-      "continuation": 0.0018814627994988642,
-      "t": 0.33787454833015285,
-      "placebo95_random_direction": 0.02582446406053277,
-      "placebo95_random_times": 0.026683606557374142,
+      "trades": 2537,
+      "days": 149,
+      "continuation": 0.004528971225850773,
+      "t": 1.1255788162401277,
+      "placebo95_random_direction": 0.04855301537248196,
+      "placebo95_random_times": 0.06978281434766267,
       "passed": false
     },
     "hold_10": {
-      "trades": 5786,
-      "days": 547,
-      "continuation": -0.02415139993086506,
-      "t": -0.6961225193096054,
-      "placebo95_random_direction": 0.023964223988936443,
-      "placebo95_random_times": 0.035011061182162684,
+      "trades": 2211,
+      "days": 149,
+      "continuation": 0.017340569877883995,
+      "t": 1.565476305572275,
+      "placebo95_random_direction": 0.08127770239711182,
+      "placebo95_random_times": 0.12651379466304932,
       "passed": false
     },
     "hold_15": {
-      "trades": 6070,
-      "days": 557,
-      "continuation": -0.014677100494230365,
-      "t": 0.014347331355059504,
-      "placebo95_random_direction": 0.029057166392093103,
-      "placebo95_random_times": 0.04645873146622756,
+      "trades": 2009,
+      "days": 149,
+      "continuation": 0.04846192135391359,
+      "t": 1.9395349012760257,
+      "placebo95_random_direction": 0.10416674962668278,
+      "placebo95_random_times": 0.1270995520159309,
       "passed": false
     }
   },

@@ -131,3 +131,10 @@ of zero and the t statistics are noise. Enough trades, so this is not a small-sa
 of the cost bar. The hypothesis is wrong on this data, not just too expensive. Not retuned. Validation and 2026 were not
 loaded. Not tested: other lookbacks, other quiet-spell definitions, bar sizes above M1. Under the stop rule, S001 and
 S002 are both rejected: stop and rethink. No new idea without the user's say.
+
+### Rerun on live-account data (2026-11-27, user decision)
+
+Research 2024-11-15 to 2025-06-30, cost bar $0.15 (live median spread of 5 points plus slippage). Signals 4,394, trades
+2,537, 2,211 and 2,009 at holds 5, 10, 15. Continuation +$0.005 (t +1.13), +$0.017 (t +1.57), +$0.048 (t +1.94). All below
+the bar, below the 95th percentile of both placebos ($0.05 to $0.13), and t under 2.8. Rejected again. The best
+result so far, but not significant. Not retuned.

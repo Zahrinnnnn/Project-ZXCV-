@@ -181,3 +181,11 @@ over 5, $0.016 over 10. At a flat 41 points ($0.51 bar): $0.046 over 3 minutes (
 `results/2026-11-27_s001_v03_gated_shape.json` now holds the 2 times run. The 3 times run is in git history.
 v0.2 was rerun unchanged and gave the same numbers ($0.039, t 3.97). The rerun at 2 was chosen after seeing the
 3 times result, so it is a fourth look, not a clean new test.
+
+### Rerun on live-account data (2026-11-27, user decision)
+
+All research now uses the live account (research 2024-11-15 to 2025-06-30, validation to 2025-12-31). The cost bars
+are recomputed from the live median spread (5 points). v0.2: best tail reversal $0.055 over 3 minutes against a $0.05
+bar, t = +0.35 over 161 days, so not significant. v0.3: $0.050 against $0.15 (t +0.31). At a flat 41 points, $0.065
+against $0.51. Rejected again. The reversal is the same size as on the demo data. With a third of the days, t cannot
+reach 2.8. Not retuned. Validation and 2026 not loaded. The records in `results/` now hold the live runs.

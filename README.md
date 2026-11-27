@@ -31,27 +31,30 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 
 ## 🏁 Scoreboard
 
+*All on the live account's data: research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31. 2026 stays locked.*
+
 | Question | Verdict | The number |
 |----------|---------|------------|
 | Does volatility regime (`vol_state`) predict what comes next? | ✅ **Works** | Forward volatility ranks low < normal < high < abnormal in both periods |
 | Does a trend regime (`trend_state`) predict trendiness? | ❌ Rejected | Wrong way round out of sample |
-| Does trendiness persist at M5, M15 or H1? | ❌ Rejected | All \|t\| under 2 in both periods |
-| **S001**: fade a big 1-minute move | ❌ **Rejected at step 0**, twice | Real bounce of **$0.039** against a **$0.19** spread. With the spread gate on: **$0.038** against a **$0.29** bar |
-| **S002**: break out of a quiet range | ❌ **Rejected at step 0** | No continuation: +$0.002 to -$0.024 against a **$0.29** bar |
-| When is trading cheapest? | 📍 London and New York overlap | Spread is about 17% of ATR, against 35% to 51% elsewhere |
+| Does trendiness persist at M5, M15 or H1? | ❌ Rejected | No size passes in both periods |
+| **S001**: fade a big 1-minute move | ❌ **Rejected at step 0**, three versions | Bounce of about **$0.05** after drops, but t = 0.35. The bar was $0.05 (spread only) and $0.15 with slippage |
+| **S002**: break out of a quiet range | ❌ **Rejected at step 0** | Best $0.048 at 15 minutes (t 1.94) against a **$0.15** bar and the placebo |
+| When is trading cheapest? | 📍 London and New York overlap | Spread is the smallest share of movement there |
 
 ### 🩸 The cost problem
 
 ```
-Broker spread, median per quarter (points, 100 points = $1.00)
+Live account spread, median (points, 100 points = $1.00)
 
-2023 to 2025   ██████████████████▌          18 to 20
-2026 Q1        ████████████████████████     24
-2026 Q2 to Q3  ████████████████████████████ 26 to 28
-Nov 2026       █████████████████████████████████████████  41
+2025            █████                        4 to 5
+Feb to Jul 2026 ██████████▌                  8 to 13
+Aug 2026        ████████                     8
+Since 28 Aug    ██████████████████████████   26
+(demo account, same dates, for comparison: 18 in 2025, 41 in Nov 2026)
 ```
 
-Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.41, a tiny edge is invisible. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost, and the entry plan (`research/entry_plan.py`) sets entry, stop and target from the live bid and ask. That is the main enemy of this project.
+Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.26 now, a tiny edge is invisible. The 2025 live history was far cheaper ($0.04 to $0.05), but history is not today's cost. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost, and the entry plan (`research/entry_plan.py`) sets entry, stop and target from the live bid and ask. That is the main enemy of this project.
 
 ---
 
@@ -153,7 +156,7 @@ Checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly
 ## ⚙️ Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
-- `config/app.toml` also holds the research periods: research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. The final test is locked until Phase 3. Nothing before `data_start` is used.
+- `config/app.toml` also holds the research periods: research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31, final test from 2026-01-01 (live account data only). The final test is locked until Phase 3. Nothing before `data_start` is used.
 - `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## 🔍 What the inspection script does and does not do

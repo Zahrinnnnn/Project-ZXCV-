@@ -25,8 +25,8 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
-- **Periods (UTC, `config/app.toml`):** research 2023-01-01 to 2024-12-31, validation 2025, final test 2026 onward,
-  LOCKED. The research loader refuses to load the test period. Caveat: 2026 Q1 and 2026 spreads were seen in
+- **Periods (UTC, `config/app.toml`):** research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31, final test 2026 onward,
+  LOCKED. **All research now uses the live account's data (`C:\ZXCV-data\live.db`).** The research loader refuses to load the test period. Caveat: 2026 Q1 and 2026 spreads were seen in
   aggregate before the split changed, so the lock is not fully clean (no strategy was tuned on it).
 - **Cost:** broker spread was a flat 18 to 20 points ($0.18 to $0.20) through 2025, then 24 to 28 points in 2026
   and about 41 points ($0.41) in Nov 2026. Do not use $0.19 alone as the cost for any 2026 claim.
@@ -69,7 +69,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
    Leave login and server empty unless you want the account check on. Never commit `.env`.
 4. `python -m pytest -q` should pass (123 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
-6. Rebuild the data. The database is NOT in git (2.4 GB). Either copy `C:\ZXCV-data\zxcv.db` from the old laptop
+6. (Old, demo data.) Rebuild the data. The database is NOT in git (2.4 GB). **Now:** log in to the live account, set `ZXCV_DB_PATH=C:\ZXCV-data\live.db` and run `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0`. The live broker has history from 2024-11-15 only. Older steps below describe the demo database. Either copy `C:\ZXCV-data\zxcv.db` from the old laptop
    (best, it keeps the ticks), or recollect:
    - `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about a minute, about 1.38 million bars)
    - `python scripts/collect_history.py --bars 0 --tick-hours 3700` (ticks, takes over 10 minutes, about 2 GB)

@@ -535,17 +535,20 @@ Never assume the broker's server timezone equals Malaysia time or UTC.
 - Times are shown to the user in Malaysia time (`Asia/Kuala_Lumpur`, UTC+8, no summer time).
 - Sessions (Tokyo, London, New York) will be defined in each city's local time so summer time is handled. The gold market reopens Monday 07:00 Malaysia time while the US is on winter time, and 06:00 while it is on summer time.
 
-### Research periods (decided 2026-11-27, changed the same day)
+### Research periods (decided 2026-11-27, changed twice the same day)
 
-Only data from 2023-01-01 is used. Periods are UTC dates in `config/app.toml`:
+Latest change by the user: research uses the live account only (`JustMarkets-Live6`), whose history starts 2024-11-15.
+Periods are UTC dates in `config/app.toml`:
 
 | Period | Dates | Use |
 |--------|-------|-----|
-| Research | 2023-01-01 to 2024-12-31 | Feature and strategy development |
-| Validation | 2025-01-01 to 2025-12-31 | Checking choices made in research |
+| Research | 2024-11-15 to 2025-06-30 | Feature and strategy development |
+| Validation | 2025-07-01 to 2025-12-31 | Checking choices made in research |
 | Final test | 2026-01-01 onward | Locked. Not looked at until Phase 3 and a human decision |
 
-The broker serves ticks only from 2026-07-08, all inside the locked period. So tick research is not possible until a different split or more collected ticks. Before this split, 2026 Q1 was part of validation and 2026 spreads were looked at in aggregate, so the final test is not fully unseen.
+The earlier split (2023 to 2024 research, 2025 validation, demo data) is no longer used. The broker serves ticks only from
+2026-07-08, all inside the locked period, so tick research is not possible yet. Spread only (not prices) was read for 2026
+to compare live and demo and to describe the cost, so the final test is not fully unseen.
 
 ### Data retention
 

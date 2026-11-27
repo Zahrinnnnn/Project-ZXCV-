@@ -292,6 +292,35 @@ versioning.
 **Exit criteria:** Features and regime labels can be generated without
 look-ahead leakage and reproduced from stored data.
 
+### Live data switch (2026-11-27)
+
+The user decided that all research now uses the live account's history, `JustMarkets-Live6`, database
+`C:\ZXCV-data\live.db`. History starts 2024-11-15. Periods (UTC, `config/app.toml`): research 2024-11-15 to
+2025-06-30, validation 2025-07-01 to 2025-12-31, final test 2026-01-01 onward, still locked (user choice: even split).
+The 2023 to 2024-10 demo data and the demo database are no longer used. Every report was rerun on the live data and the
+saved records in `results/` now hold the live runs. The demo-data numbers in the sections above are history, kept for the
+record, and the demo records are in git. Bar spread on the live account is 5 points ($0.05) in research and 4 in
+validation, against 18 on the demo. Live history has a 212-hour gap from 2025-01-15 (inside research), 98 of 103 weekly
+reopens fall at Sunday 18:00 New York time, 4 at 19:00 and 1 at Monday 03:00 (not checked). Spread by session is flat.
+Costs are 2% to 7% of a typical 1-minute range, against 20% to 56% on the demo. These are the old costs: the live
+quote is 26 points now, so history is not today's cost. Commission and swap 0 (user's statement), slippage unknown.
+
+Results on live data (research and validation only, same pass bars computed from the live spread):
+
+- vol_state works (low 1.59, normal 2.17, high 3.41, abnormal 5.27 forward volatility, research). trend_state fails
+  again (ranging 0.115, trending 0.105).
+- Trend persistence: M5, M15, M60 all fail (largest research t is +1.82 at M60, validation -0.43).
+- S001 v0.2: best tail reversal $0.055 over 3 minutes against a $0.05 bar, but t = +0.35 (161 days), so not significant.
+  Rejected. The reversal after drops is about the same size as on the demo data ($0.04 to $0.06). The spread is lower, but
+  the data is a third of the length, so the t statistic cannot reach 2.8.
+- S001 v0.3 (gate on): bar $0.15, best $0.050 (t +0.31). At a flat 41 points the bar is $0.51, best $0.065. Rejected.
+- S002 (compression breakout): +$0.005 at 5 minutes (t +1.13), +$0.017 at 10 (t +1.57), +$0.048 at 15 (t +1.94), against a
+  $0.15 bar and above-zero placebos (random times 95th percentile $0.07 to $0.13). Rejected. Closest result so far, still
+  not significant.
+- Spread gate: opens 98% of bars at the live spread. At a flat 41 points it opens 60%, 77%, 93% for 3, 5, 10 minutes.
+- Limits: 13.5 months is short, so t statistics are weaker than before. The spread is a constant broker setting, so the
+  gate's spread logic has little to react to. Rejections are on pre-declared bars, not retuned.
+
 ### Phase 3: Backtesting and first strategy
 
 **Status:** Started 2026-11-27. Phase 2 is closed except tick features (not
