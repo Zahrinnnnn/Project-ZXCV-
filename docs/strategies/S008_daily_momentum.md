@@ -1,6 +1,6 @@
 # S008: Daily time-series momentum on gold (slow horizon)
 
-**Version:** 0.1 (2026-11-27). **Status: DRAFT, waiting for the user's approval of the pass bar. No code before approval.**
+**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("sure"). REJECTED at step 0 (research) the same day.** See the result at the end.
 **Follows:** PRD section 10, shortened. Replaces scalping with a slow test, because at 1 to 30 minutes cost ($0.47) is as large as any price effect (S001 to S004, S007).
 **Search rule:** the user asked for an edge on 2026-11-27 and said "sure" to the slow-horizon plan. Three lookbacks are tried, nothing else.
 
@@ -68,4 +68,20 @@ A pass opens a forward test on new data only. No real money before that.
 - One broker, one instrument, a CFD price (it may differ slightly from futures).
 - The 2026 second look is not unseen.
 - No news calendar, no carry, no cross-asset data.
-- Versions tried: 0.
+- Versions tried: 1.
+
+## Result of step 0 (2026-11-27): REJECTED at research
+
+`scripts/daily_momentum_study.py`, `research/momentum_daily.py`, record `results/2026-11-27_s008_daily_momentum.json`. Research 2018-04-02 to 2022-12-31, 57 months, net of $0.47 per unit of position change. Validation and 2026 were not run, as the spec says.
+
+| Lookback | Monthly mean (t) | Sharpe | Always-long Sharpe | Placebo p | Max drawdown | Sign changes | With 3% swap |
+|---|---|---|---|---|---|---|---|
+| 20 days | +0.34% (0.82) | 0.38 | 0.54 | 0.089 | 18% | 128 | +0.13% |
+| 60 days | +0.54% (1.46) | 0.60 | 0.54 | 0.009 | 19% | 54 | +0.33% |
+| 120 days | +0.32% (0.78) | 0.35 | 0.54 | 0.082 | 19% | 40 | +0.11% |
+
+No lookback passed. All three have a positive net return, and drawdowns are within 25%. Failures: monthly t is below 2.1 at all three. 20 and 120 days also do not beat always-long and their placebo p-values (0.089, 0.082) are above 0.017.
+N = 60 is the closest: Sharpe 0.60 against 0.54 for always-long, placebo p 0.009 (it passes), but t 1.46 against a bar of 2.1.
+
+Reading: this is the case section 8 warned about, a positive but modest result that 4.7 years cannot separate from noise. It is not "no edge", and it is not "an edge". The 60-day lead beats its own placebo, but only slightly beats just being long gold, which was a rising market in 2018 to 2022 (1,300 to 1,824). Not retuned. Not tested: other lookbacks, long-or-flat, validation (a decision for the user, see the spec: the bar says validation only for a pass).
+Transaction cost is not the issue here: at 54 sign changes in 4.7 years, cost is a tiny part. The limit is the amount of data.

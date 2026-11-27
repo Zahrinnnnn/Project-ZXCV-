@@ -4,6 +4,8 @@ The final-test period cannot be loaded here. It stays locked until Phase 3 and a
 explicit human decision, so research code cannot tune on it by accident.
 """
 
+from datetime import date
+
 import pandas as pd
 
 from zxcv.core.config import Config
@@ -50,3 +52,22 @@ def load_bars(store: Storage, dataset_id: int, cfg: Config, periods=("research",
         start, end = bounds[period]
         keep |= (frame.index >= start) & (frame.index < end)
     return frame[keep.to_numpy()]
+
+
+def load_daily(store: Storage, dataset_id: int, start: date, end: date) -> pd.DataFrame:
+    """Daily bars between two broker-local dates, inclusive, as UTC-indexed rows. For the slow-horizon studies (S008), which
+    use their own fixed periods, not the config split. Never use it to look at a period before its step is allowed."""
+    meta = store.get_dataset(dataset_id)
+    if meta is None or meta["kind"] != "bars" or meta["timeframe"] != "D1":
+        raise ResearchDataError(f"dataset {dataset_id} is not a D1 bars dataset")
+    frame = pd.DataFrame(store.load_bars(dataset_id), columns=["time", *COLUMNS])
+    if frame.empty:
+        raise ResearchDataError(f"dataset {dataset_id} has no rows")
+    wall = pd.to_datetime(frame.pop("time"), unit="s")
+    local = pd.DatetimeIndex(wall).tz_localize(meta["broker_timezone"], ambiguous="raise", nonexistent="raise")
+    frame.index = local.tz_convert("UTC")
+    frame.index.name = "time_utc"
+    if not frame.index.is_monotonic_increasing or frame.index.has_duplicates:
+        raise ResearchDataError("bar times are not strictly increasing")
+    days = pd.Series(local.date, index=frame.index)
+    return frame[((days >= start) & (days <= end)).to_numpy()]
