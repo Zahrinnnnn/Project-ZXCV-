@@ -118,3 +118,10 @@ sits between and neither is a pass. B is not sensitive to the ordering rule (the
 Volatility sizing worked as designed (the average win and loss are the same size, about $4.5, as D implies) and still could not make the price move our way.
 Not retuned. Not tested: other multiples of D, other hold lengths, a stop for B other than 2 D. Tick data would settle A's ordering, but even the
 optimistic rule does not pass. Under the stop rule, no new idea without the user's say.
+
+## Audit of the simulator (2026-11-27)
+
+Done after the user asked to debug S004. No code change, no bug found in the logic.
+- Pure random walk, zero cost, 28,000 trades per structure: the simulator should give zero. It gave A +0.21 and B -0.29 when the generated price moved in 6-second steps, +0.07 and -0.10 at 1.5-second steps, +0.07 and -0.07 at 0.4-second steps. The bias shrinks as the steps shrink, so it comes from the generated price jumping over the order level (a fill at the level while the market is already past it), not from the simulator rules. With real gold the same effect exists at tick size and is partly what `SLIP_IN` stands for.
+- Real research bars, same pipeline, costs set to zero: A conservative -0.386, A optimistic +0.115 (both about 0.08 standard error), B conservative -0.091, B optimistic -0.065 (standard error 0.09). So before costs B is zero and A is somewhere between -0.39 and +0.12, which is the same-bar ambiguity and not a clear positive. With real costs the run reproduced the recorded numbers exactly (A -0.982 and -0.388, B -0.451 and -0.432).
+- Reading: the rejection stands under both rules. The result is a random walk before cost, minus cost.
