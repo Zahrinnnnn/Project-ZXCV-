@@ -93,7 +93,7 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
 | `tests/` | 146 tests. Fake MT5, no real terminal |
 
-Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
+Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: nine strategies (S001 to S004, S007 to S011) rejected at step 0, S005 and S006 dropped, no backtester (none earned one). See `docs/HANDOVER.md` for the current state and next options.
 
 ### Commands
 

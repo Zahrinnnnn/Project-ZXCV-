@@ -10,7 +10,7 @@ A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. I
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
 
-> **A rejected strategy is a valid result.** The first one already was. See the scoreboard below.
+> **A rejected strategy is a valid result.** Nine were. See the scoreboard below.
 
 ---
 
@@ -31,7 +31,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 
 ## 🏁 Scoreboard
 
-*Verdicts below come from an earlier broker's data (since removed). The data is now HFM, 2026 only: research Jan to Jun, validation Jul to Dec. Reports have not been rerun on it yet.*
+*All numbers are HFM XAUUSDc, 2026 only: research Jan to Jun, validation Jul to Dec (updated 2026-11-28). Cost per round trip is about $0.47. Strategies are judged on research data against a bar written first. A pass would still need validation and a forward test.*
 
 | Question | Verdict | The number |
 |----------|---------|------------|
@@ -39,6 +39,10 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 | Does a trend regime (`trend_state`) predict trendiness? | ❌ Rejected | Wrong way round out of sample |
 | Does trendiness persist at M5, M15 or H1? | ❌ Rejected | No size passes in both periods |
 | **V001**: forecast the size of the next 5, 10, 30 minutes of movement | ✅ **Passed** research and validation | R-squared 0.37 to 0.52, beats persistence at every horizon. Size only, not direction |
+| S001 to S004, S007, S009 (reversal, breakout, momentum, volatility structures, random-walk and coin-flip benchmarks, 1 to 15 minute holds) | ❌ All rejected | Gold is close to a random walk at these horizons (variance ratio 0.90 to 0.96). A coin flip loses about one cost per trade, -$0.39 |
+| S008 daily momentum (20, 60, 120 days) | 🟡 Closest, still rejected | All positive, but monthly t at most 1.46 against a bar of 2.1. 60-day Sharpe 0.60 against 0.54 always-long |
+| S010 follow the first 5-minute candle of the hour (fixed hold, then 1:2 stop and target) | ❌ Rejected | Net -$0.15 to -$0.45 (medium), noise on big candles, target hit 31% (a random walk gives about 33%) |
+| S011 catch hour-long runs: A ride a 15-minute move, B straddle sized by V001 | ❌ Rejected | A net -$1.10 per trade. B net -$0.49, but $0.08 before cost, so no edge |
 | When is trading cheapest? | 📍 London and New York overlap | Spread is the smallest share of movement there |
 
 ### 🩸 The cost problem
@@ -84,7 +88,7 @@ flowchart LR
 | 0 | Foundation: config, logging, safe entry point | ✅ Built |
 | 1 | Data engine: MT5 bars and ticks, validation, SQLite, time zones | ✅ Built |
 | 2 | Research foundation: costs, features, future-data test, regimes | ✅ Built (no tick features, no charts) |
-| 3 | Backtesting and first strategy | 🟡 Started. S001 rejected, no backtester yet |
+| 3 | Backtesting and first strategy | 🟡 Started. nine strategies rejected at step 0, no backtester |
 | 4 | Risk engine and simulation | ⬜ |
 | 5 | MT5 demo execution | ⬜ |
 | 6 | Live readiness (needs your explicit approval) | ⬜ |
@@ -169,8 +173,8 @@ If the symbol name has a broker suffix (for example `XAUUSD.c`), it is found aut
 | `src/zxcv/core/` | Config, JSON logging, the clock (the only place broker time becomes UTC), research splits |
 | `src/zxcv/broker/` | Read-only MT5 inspection |
 | `src/zxcv/data/` | Storage (the one database module), validation, collection |
-| `src/zxcv/research/` | Features, regimes, sessions, costs, leakage test, experiment records |
-| `docs/strategies/` | One spec per strategy, approved before any code |
+| `src/zxcv/research/` | Features, regimes, sessions, costs, leakage test, experiment records, V001 forecast, strategy studies S009 to S011 |
+| `docs/strategies/` | One spec per strategy, pass bar written before any run. V001, S009, S010, S011 live here, S001 to S008 are in git history up to `7b4d0ba` |
 | `results/` | Saved experiment records |
 | `.claude/` | Project rules and the `dev-*` skills |
 

@@ -367,10 +367,9 @@ Results on live data (research and validation only, same pass bars computed from
 
 > 2026-11-27: the strategy specs, code and result records for S001 to S008 were deleted at the user's request. All were rejected. The text below is the history of those tests, and the files it names are in git up to commit `7b4d0ba`. Only V001 (volatility forecast) remains.
 
-**Status:** Started 2026-11-27. Phase 2 is closed except tick features (not
-possible yet) and charts. Strategy specification
-`docs/strategies/S001_short_term_reversal.md` v0.1 is written and waits for
-the user's approval. No strategy or backtest code until then.
+**Status:** Started 2026-11-27, still open on 2026-11-28. Phase 2 is closed except tick features (not
+possible yet) and charts. Nine strategies (S001 to S004 and S007 to S011, some with several versions) are rejected at step 0 on the research period. S005 and S006 were dropped at the user's request. S008 (daily momentum) was the closest. No backtester
+was built, because no strategy earned one. The scoreboard is in `README.md` and the numbers are in the decisions log of `.claude/CLAUDE.md`.
 
 Update 2026-11-27: the user approved the spec with refinements (v0.2). **S001
 is rejected at step 0** (`scripts/shape_study.py`, `research/shape.py`,
