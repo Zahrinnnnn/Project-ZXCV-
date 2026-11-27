@@ -1,0 +1,98 @@
+# S004: Volatility-driven trades (breakout straddle and limit fade)
+
+**Version:** 0.1 (2026-11-27). **Status: DRAFT, waiting for the user's approval. No code before approval.**
+**Follows:** PRD section 10, the twelve required items. Uses the V001 volatility forecast (passed) for distances.
+**Search rule:** after S001 to S003 were rejected, no new idea without the user's say. The user asked for volatility-driven trades on 2026-11-27.
+
+## 1. Market hypothesis
+
+The V001 forecast says how far gold will move in the next 10 minutes. It does not say which way. Two ways to trade size without a direction guess:
+
+- **A. Breakout straddle.** Pending orders on both sides of the price, at one forecast move away. The first one filled is the trade. It profits if gold keeps going past the trigger and loses when it whips back.
+- **B. Limit fade.** Limit orders on both sides, at one forecast move away. It buys the dip and sells the rise, and aims at the starting price. It profits if gold oscillates and loses when it trends.
+
+The two are opposite bets. The data so far lean toward B (variance ratio 0.94, 0.96, 0.90 at 5, 15, 60 minutes, S003 continuation negative at all holds) and against A (S002, S003). B has a large tail risk on trending days (2026 price went from 3,945 to 5,593). The test is whether either structure has a positive net payoff after costs.
+
+Expected outcome, stated up front: A will probably fail, B might survive step 0 and then the tail risk matters. A fail is a valid result.
+
+## 2. Required data
+
+- M1 bars, dataset 3, research period only (2026-01-01 to 2026-06-30). Validation is not loaded in step 0.
+- The V001 model, refitted at the start of each month on all earlier research bars (expanding window, first fit on January, so no forecast uses data after its own time). The strategy is therefore tested on 2026-02-01 to 2026-06-30, and January is training only.
+- The bar `spread` field. Ticks are not used (too few).
+
+## 3. Entry
+
+- Decision times: every 10 minutes on the clock (bars at :00, :10, :20 and so on), only when no order or position is open.
+- Reference price: the close of the decision bar T. Distance D = forecast per-minute volatility (V001 model for H = 10) times the square root of 10.
+- **A:** buy stop at reference plus D, sell stop at reference minus D. A buy stop fills when the ask reaches the level, a sell stop when the bid reaches it. Both valid for the next 10 bars. The first to fill cancels the other.
+- **B:** buy limit at reference minus D, sell limit at reference plus D. A buy limit fills when the ask falls to the level, a sell limit when the bid rises to it, and only if price trades through it by at least one point. Both valid for the next 10 bars. The first to fill cancels the other.
+- Eligible only if: the spread state is normal (34 to 36 points), the time is not a no-trade window, `vol_state` is not abnormal, and D is at least 2 times the round-trip cost ($0.47), so the gate is open.
+- One position at a time. All sessions. No session is chosen in advance.
+
+## 4. Exit
+
+- **A:** take profit at the fill price plus D (in the direction of the trade), stop loss at the fill price minus D, as orders that fill at their level. Otherwise close at market 10 minutes after the fill.
+- **B:** take profit at the reference price. Stop loss at 2 D from the fill, against the trade. Otherwise close at market 10 minutes after the fill.
+- Closing at market: a buy at the bid, a sell at the ask.
+
+## 5. Stop-loss
+
+As above. Stops and targets fill at their level (measured on the real account: 286 of 286, no slippage). A gap can skip a level, and this is not modelled. Stated as a limit.
+
+## 6. Position sizing
+
+Fixed 0.01 lot in any study. Results are in dollars per ounce per trade. Risk-based sizing is Phase 4.
+
+## 7. Eligible regimes
+
+`vol_state` low, normal or high. Abnormal is excluded. `trend_state` is not used.
+
+## 8. Eligible sessions
+
+All except the no-trade windows. Results are shown per session as a check, not a search.
+
+## 9. Transaction-cost assumptions
+
+| Item | Assumption |
+|------|-----------|
+| Spread | 34 points ($0.34). A buy fills at the ask and exits at the bid |
+| Slippage | Stop-entry orders (A) fill at the level plus 5 points. Limit entries (B) fill at the level. Stop loss and take profit fill at the level. Market exits 8 points. Adaptive widening up to 4 times in fast markets applies to the market parts |
+| Commission | 0.0 |
+| Swap | 0.0 (holds are minutes) |
+
+## 10. Invalidation criteria
+
+Reject a structure, with no retuning, if any one holds:
+
+1. Net average per trade (after all costs) is zero or negative, under the conservative same-bar rule (section 11).
+2. The day-level t of the net average is below 3.0 (two structures are tested, so the bar is above 2.8).
+3. Fewer than 1,000 trades.
+4. The net average is negative in either half of the test span (February to March, April to June).
+5. The 95% confidence interval of the net average includes zero.
+6. Maximum drawdown in dollars per ounce exceeds 20 times the average win, or the worst single trade exceeds 15 times the average win (B especially).
+7. The same structure with D set from the plain 60-minute volatility (no V001 forecast) does as well, in which case the forecast adds nothing.
+
+## 11. Validation plan
+
+0. **Step 0, research period.** M1 bars hide the path inside a minute. When one bar touches more than one level, the order is unknown. Two rules, both reported:
+   conservative (the worse outcome for the strategy: if a bar touches both entry levels, count a loss of the stop distance plus costs; if a bar touches both the target and the stop, the stop is hit first) and optimistic (the better outcome). The **pass bar applies to the conservative rule**. If a structure fails conservative but passes optimistic, the verdict is "not resolved, needs tick data", not a pass.
+   Report per structure: trades, fill rate of the placed orders, win rate, average win, average loss, net average, day-level t, maximum drawdown, worst trade, and by session and half (February to March, April to June).
+1. **Validation.** Only for a structure that passes step 0 conservatively. Run once, no changes. Validation (2026-07-01 onward) is a second look, not unseen data.
+2. **Uncertainty.** Resample whole days. t bar 3.0 in both periods.
+3. **Forward test.** The only clean test is data after 2026-12-31 or a demo forward run. Nothing goes toward real money without it.
+
+Each step saves a record in `results/` (code commit, data fingerprint, parameters, results).
+
+## 12. Strategy version
+
+S004 v0.1. Versions tried so far: 0. Fixed values: decision every 10 minutes, order life 10 bars, hold 10 minutes after fill, D equal to one forecast 10-minute move, stop 1 D (A) or 2 D (B), gate at 2 times cost, t bar 3.0, 1,000 trades. None are tuned.
+
+## Known limits
+
+- M1 bars hide the order of events inside a minute. The two same-bar rules bracket the truth but do not resolve it. Tick data (only from 2026-11-16) would.
+- Slippage on stop-entry orders is not measured. 5 points is a guess from market-order fills.
+- B can lose heavily on a one-way day. Eleven months of data contain few such days, so tail risk is under-measured.
+- The V001 forecast was passed on the same year of data. No unseen data remains.
+- Whether HFM accepts or changes pending orders and scalping is unchecked. The user must read the terms.
+- A positive result would still need a forward test before real money.
