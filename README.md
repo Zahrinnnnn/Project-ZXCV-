@@ -27,6 +27,8 @@ copy .env.example .env
 | `python scripts/check_history.py` | Lists unusual bar gaps and checks the weekly reopen against the broker time zone. |
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
 | `python scripts/cost_profile.py` | Spread by New York hour for the research and validation periods, compared with typical 5-minute moves. Writes CSV to `reports/`. |
+| `python scripts/feature_report.py` | Builds bar features on the research and validation data, runs the future-data test and prints a summary. |
+| `python scripts/regime_report.py` | Sessions and baseline regimes: future-data test, what the next 60 minutes did per label, label length, cost by session. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
 

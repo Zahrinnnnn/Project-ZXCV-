@@ -86,8 +86,40 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Step 1 (cost profile) and step 7 (dependencies)
-done. Steps 2 to 6 not started.
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (88 tests pass). Step
+6 (reports) is done as text and CSV only. Not done: tick features, dataset and
+experiment versioning, charts and notebook, a better trend label.
+
+**Result, features and regimes 2026-11-27** (`scripts/feature_report.py`,
+`scripts/regime_report.py`, research and validation periods only):
+
+- Features (`research/features.py`): returns, realized volatility, ATR, ATR
+  as a share of price, 60-bar efficiency, tick activity, spread and spread to
+  ATR. A window that spans a closure or missing minute is blank, not guessed.
+  Blank share is 0.1% to 5.4% (the 60-bar features lose the most).
+- Future-data test (`research/leakage.py`): passes for the features and for
+  the regime labels on the real 794,497 bars, and a test confirms it catches a
+  deliberately planted peek at the next bar.
+- Volatility rose between periods: median ATR share of price is 46% higher in
+  validation. So fixed thresholds fail. Regime thresholds are trailing
+  quantiles of the previous 28,800 bars (about 21 trading days), refreshed
+  every 60 bars, from bars before each block only. Nothing is fitted.
+- **vol_state works out of sample.** Median volatility over the next 60 bars
+  rises low, normal, high, abnormal in both periods (research 1.31, 1.87,
+  3.11, 5.26; validation 1.88, 2.67, 4.33, 8.83, in units of 0.01%). Labels
+  last 12 to 29 minutes on average.
+- **trend_state fails and is rejected as defined.** Efficiency over the next
+  60 bars is not higher after a "trending" label (research 0.106 against
+  0.111 for "ranging"; validation 0.105 against 0.109), and the labels last
+  only 4 to 8 minutes. M1 gold behaves close to a random walk at 60 minutes.
+  Not retuned, to avoid fitting noise. Use only vol_state for now. A trend
+  label on longer bars (M15 or H1) is an open question.
+- Sessions (`research/sessions.py`, local city hours, daylight saving
+  handled): the London and New York overlap has the most movement and the
+  lowest cost against it (spread is 15% of ATR in research, 8% in validation,
+  against 27% to 34% in other sessions in research). Session definitions are
+  conventional, not measured. No-trade windows (rollover, Friday close,
+  Sunday open) cover 3.2% of bars.
 
 **Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
 validation periods only, 67 tests pass):

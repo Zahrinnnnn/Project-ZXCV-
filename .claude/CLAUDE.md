@@ -75,11 +75,11 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/data/` | `storage.py` (the one database module), `validation.py`, `historical.py`, `collector.py`, `report.py` |
 | `src/zxcv/core/splits.py` | Which research period a time falls in (research, validation, locked test) |
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
-| `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py` (spread profile) |
-| `scripts/cost_profile.py` | Spread by New York hour, research and validation periods |
-| `tests/` | 67 tests. Fake MT5, no real terminal |
+| `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
+| `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `tests/` | 88 tests. Fake MT5, no real terminal |
 
-Phases 0 and 1 are pushed. Phase 2 is started: cost profile done, features, sessions and regimes not yet.
+Phases 0 and 1 are pushed. Phase 2 is mostly built: costs, features, leakage test, sessions and a regime baseline. Not done: tick features, versioning, charts.
 
 ### Commands
 
@@ -102,6 +102,8 @@ No linter is set up yet.
 | 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
 | 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |
 | 2026-11-27 | Only data from 2024-01-01 is used. Periods: research to 2025-06-30, validation to 2026-03-31, final test after, locked until Phase 3. Database moved out of OneDrive via `ZXCV_DB_PATH` | User chose 2024 to 2026. The PRD requires separate research, validation and final test data. A synced folder would re-upload a 200 MB file on every write |
+| 2026-11-27 | Regime baseline: use `vol_state` only. `trend_state` failed out of sample and is rejected as defined. Regime thresholds are trailing quantiles from earlier bars, never fixed numbers | Volatility rose 46% between periods, so fixed thresholds break. Forward volatility ordered correctly by `vol_state` in both periods. Forward efficiency did not follow `trend_state` |
+| 2026-11-27 | Every feature and label function must pass the future-data test in `research/leakage.py` | Prevents look-ahead bias (PRD engine 2 and 8) |
 | 2026-11-27 | The research loader cannot load the final-test period. Costs for Phase 3 must not use the research-period spread (18 points). Use a recent or conservative value | Spread was 18 to 20 points through 2025 and is 26 to 41 now, so the locked test period costs about double |
 | 2026-11-27 | `pandas` and `numpy` declared as dependencies | Approved by the user for Phase 2, already installed |
 | 2026-11-27 | Broker zone `Europe/Athens` confirmed on 148 weekly reopens from 2024 to 2026 (147 exact) | Reopen converts to Sunday 18:00 New York time in every normal week |

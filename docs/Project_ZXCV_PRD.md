@@ -155,8 +155,8 @@ applications or processes.
 | # | Engine | Status | What exists, what is missing |
 |---|--------|--------|------------------------------|
 | 1 | Data | **Built** (Phases 0 and 1), tested on a demo account | Read-only MT5 connection, account and symbol checks, symbol suffix lookup (`XAUUSD.c`), closed bars, ticks, live quote monitor, validation (order, duplicates, crossed quotes, gaps, stale stretches), SQLite storage with broker, server, symbol and time zone on every dataset. Missing: CSV export |
-| 2 | Market Microstructure | Not started | Only spread statistics in the data report. Features come in Phase 2 |
-| 3 | Market Regime | Not started | Phase 2 |
+| 2 | Market Microstructure | **Partly started** (Phase 2) | Bar features built with a future-data test (`research/features.py`, `leakage.py`): returns, volatility, ATR, efficiency, tick activity, spread cost. Not started: tick-level features (only 14 days of ticks exist) |
+| 3 | Market Regime | **Partly built** (Phase 2) | Volatility regime (`vol_state`) validated out of sample. Trend regime (`trend_state`) failed out of sample and is rejected as defined. Sessions built in local city time |
 | 4 | Signal | Not started | Phase 3 |
 | 5 | Risk | Not started | Only the mode guard exists: live and demo modes are refused at startup. Risk engine is Phase 4 |
 | 6 | Execution | Not started | No order code exists. A test fails if any order call appears in the source. Phase 5 |
