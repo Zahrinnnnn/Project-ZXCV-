@@ -1,0 +1,64 @@
+{
+  "name": "gold_behavior",
+  "run_at_utc": "2026-11-27T11:55:46+00:00",
+  "code": {
+    "commit": "5349682b8dca6f2a05262b28a054581b1999ee62",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "period": "research"
+  },
+  "results": {
+    "size": {
+      "median_1m_range": 2.2399999999997817,
+      "median_daily_range": 99.57999999999993
+    },
+    "by_session": {
+      "london": 3.154,
+      "london_ny_overlap": 5.065,
+      "new_york": 3.168,
+      "off_hours": 3.476,
+      "tokyo": 3.54
+    },
+    "hours_with_big_drift_t": [],
+    "autocorr": {
+      "1": 0.0044,
+      "3": -0.0107,
+      "5": 0.0095,
+      "10": -0.0054,
+      "15": 0.0109,
+      "30": 0.0016,
+      "60": -0.0269
+    },
+    "variance_ratio": {
+      "5": 0.9367494634316552,
+      "15": 0.9567909907341666,
+      "60": 0.9023347400959444
+    },
+    "tails": {
+      "kurtosis": 42.73673080171726,
+      "top1pct_variance_share": 0.368859787641157,
+      "vol_memory_lag15": 0.30619040052054197,
+      "daily_range_corr": 0.4876268764605005
+    },
+    "daily_drift": {
+      "mean": -1.310974025973975,
+      "t": -0.16996218677358033
+    }
+  },
+  "notes": "Descriptive only. No strategy, no pass bar. Validation was not loaded."
+}

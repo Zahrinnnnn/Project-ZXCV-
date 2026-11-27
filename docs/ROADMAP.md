@@ -302,6 +302,15 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
+### How gold behaves, 2026 research period (2026-11-27, descriptive, no strategy)
+
+`scripts/gold_behavior.py`, record `results/2026-11-27_gold_behavior.json`. Jan to Jun 2026, 174,638 bars, price 3,945 to 5,593. Validation not loaded.
+Size: median 1-minute range $2.24, median daily range $99.6 (10th to 90th percentile $44 to $216). The $0.34 spread is 15% of a 1-minute range and 0.34% of a day.
+When: mean 5-minute move is $5.07 in the London and New York overlap against $3.2 to $3.5 elsewhere. Busiest UTC hours 13 to 15 (about $5) and 0 to 1.
+Direction: returns are close to a random walk. Lag-1 autocorrelation within about 0.03 of zero at 1 to 60 minutes (best t -2.57 at 3 minutes, rho -0.011). Variance ratio 0.94, 0.96, 0.90 at 5, 15, 60 minutes (mild reversal, not tested for significance). No hour of day has a drift with |t| above 2.8. Mean daily change -$1.3 (t -0.17).
+Volatility is the predictable part: kurtosis 42.7, the biggest 1% of minutes make 37% of variance, volatility memory 0.39 at lag 1 and 0.26 at lag 60, today's range correlates 0.49 with yesterday's, and after the most active 10% of 10-minute spells the next 10 minutes move 2.5 times the average. The day's high and low often fall at UTC 23 to 0, partly an artefact of cutting the day at UTC midnight.
+Reading: size and timing are predictable, direction is not. Nothing here is a strategy.
+
 ### S003 momentum after a large 5-minute move, all sessions: rejected at step 0 (2026-11-27)
 
 Spec `docs/strategies/S003_session_momentum.md`, approved by the user, research period 2026-01-01 to 2026-06-30. Continuation before cost
