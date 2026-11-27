@@ -302,6 +302,10 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
+### S007 random-walk strategies: R2 rejected at step 0 (2026-11-27)
+
+`docs/strategies/S007_random_walk_strategies.md`. R1 random-side benchmark: net -0.39 per trade, about one cost, so the simulator is unbiased. R2 variance-ratio trader: -0.13 per trade (t -0.2), halves flip sign, rejected. R3 break-even table: a 10-minute direction call must be right about 55% of the time to pay a typical $0.47 cost. Sixth rejected idea. Record `results/2026-11-27_s007_random_walk_strategies.json`.
+
 ### S005 Monte Carlo random-walk null: spec written, waiting for approval (2026-11-27)
 
 `docs/strategies/S005_monte_carlo_null.md`. Runs the unchanged S004 step 0 pipeline on simulated random-walk bars, to measure how often the procedure passes by chance and to check the simulator and cost model for bias. Not a strategy. Plots need `matplotlib` (dev-new-dependency, user's yes). Model 2 (volatility-clustered) later.

@@ -1,0 +1,342 @@
+{
+  "name": "s007_random_walk_strategies",
+  "run_at_utc": "2026-11-27T12:38:23+00:00",
+  "code": {
+    "commit": "d743811e0a192bbe6f7cb69cea96d16bb3afc737",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "vr_low": 0.8,
+    "vr_high": 1.2,
+    "seeds": 20,
+    "t_bar": 3.0,
+    "min_trades": 1000
+  },
+  "results": {
+    "R2_passed": false,
+    "R2_checks": {
+      "net_above_zero": false,
+      "t_above_bar": false,
+      "enough_trades": true,
+      "both_halves_positive": false,
+      "above_R1_p95": true
+    },
+    "R1_conservative": {
+      "mean_net": -0.3918935297361642,
+      "p95_net": -0.31094816430329564,
+      "min_net": -0.49662051654559025,
+      "max_net": -0.2695142559204032,
+      "trades_per_seed": 9026.85,
+      "hit_rate": 0.4450573050371255
+    },
+    "R1_optimistic": {
+      "mean_net": -0.38866161091730583,
+      "p95_net": -0.3082103097722947,
+      "min_net": -0.49180046435632685,
+      "max_net": -0.26522301477254434,
+      "trades_per_seed": 9026.85,
+      "hit_rate": 0.4454548861757554
+    },
+    "R2_all_conservative": {
+      "trades": 1265,
+      "placed": 1265,
+      "win_rate": 0.4893280632411067,
+      "avg_win": 4.4930941815884395,
+      "avg_loss": -4.563100740400277,
+      "net": -0.1316504188895926,
+      "t": -0.15625762014720698,
+      "days": 91,
+      "drawdown": 299.77700704427025,
+      "worst": -22.707274729128503,
+      "halves": {
+        "feb_mar": 0.22113372481439686,
+        "apr_jun": -0.31654331348144255
+      },
+      "by_session": {
+        "london": {
+          "trades": 337,
+          "net": -0.11580232705613895
+        },
+        "london_ny_overlap": {
+          "trades": 315,
+          "net": 0.029132115635494005
+        },
+        "new_york": {
+          "trades": 361,
+          "net": -0.34774195866763463
+        },
+        "off_hours": {
+          "trades": 73,
+          "net": -0.5162456349907495
+        },
+        "tokyo": {
+          "trades": 179,
+          "net": 0.14822215827231483
+        }
+      }
+    },
+    "R2_fade_conservative": {
+      "trades": 909,
+      "placed": 909,
+      "win_rate": 0.48404840484048406,
+      "avg_win": 4.270745754146714,
+      "avg_loss": -4.248608714774221,
+      "net": -0.12482877382239324,
+      "t": -0.7279387622487978,
+      "days": 76,
+      "drawdown": 218.29391738148234,
+      "worst": -16.409837739887852,
+      "halves": {
+        "feb_mar": 0.06403822921007707,
+        "apr_jun": -0.22498551785476392
+      },
+      "by_session": {
+        "london": {
+          "trades": 255,
+          "net": -0.2396073303694255
+        },
+        "london_ny_overlap": {
+          "trades": 228,
+          "net": 0.06929925741526202
+        },
+        "new_york": {
+          "trades": 272,
+          "net": -0.15151766293002666
+        },
+        "off_hours": {
+          "trades": 46,
+          "net": -0.8447673178688231
+        },
+        "tokyo": {
+          "trades": 108,
+          "net": 0.1102072600731612
+        }
+      }
+    },
+    "R2_follow_conservative": {
+      "trades": 356,
+      "placed": 356,
+      "win_rate": 0.5028089887640449,
+      "avg_win": 5.0396489752999445,
+      "avg_loss": -5.396415768754064,
+      "net": -0.14906860812016634,
+      "t": 0.22594324911258562,
+      "days": 36,
+      "drawdown": 172.1540028472335,
+      "worst": -22.707274729128503,
+      "halves": {
+        "feb_mar": 0.6335094007757363,
+        "apr_jun": -0.5469896295926591
+      },
+      "by_session": {
+        "london": {
+          "trades": 82,
+          "net": 0.26920103690591063
+        },
+        "london_ny_overlap": {
+          "trades": 87,
+          "net": -0.0761334973045876
+        },
+        "new_york": {
+          "trades": 89,
+          "net": -0.94743868271965
+        },
+        "off_hours": {
+          "trades": 27,
+          "net": 0.043457972875598105
+        },
+        "tokyo": {
+          "trades": 71,
+          "net": 0.20604763722314004
+        }
+      }
+    },
+    "R2_all_optimistic": {
+      "trades": 1265,
+      "placed": 1265,
+      "win_rate": 0.4893280632411067,
+      "avg_win": 4.4930941815884395,
+      "avg_loss": -4.563100740400277,
+      "net": -0.1316504188895926,
+      "t": -0.15625762014720698,
+      "days": 91,
+      "drawdown": 299.77700704427025,
+      "worst": -22.707274729128503,
+      "halves": {
+        "feb_mar": 0.22113372481439686,
+        "apr_jun": -0.31654331348144255
+      },
+      "by_session": {
+        "london": {
+          "trades": 337,
+          "net": -0.11580232705613895
+        },
+        "london_ny_overlap": {
+          "trades": 315,
+          "net": 0.029132115635494005
+        },
+        "new_york": {
+          "trades": 361,
+          "net": -0.34774195866763463
+        },
+        "off_hours": {
+          "trades": 73,
+          "net": -0.5162456349907495
+        },
+        "tokyo": {
+          "trades": 179,
+          "net": 0.14822215827231483
+        }
+      }
+    },
+    "R2_fade_optimistic": {
+      "trades": 909,
+      "placed": 909,
+      "win_rate": 0.48404840484048406,
+      "avg_win": 4.270745754146714,
+      "avg_loss": -4.248608714774221,
+      "net": -0.12482877382239324,
+      "t": -0.7279387622487978,
+      "days": 76,
+      "drawdown": 218.29391738148234,
+      "worst": -16.409837739887852,
+      "halves": {
+        "feb_mar": 0.06403822921007707,
+        "apr_jun": -0.22498551785476392
+      },
+      "by_session": {
+        "london": {
+          "trades": 255,
+          "net": -0.2396073303694255
+        },
+        "london_ny_overlap": {
+          "trades": 228,
+          "net": 0.06929925741526202
+        },
+        "new_york": {
+          "trades": 272,
+          "net": -0.15151766293002666
+        },
+        "off_hours": {
+          "trades": 46,
+          "net": -0.8447673178688231
+        },
+        "tokyo": {
+          "trades": 108,
+          "net": 0.1102072600731612
+        }
+      }
+    },
+    "R2_follow_optimistic": {
+      "trades": 356,
+      "placed": 356,
+      "win_rate": 0.5028089887640449,
+      "avg_win": 5.0396489752999445,
+      "avg_loss": -5.396415768754064,
+      "net": -0.14906860812016634,
+      "t": 0.22594324911258562,
+      "days": 36,
+      "drawdown": 172.1540028472335,
+      "worst": -22.707274729128503,
+      "halves": {
+        "feb_mar": 0.6335094007757363,
+        "apr_jun": -0.5469896295926591
+      },
+      "by_session": {
+        "london": {
+          "trades": 82,
+          "net": 0.26920103690591063
+        },
+        "london_ny_overlap": {
+          "trades": 87,
+          "net": -0.0761334973045876
+        },
+        "new_york": {
+          "trades": 89,
+          "net": -0.94743868271965
+        },
+        "off_hours": {
+          "trades": 27,
+          "net": 0.043457972875598105
+        },
+        "tokyo": {
+          "trades": 71,
+          "net": 0.20604763722314004
+        }
+      }
+    },
+    "R2_matched_placebo": {
+      "mean_net": -0.39958651390017985,
+      "p95_net": -0.1522380131120065,
+      "min_net": -0.7182643752482915,
+      "max_net": -0.0492696145968757
+    },
+    "R3": [
+      {
+        "decile": 1,
+        "mean_D": 2.7032810285729187,
+        "needed_hit_rate": 0.5869313983696538
+      },
+      {
+        "decile": 2,
+        "mean_D": 3.37884835890912,
+        "needed_hit_rate": 0.5695503245596589
+      },
+      {
+        "decile": 3,
+        "mean_D": 3.8339583389511933,
+        "needed_hit_rate": 0.5612943540915695
+      },
+      {
+        "decile": 4,
+        "mean_D": 4.270615994373746,
+        "needed_hit_rate": 0.555027190529328
+      },
+      {
+        "decile": 5,
+        "mean_D": 4.744470763603607,
+        "needed_hit_rate": 0.5495313411566918
+      },
+      {
+        "decile": 6,
+        "mean_D": 5.282495917317034,
+        "needed_hit_rate": 0.544486546450443
+      },
+      {
+        "decile": 7,
+        "mean_D": 5.984846811310642,
+        "needed_hit_rate": 0.5392658337646802
+      },
+      {
+        "decile": 8,
+        "mean_D": 6.975503079040202,
+        "needed_hit_rate": 0.5336893263951272
+      },
+      {
+        "decile": 9,
+        "mean_D": 8.673542489358391,
+        "needed_hit_rate": 0.5270938892947515
+      },
+      {
+        "decile": 10,
+        "mean_D": 14.490047973189006,
+        "needed_hit_rate": 0.5162180277411657
+      }
+    ]
+  },
+  "notes": ""
+}

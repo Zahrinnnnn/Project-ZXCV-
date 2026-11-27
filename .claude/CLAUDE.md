@@ -79,6 +79,7 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
 | `src/zxcv/research/spread_gate.py`, `scripts/spread_gate_report.py` | Spread gate: round-trip cost, spread state against its recent median, optional adaptive slippage, and allow only if expected move is at least 2 times cost. Research code, no orders |
 | `src/zxcv/research/entry_plan.py` | Entry plan that adapts to the live spread: cost, skip if too wide or move too small, entry, stop and target set from bid and ask. Pure function, no orders, no sizing |
+| `src/zxcv/research/rwstrategies.py`, `scripts/rw_study.py` | S007: random-side benchmark, variance-ratio trader, break-even accuracy table. Market entry, target and stop at one forecast move on M1 bars. R2 rejected |
 | `src/zxcv/research/volstructures.py`, `scripts/structure_study.py` | S004 step 0: simulator for pending-order structures on M1 bars (breakout straddle, limit fade) under a conservative and an optimistic same-bar rule. Both rejected |
 | `src/zxcv/research/volforecast.py`, `scripts/volatility_study.py` | V001: forecast of the next 5, 10, 30 minutes of volatility (size, not direction), least squares on past volatility and time of day. Passed on research and validation |
 | `scripts/gold_behavior.py` | Descriptive study of how gold behaves (size, timing, autocorrelation, volatility clustering), research period |
@@ -92,7 +93,7 @@ Working principle: research first, validate second, automate execution last. The
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 141 tests. Fake MT5, no real terminal |
+| `tests/` | 147 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -114,6 +115,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | S007 random-walk strategies. R1 random-side benchmark loses $0.39 per trade (about one cost), so the simulator is unbiased. R2 (trade against or with the last 10-minute move depending on a 6-hour variance ratio) loses $0.13 per trade, t -0.16, halves flip sign, rejected at step 0. R3: a direction call must be right about 55% of the time at a typical D to pay the $0.47 cost. Versions tried: 1. Stop rule applies | User asked for all three kinds. Pass bar written in the spec before the code. Details in `docs/strategies/S007_random_walk_strategies.md` |
 | 2026-11-27 | S004 (volatility-driven order structures, D from the V001 forecast) rejected at step 0, both. A breakout straddle -$0.98 per trade (conservative), B limit fade -$0.45 (t -2.7, same under both ordering rules). B's loss is about one round-trip cost, so before cost it is near zero, as a random walk gives. Forecast beats plain volatility by $0.02 to $0.03 only. Versions tried: 1. Stop rule applies, no new idea without the user's say | Pass bar written in the spec before the run, approved by the user. Details in `docs/strategies/S004_volatility_structures.md` |
 | 2026-11-27 | **V001 volatility forecast passed** research (R-squared 0.37 to 0.49, t above 5.9 against persistence) and validation (R-squared 0.38 to 0.52, top decile 3.2 to 3.6 times the bottom) at 5, 10 and 30 minutes. It forecasts size, not direction. Next: decide how to use it (gate, stops, sizing) as its own spec | User asked for a volatility-based model after gold_behavior showed volatility clusters and direction does not. Pass bar written before the run. Details in `docs/strategies/V001_volatility_forecast.md` |
 | 2026-11-27 | S003 (momentum after a large 5-minute move, all sessions) rejected at step 0. Continuation -$0.08, -$0.19, -$0.24 at 3, 5, 10 minutes against a $0.47 bar, the sign leaned to reversal, t inside noise. Versions tried: 1. Stop rule applies, no new idea without the user's say | Pass bar written in the spec before the run, approved by the user. Details in `docs/strategies/S003_session_momentum.md` |

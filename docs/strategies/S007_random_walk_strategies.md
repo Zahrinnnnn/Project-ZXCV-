@@ -1,6 +1,6 @@
 # S007: Random-walk strategies (R1 benchmark, R2 deviation trader, R3 break-even accuracy)
 
-**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("all 3"). Spec fixed before any code.**
+**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("all 3"). Spec fixed before any code. R2 REJECTED at step 0 the same day.** See the result at the end.
 **Follows:** PRD section 10, shortened. Same data, costs, gates, forecast and simulator rules as S004 (`docs/strategies/S004_volatility_structures.md`).
 **Search rule:** the user asked for these on 2026-11-27, so the stop rule is lifted for this one spec.
 
@@ -52,4 +52,20 @@ For each tenth of the forecast D, with target and stop both D and a cost C of $0
 - Time exits mean the R3 formula is approximate.
 - V001 was passed on the same year of data.
 - A positive R2 result would still need validation and a forward test before real money. It would not mean a random walk was beaten. It would mean gold was not one at those times.
-- Versions tried: 0.
+- Versions tried: 1.
+
+## Result (2026-11-27): R2 REJECTED, R1 and R3 done
+
+`scripts/rw_study.py`, `research/rwstrategies.py`, record `results/2026-11-27_s007_random_walk_strategies.json`. Test span 2026-02-01 to 2026-06-30, dollars per ounce per trade.
+The conservative and optimistic rules give the same numbers here: with market entry and a target of about $4.5, a single minute rarely touches both levels.
+
+**R1 benchmark (random side, 20 seeds, about 9,000 trades each):** net -0.392 on average (range -0.497 to -0.270, 95th percentile -0.311). Target reached before stop 44.5% of the time, not 50%, because the target must also pay the spread and slippage. About one cost lost per trade, as a random walk gives. The simulator is not biased.
+
+**R2 (variance-ratio trader):** VR below 0.8 at 13% of eligible decisions, above 1.2 at 5%. 1,265 trades, net **-0.132** (t -0.16), halves +0.221 / -0.317. Fade 909 trades -0.125 (t -0.73), follow 356 trades -0.149 (t +0.23).
+Pass bar: net above zero fails, t above 3 fails, both halves positive fails. Trades 1,265 and above R1's 95th percentile pass. Rejected.
+Diagnostic added after the first run (not part of the bar): random side at the same times R2 trades, 20 seeds, mean -0.400, 95th percentile -0.152, best -0.049. R2 at -0.132 sits about at that 95th percentile, from 20 seeds only. So R2 loses less than random but still loses, and the halves flip sign, which is what noise gives.
+
+**R3 break-even accuracy** (target = stop = D, cost $0.47): the call must be right 58.7% of the time for the smallest tenth of D ($2.70), 55.5% at the middle ($4.27), 51.6% at the largest tenth ($14.49). Realized target-before-stop was 44.5% (random) and 47.3% (R2), so R2 is still about 8 points under its break-even.
+
+Reading: gold is not a random walk at these times in any way that pays after cost. The best we have is a small reduction of the loss, not a profit. The break-even table is the useful part: a future signal must be right more than about 55% of the time at a typical 10-minute D.
+Not tested: other VR bands or windows, other targets, validation (not loaded). Under the stop rule, no new idea without the user's say.
