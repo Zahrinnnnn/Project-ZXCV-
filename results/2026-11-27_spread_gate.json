@@ -1,8 +1,8 @@
 {
   "name": "spread_gate",
-  "run_at_utc": "2026-11-27T10:57:55+00:00",
+  "run_at_utc": "2026-11-27T11:39:06+00:00",
   "code": {
-    "commit": "688b229a0b6a260c260d5fcd0873689a64db3d6d",
+    "commit": "306993f628a217ca5739a1fe690c6d89dae20836",
     "uncommitted_changes": true
   },
   "environment": {
@@ -12,22 +12,23 @@
   },
   "data": {
     "research": {
-      "sha256": "e3e5121fa8e56057690d44a426fe2d504307a5d659bc4c34adb266edc9d56c00",
-      "rows": 206792,
-      "first": "2024-11-15T06:49:00+00:00",
-      "last": "2025-06-30T23:59:00+00:00"
+      "sha256": "a7b172d1f104ce3d960b290ad7c98483cdfcbbdd507112558a7559ab87292350",
+      "rows": 707170,
+      "first": "2023-01-02T23:00:00+00:00",
+      "last": "2024-12-31T19:00:00+00:00"
     },
     "validation": {
-      "sha256": "8330fd5e29c4712bdab4995d50cdaf245f25f7f497770c60e2f9172e8ed90b20",
-      "rows": 179087,
-      "first": "2025-07-01T00:00:00+00:00",
-      "last": "2025-12-31T21:57:00+00:00"
+      "sha256": "27be85a59b740e480a17946225c43c3563b2889ea41fb31b2cc7c434fdaff5b9",
+      "rows": 354244,
+      "first": "2025-01-01T23:00:00+00:00",
+      "last": "2025-12-31T18:00:00+00:00"
     }
   },
   "params": {
-    "dataset_id": 1,
+    "dataset_id": 3,
     "min_ratio": 2.0,
     "slippage_points": 5.0,
+    "exit_slippage_points": 8.0,
     "flat_points": 41.0,
     "holds": [
       3,
@@ -41,244 +42,244 @@
       {
         "hold_min": 3,
         "case": "own spread",
-        "open_pct": 98.1,
-        "open_pct_london": 98.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 96.9,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.5
+        "open_pct": 30.2,
+        "open_pct_london": 27.0,
+        "open_pct_london_ny_overlap": 80.3,
+        "open_pct_new_york": 28.3,
+        "open_pct_off_hours": 9.8,
+        "open_pct_tokyo": 9.7
       },
       {
         "hold_min": 3,
         "case": "flat 41",
-        "open_pct": 59.5,
-        "open_pct_london": 61.3,
-        "open_pct_london_ny_overlap": 87.4,
-        "open_pct_new_york": 48.2,
-        "open_pct_off_hours": 34.8,
-        "open_pct_tokyo": 52.4
+        "open_pct": 15.5,
+        "open_pct_london": 7.0,
+        "open_pct_london_ny_overlap": 56.3,
+        "open_pct_new_york": 12.6,
+        "open_pct_off_hours": 2.9,
+        "open_pct_tokyo": 4.4
       },
       {
         "hold_min": 3,
         "case": "own, adaptive slip",
-        "open_pct": 98.1,
-        "open_pct_london": 98.4,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 96.9,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.5
+        "open_pct": 23.8,
+        "open_pct_london": 21.4,
+        "open_pct_london_ny_overlap": 61.3,
+        "open_pct_new_york": 23.4,
+        "open_pct_off_hours": 7.5,
+        "open_pct_tokyo": 8.0
       },
       {
         "hold_min": 3,
         "case": "flat 41, adaptive slip",
-        "open_pct": 56.9,
-        "open_pct_london": 58.0,
-        "open_pct_london_ny_overlap": 83.6,
-        "open_pct_new_york": 46.7,
-        "open_pct_off_hours": 32.9,
-        "open_pct_tokyo": 50.5
+        "open_pct": 10.4,
+        "open_pct_london": 4.8,
+        "open_pct_london_ny_overlap": 36.1,
+        "open_pct_new_york": 9.1,
+        "open_pct_off_hours": 2.1,
+        "open_pct_tokyo": 3.3
       },
       {
         "hold_min": 5,
         "case": "own spread",
-        "open_pct": 98.3,
-        "open_pct_london": 98.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 97.3,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.8
+        "open_pct": 45.9,
+        "open_pct_london": 53.5,
+        "open_pct_london_ny_overlap": 90.4,
+        "open_pct_new_york": 44.8,
+        "open_pct_off_hours": 19.3,
+        "open_pct_tokyo": 19.4
       },
       {
         "hold_min": 5,
         "case": "flat 41",
-        "open_pct": 77.1,
-        "open_pct_london": 83.2,
-        "open_pct_london_ny_overlap": 94.2,
-        "open_pct_new_york": 68.9,
-        "open_pct_off_hours": 50.0,
-        "open_pct_tokyo": 68.6
+        "open_pct": 27.3,
+        "open_pct_london": 21.9,
+        "open_pct_london_ny_overlap": 76.5,
+        "open_pct_new_york": 24.8,
+        "open_pct_off_hours": 8.4,
+        "open_pct_tokyo": 9.2
       },
       {
         "hold_min": 5,
         "case": "own, adaptive slip",
-        "open_pct": 98.3,
-        "open_pct_london": 98.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 97.3,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.7
+        "open_pct": 41.7,
+        "open_pct_london": 48.1,
+        "open_pct_london_ny_overlap": 82.4,
+        "open_pct_new_york": 41.2,
+        "open_pct_off_hours": 17.0,
+        "open_pct_tokyo": 17.6
       },
       {
         "hold_min": 5,
         "case": "flat 41, adaptive slip",
-        "open_pct": 75.9,
-        "open_pct_london": 81.6,
-        "open_pct_london_ny_overlap": 93.4,
-        "open_pct_new_york": 68.1,
-        "open_pct_off_hours": 48.6,
-        "open_pct_tokyo": 67.4
+        "open_pct": 22.5,
+        "open_pct_london": 18.1,
+        "open_pct_london_ny_overlap": 61.0,
+        "open_pct_new_york": 21.1,
+        "open_pct_off_hours": 6.8,
+        "open_pct_tokyo": 8.1
       },
       {
         "hold_min": 10,
         "case": "own spread",
-        "open_pct": 98.3,
-        "open_pct_london": 98.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 97.4,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.9
+        "open_pct": 64.2,
+        "open_pct_london": 80.1,
+        "open_pct_london_ny_overlap": 96.1,
+        "open_pct_new_york": 64.3,
+        "open_pct_off_hours": 30.9,
+        "open_pct_tokyo": 37.5
       },
       {
         "hold_min": 10,
         "case": "flat 41",
-        "open_pct": 93.1,
-        "open_pct_london": 97.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 90.1,
-        "open_pct_off_hours": 63.6,
-        "open_pct_tokyo": 88.2
+        "open_pct": 48.4,
+        "open_pct_london": 56.5,
+        "open_pct_london_ny_overlap": 91.1,
+        "open_pct_new_york": 47.5,
+        "open_pct_off_hours": 20.8,
+        "open_pct_tokyo": 22.5
       },
       {
         "hold_min": 10,
         "case": "own, adaptive slip",
-        "open_pct": 98.3,
-        "open_pct_london": 98.5,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 97.4,
-        "open_pct_off_hours": 65.8,
-        "open_pct_tokyo": 98.9
+        "open_pct": 62.6,
+        "open_pct_london": 77.7,
+        "open_pct_london_ny_overlap": 94.4,
+        "open_pct_new_york": 63.1,
+        "open_pct_off_hours": 29.8,
+        "open_pct_tokyo": 36.4
       },
       {
         "hold_min": 10,
         "case": "flat 41, adaptive slip",
-        "open_pct": 93.0,
-        "open_pct_london": 97.4,
-        "open_pct_london_ny_overlap": 95.9,
-        "open_pct_new_york": 90.0,
-        "open_pct_off_hours": 63.4,
-        "open_pct_tokyo": 88.0
+        "open_pct": 45.6,
+        "open_pct_london": 52.6,
+        "open_pct_london_ny_overlap": 86.7,
+        "open_pct_new_york": 45.1,
+        "open_pct_off_hours": 19.1,
+        "open_pct_tokyo": 21.2
       }
     ],
     "validation": [
       {
         "hold_min": 3,
         "case": "own spread",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.5,
-        "open_pct_tokyo": 99.1
+        "open_pct": 69.9,
+        "open_pct_london": 83.2,
+        "open_pct_london_ny_overlap": 89.8,
+        "open_pct_new_york": 58.9,
+        "open_pct_off_hours": 45.0,
+        "open_pct_tokyo": 57.9
       },
       {
         "hold_min": 3,
         "case": "flat 41",
-        "open_pct": 76.0,
-        "open_pct_london": 78.4,
-        "open_pct_london_ny_overlap": 92.8,
-        "open_pct_new_york": 68.3,
-        "open_pct_off_hours": 47.6,
-        "open_pct_tokyo": 71.4
+        "open_pct": 58.2,
+        "open_pct_london": 64.3,
+        "open_pct_london_ny_overlap": 85.8,
+        "open_pct_new_york": 46.8,
+        "open_pct_off_hours": 35.5,
+        "open_pct_tokyo": 48.4
       },
       {
         "hold_min": 3,
         "case": "own, adaptive slip",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.5,
-        "open_pct_tokyo": 99.1
+        "open_pct": 68.6,
+        "open_pct_london": 80.9,
+        "open_pct_london_ny_overlap": 88.8,
+        "open_pct_new_york": 58.0,
+        "open_pct_off_hours": 43.9,
+        "open_pct_tokyo": 56.7
       },
       {
         "hold_min": 3,
         "case": "flat 41, adaptive slip",
-        "open_pct": 74.5,
-        "open_pct_london": 76.3,
-        "open_pct_london_ny_overlap": 91.4,
-        "open_pct_new_york": 67.5,
-        "open_pct_off_hours": 46.3,
-        "open_pct_tokyo": 70.0
+        "open_pct": 55.9,
+        "open_pct_london": 61.1,
+        "open_pct_london_ny_overlap": 81.6,
+        "open_pct_new_york": 45.4,
+        "open_pct_off_hours": 34.1,
+        "open_pct_tokyo": 47.1
       },
       {
         "hold_min": 5,
         "case": "own spread",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.6,
-        "open_pct_tokyo": 99.1
+        "open_pct": 78.5,
+        "open_pct_london": 92.6,
+        "open_pct_london_ny_overlap": 91.2,
+        "open_pct_new_york": 68.6,
+        "open_pct_off_hours": 52.5,
+        "open_pct_tokyo": 68.0
       },
       {
         "hold_min": 5,
         "case": "flat 41",
-        "open_pct": 87.9,
-        "open_pct_london": 93.9,
-        "open_pct_london_ny_overlap": 95.5,
-        "open_pct_new_york": 79.0,
-        "open_pct_off_hours": 56.2,
-        "open_pct_tokyo": 86.4
+        "open_pct": 70.8,
+        "open_pct_london": 82.6,
+        "open_pct_london_ny_overlap": 90.0,
+        "open_pct_new_york": 59.5,
+        "open_pct_off_hours": 45.5,
+        "open_pct_tokyo": 60.4
       },
       {
         "hold_min": 5,
         "case": "own, adaptive slip",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.6,
-        "open_pct_tokyo": 99.1
+        "open_pct": 78.2,
+        "open_pct_london": 92.1,
+        "open_pct_london_ny_overlap": 91.1,
+        "open_pct_new_york": 68.5,
+        "open_pct_off_hours": 52.2,
+        "open_pct_tokyo": 67.7
       },
       {
         "hold_min": 5,
         "case": "flat 41, adaptive slip",
-        "open_pct": 87.5,
-        "open_pct_london": 93.4,
-        "open_pct_london_ny_overlap": 95.3,
-        "open_pct_new_york": 78.9,
-        "open_pct_off_hours": 55.8,
-        "open_pct_tokyo": 85.8
+        "open_pct": 69.9,
+        "open_pct_london": 81.1,
+        "open_pct_london_ny_overlap": 89.3,
+        "open_pct_new_york": 58.9,
+        "open_pct_off_hours": 44.9,
+        "open_pct_tokyo": 59.6
       },
       {
         "hold_min": 10,
         "case": "own spread",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.6,
-        "open_pct_tokyo": 99.1
+        "open_pct": 82.8,
+        "open_pct_london": 94.4,
+        "open_pct_london_ny_overlap": 91.3,
+        "open_pct_new_york": 75.1,
+        "open_pct_off_hours": 57.2,
+        "open_pct_tokyo": 74.2
       },
       {
         "hold_min": 10,
         "case": "flat 41",
-        "open_pct": 96.9,
-        "open_pct_london": 99.1,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 93.7,
-        "open_pct_off_hours": 63.7,
-        "open_pct_tokyo": 97.6
+        "open_pct": 80.9,
+        "open_pct_london": 93.6,
+        "open_pct_london_ny_overlap": 91.3,
+        "open_pct_new_york": 71.9,
+        "open_pct_off_hours": 54.8,
+        "open_pct_tokyo": 71.7
       },
       {
         "hold_min": 10,
         "case": "own, adaptive slip",
-        "open_pct": 99.1,
-        "open_pct_london": 99.3,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 99.2,
-        "open_pct_off_hours": 66.6,
-        "open_pct_tokyo": 99.1
+        "open_pct": 82.8,
+        "open_pct_london": 94.4,
+        "open_pct_london_ny_overlap": 91.3,
+        "open_pct_new_york": 75.1,
+        "open_pct_off_hours": 57.2,
+        "open_pct_tokyo": 74.1
       },
       {
         "hold_min": 10,
         "case": "flat 41, adaptive slip",
-        "open_pct": 96.9,
-        "open_pct_london": 99.1,
-        "open_pct_london_ny_overlap": 96.2,
-        "open_pct_new_york": 93.7,
-        "open_pct_off_hours": 63.7,
-        "open_pct_tokyo": 97.6
+        "open_pct": 80.8,
+        "open_pct_london": 93.5,
+        "open_pct_london_ny_overlap": 91.3,
+        "open_pct_new_york": 71.8,
+        "open_pct_off_hours": 54.7,
+        "open_pct_tokyo": 71.6
       }
     ]
   },

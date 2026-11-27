@@ -79,6 +79,7 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
 | `src/zxcv/research/spread_gate.py`, `scripts/spread_gate_report.py` | Spread gate: round-trip cost, spread state against its recent median, optional adaptive slippage, and allow only if expected move is at least 2 times cost. Research code, no orders |
 | `src/zxcv/research/entry_plan.py` | Entry plan that adapts to the live spread: cost, skip if too wide or move too small, entry, stop and target set from bid and ask. Pure function, no orders, no sizing |
+| `src/zxcv/research/momentum.py`, `scripts/momentum_study.py` | S003 step 0: continuation after a large 5-minute move, all sessions, research period only. Rejected |
 | `src/zxcv/research/breakout.py`, `scripts/breakout_study.py` | S002 step 0: continuation after a break out of a quiet range, research period only, with two placebos |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py`, `scripts/shape_study_gated.py` | S001 step 0: reversal by move size, research period only. The gated script is v0.3 with the spread gate |
@@ -88,7 +89,7 @@ Working principle: research first, validate second, automate execution last. The
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 126 tests. Fake MT5, no real terminal |
+| `tests/` | 130 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -110,7 +111,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
-| 2026-11-27 | S003 (momentum after a large 5-minute move, all sessions) drafted, waiting for approval. Pass bar $0.47 continuation with t above 2.8, net of adaptive cost above zero, at least 1,000 trades, above both placebos. No code yet | User asked for a scalping strategy across all sessions that uses the measured costs. Spec first per the project rules. Details in `docs/strategies/S003_session_momentum.md` |
+| 2026-11-27 | S003 (momentum after a large 5-minute move, all sessions) rejected at step 0. Continuation -$0.08, -$0.19, -$0.24 at 3, 5, 10 minutes against a $0.47 bar, the sign leaned to reversal, t inside noise. Versions tried: 1. Stop rule applies, no new idea without the user's say | Pass bar written in the spec before the run, approved by the user. Details in `docs/strategies/S003_session_momentum.md` |
 | 2026-11-27 | **Research uses 2026 only and the 2026 lock is removed.** Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31. Only data after 2026-12-31 is locked (none exists yet). Earlier years were deleted from `hfm.db` on the same day | User decision. About 11 months of data, so t statistics are weaker, and nothing unseen remains for a final test. Any later pass needs a forward test on new data | 
 | 2026-11-27 | Spread state is now in points against the recent median (normal up to 2 above, so 34 to 36; abnormal more than 12 above). Slippage is 5 points in and 8 points out, widening up to 4 times in fast markets. Round trip at 34 points is $0.47 | User decision, from the real HFM deal history: entry median 1 point (p90 22), exit median 3 (p90 30), stops and targets filled at the level, 97 market deals, rough. Replaces the 5-points-a-side guess |
 | 2026-11-27 | **Research data is HFM only** (`XAUUSDc`, `hfm.db`, 2023-01-03 onward). Research 2023 to 2024, validation 2025, final test 2026 locked. The earlier broker and its databases were removed. Reports not yet rerun | User decision. HFM spread rose from 22 to 34 points and is flat at 34 in 2026, so the old strategy verdicts (cheaper earlier-broker 2025 data) need a rerun | 

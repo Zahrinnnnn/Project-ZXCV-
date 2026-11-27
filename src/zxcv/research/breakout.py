@@ -46,11 +46,11 @@ def signal(bars: pd.DataFrame) -> pd.Series:
     return pd.Series(np.where(compressed(r["width"]), direction, 0), index=bars.index)
 
 
-def eligible(bars: pd.DataFrame, point: float, hold: int) -> pd.Series:
+def eligible(bars: pd.DataFrame, point: float, hold: int, adaptive: bool = False) -> pd.Series:
     """Open spread gate, not a no-trade window, and a known volatility state that is not abnormal."""
     vol = classify(bar_features(bars, point))["vol_state"]
     base = ~label_sessions(bars.index)["no_trade"].to_numpy() & vol.isin(["low", "normal", "high"]).to_numpy()
-    return pd.Series(base, index=bars.index) & spread_gate(bars, point, hold)["allow"]
+    return pd.Series(base, index=bars.index) & spread_gate(bars, point, hold, adaptive=adaptive)["allow"]
 
 
 def pick_trades(direction: pd.Series, ok: pd.Series, hold: int) -> pd.Series:

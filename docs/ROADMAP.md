@@ -302,6 +302,14 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
+### S003 momentum after a large 5-minute move, all sessions: rejected at step 0 (2026-11-27)
+
+Spec `docs/strategies/S003_session_momentum.md`, approved by the user, research period 2026-01-01 to 2026-06-30. Continuation before cost
+-$0.081 (t -1.67), -$0.185 (t -0.73), -$0.238 (t -1.26) at 3, 5, 10 minutes, against a $0.47 bar and an average adaptive cost of $0.53.
+Negative at every hold, so large moves leaned to reverse, most in New York and the overlap. Not significant. All sessions below own cost
+except Tokyo at 10 minutes (one cell, not a finding). Record `results/2026-11-27_s003_momentum_step0.json`. Not retuned. Third rejected idea.
+Under the stop rule, no new idea without the user's say.
+
 ### 2026 only, lock removed (2026-11-27, user decision)
 
 Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31 (HFM XAUUSDc). The 2026 final-test lock is gone, so no data is left unseen. Only data after 2026-12-31 is locked, and none exists yet. Reason given: the spread is 34 now, and older years cost less. Costs: about 11 months of bars (about 322,000), so t statistics are weaker. A pass here is not proof: choices made on research and checked on validation have no untouched data behind them. The 1,061,414 bars before 2026 were deleted from `hfm.db` the same day (user decision, recollectable from the broker). A forward test on new data after the year ends, or a demo forward run, is the clean check. 2026 spread was already seen in aggregate. Not yet rerun.

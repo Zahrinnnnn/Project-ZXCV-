@@ -1,6 +1,6 @@
 # S003: Momentum after a large move, all sessions
 
-**Version:** 0.1 (2026-11-27). **Status: DRAFT, waiting for the user's approval. No code is written before approval.**
+**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("sure"). REJECTED at step 0 the same day.** See the result at the end.
 **Follows:** PRD section 10, the twelve required items. Hypothesis A (momentum), run in every session, at scalping holds.
 **Search rule:** the stop rule after S001 and S002 said no new idea without the user's say. The user asked for this one on 2026-11-27.
 
@@ -108,7 +108,7 @@ Each step saves a record in `results/` (code commit, data fingerprint, parameter
 ## 12. Strategy version
 
 S003 v0.1. Any change to a rule or fixed value makes a new version and a new pass through section 11. The count of
-versions tried is recorded. Versions tried so far: 0. Fixed values: 5-minute move, z of 2.0, holds 3, 5, 10, gate at 2
+versions tried is recorded. Versions tried so far: 1 (rejected). Fixed values: 5-minute move, z of 2.0, holds 3, 5, 10, gate at 2
 times cost with adaptive slippage, t bar 2.8, 1,000 trades. None are tuned.
 
 ## Known limits
@@ -121,3 +121,26 @@ times cost with adaptive slippage, t bar 2.8, 1,000 trades. None are tuned.
 - The adaptive slippage widening is an assumption. The measured p90 fills sit near its cap.
 - Whether HFM allows or reprices scalping on this account is unchecked. The user must read the terms.
 - A positive result would still need a forward test before real money.
+
+## Result of step 0 (2026-11-27): REJECTED
+
+`scripts/momentum_study.py`, `research/momentum.py`, record `results/2026-11-27_s003_momentum_step0.json`. Research period only
+(174,638 bars, 8,417 signals before filters). The future-data test on the signal passes. Bar: continuation above $0.47, t above 2.8,
+net of adaptive cost above zero, at least 1,000 trades, above both placebos.
+
+| Hold | Trades | Continuation (before cost) | t | Avg adaptive cost | Net | Placebo 95th (direction / times) |
+|------|--------|----------------------------|---|------|------|------|
+| 3 min | 4,093 | -$0.081 | -1.67 | $0.536 | -$0.617 | +0.156 / +0.102 |
+| 5 min | 3,351 | -$0.185 | -0.73 | $0.532 | -$0.718 | +0.196 / +0.188 |
+| 10 min | 2,822 | -$0.238 | -1.26 | $0.528 | -$0.766 | +0.293 / +0.253 |
+
+By session (continuation against own cost): at 3 and 5 minutes every session was below its cost. At 10 minutes only Tokyo was above
+(+$0.557 against $0.529, 792 trades, net about +$0.03, not tested for t). Every other session was below, with New York worst at
+-$0.875 and the overlap at -$0.698.
+
+Reading: no continuation after a large 5-minute move, in any session. The sign is negative at every hold: large moves tended to
+reverse, not continue, most in New York and the overlap at 10 minutes. The overall t statistics are inside noise (-0.73 to -1.67),
+so this is not an edge either. Cost is also higher than $0.47 here ($0.53 on average) because signals fire in fast markets.
+Not retuned. Not tested: other move sizes or lookbacks, reversal as the traded direction, per-session rules. A reversal version
+would be a new spec with its own pass bar, and this result cannot count toward it. The Tokyo 10-minute number is one cell of 15
+looked at after the fact and is not a finding.
