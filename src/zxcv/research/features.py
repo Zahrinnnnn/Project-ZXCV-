@@ -18,10 +18,13 @@ EFFICIENCY_BARS = 60
 ACTIVITY_BARS = 60
 
 
-def _contiguous(index: pd.DatetimeIndex, back: int) -> np.ndarray:
-    """True where the bar `back` rows earlier opened exactly `back` minutes earlier."""
+def contiguous(index: pd.DatetimeIndex, back: int, bar_minutes: int = 1) -> np.ndarray:
+    """True where the bar `back` rows earlier opened exactly `back` bars earlier: no closure between."""
     gap = index.to_series().diff(back)
-    return (gap == pd.Timedelta(minutes=back)).to_numpy()
+    return (gap == pd.Timedelta(minutes=back * bar_minutes)).to_numpy()
+
+
+_contiguous = contiguous  # the feature code below uses the short name
 
 
 def _only(series: pd.Series, ok: np.ndarray) -> pd.Series:

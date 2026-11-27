@@ -86,9 +86,31 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (88 tests pass). Step
-6 (reports) is done as text and CSV only. Not done: tick features, dataset and
-experiment versioning, charts and notebook, a better trend label.
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (92 tests pass). Step
+6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
+failed (below). Not done: tick features, dataset and experiment versioning,
+charts and notebook.
+
+**Result, trend persistence at M5, M15, H1 2026-11-27**
+(`scripts/horizon_report.py`, `research/horizons.py`, research and validation
+only). Question: does efficiency over the last N bars predict efficiency over
+the next N? Sizes and pass bar were fixed before running: rank correlation
+above 0 and t above 2.4 (stricter than 2 because three sizes were tried), in
+both periods. N is 20 bars for M5 and M15 and 8 for H1 (20 gave zero H1
+samples, because 40 hours always spans the daily break; changed before any H1
+result existed). Samples do not overlap.
+
+| Bar | Research (rank corr, t) | Validation (rank corr, t) | Verdict |
+|-----|-------------------------|---------------------------|---------|
+| M5  | -0.010, -0.67 (4,394)   | -0.026, -1.23 (2,211)     | fail    |
+| M15 | -0.002, -0.07 (903)     | -0.004, -0.08 (457)       | fail    |
+| H1  | -0.024, -0.37 (250)     | +0.021, +0.24 (130)       | fail    |
+
+Reading: no bar size shows trendiness that carries forward. Correlations are
+zero within noise. A trend-regime filter has no support from this data, so
+trend_state stays rejected. H1 has few samples, so it is weak evidence, not
+proof. This tests persistence of efficiency only, not whether a trend or
+mean-reversion rule makes money. The final-test period was not loaded.
 
 **Result, features and regimes 2026-11-27** (`scripts/feature_report.py`,
 `scripts/regime_report.py`, research and validation periods only):
@@ -112,8 +134,8 @@ experiment versioning, charts and notebook, a better trend label.
   60 bars is not higher after a "trending" label (research 0.106 against
   0.111 for "ranging"; validation 0.105 against 0.109), and the labels last
   only 4 to 8 minutes. M1 gold behaves close to a random walk at 60 minutes.
-  Not retuned, to avoid fitting noise. Use only vol_state for now. A trend
-  label on longer bars (M15 or H1) is an open question.
+  Not retuned, to avoid fitting noise. Use only vol_state for now. Longer
+  bars (M5, M15, H1) were tested next and also fail (see the horizon result).
 - Sessions (`research/sessions.py`, local city hours, daylight saving
   handled): the London and New York overlap has the most movement and the
   lowest cost against it (spread is 15% of ATR in research, 8% in validation,

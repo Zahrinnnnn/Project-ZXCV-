@@ -20,14 +20,15 @@ STEP = 60              # thresholds are refreshed every 60 bars
 MIN_VALID = 7_200      # clean bars needed in the history, about 5 trading days
 
 
-def trailing_quantiles(values: np.ndarray, quantiles: tuple[float, ...]) -> np.ndarray:
-    """Per row, the quantiles of the WINDOW values before that row's block. NaN until enough history."""
+def trailing_quantiles(values: np.ndarray, quantiles: tuple[float, ...], window: int = WINDOW,
+                       step: int = STEP, min_valid: int = MIN_VALID) -> np.ndarray:
+    """Per row, the quantiles of the `window` values before that row's block. NaN until enough history."""
     out = np.full((len(values), len(quantiles)), np.nan)
-    for start in range(MIN_VALID, len(values), STEP):
-        past = values[max(0, start - WINDOW):start]
+    for start in range(min_valid, len(values), step):
+        past = values[max(0, start - window):start]
         past = past[~np.isnan(past)]
-        if len(past) >= MIN_VALID:
-            out[start:start + STEP] = np.quantile(past, quantiles)
+        if len(past) >= min_valid:
+            out[start:start + step] = np.quantile(past, quantiles)
     return out
 
 
