@@ -45,7 +45,7 @@ def test_repo_config_has_the_chosen_periods():
     from datetime import date
     cfg = load_config()
     assert (cfg.data_start, cfg.research_end, cfg.validation_end) == (
-        date(2023, 1, 1), date(2024, 12, 31), date(2025, 12, 31))
+        date(2026, 1, 1), date(2026, 6, 30), date(2026, 12, 31))
 
 
 @pytest.mark.parametrize("text", [

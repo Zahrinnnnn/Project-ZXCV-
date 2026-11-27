@@ -537,14 +537,14 @@ Never assume the broker's server timezone equals Malaysia time or UTC.
 
 ### Research periods (decided 2026-11-27, changed twice the same day)
 
-Latest change by the user: research uses HFM `XAUUSDc` only, whose history starts 2023-01-03.
+Latest change by the user: research uses HFM `XAUUSDc` 2026 data only and the old 2026 lock is removed.
 Periods are UTC dates in `config/app.toml`:
 
 | Period | Dates | Use |
 |--------|-------|-----|
-| Research | 2023-01-01 to 2024-12-31 | Feature and strategy development |
-| Validation | 2025-01-01 to 2025-12-31 | Checking choices made in research |
-| Final test | 2026-01-01 onward | Locked. Not looked at until Phase 3 and a human decision |
+| Research | 2026-01-01 to 2026-06-30 | Feature and strategy development |
+| Validation | 2026-07-01 to 2026-12-31 | Checking choices made in research |
+| Final test | 2027-01-01 onward | Locked, no data yet. Not looked at until Phase 3 and a human decision |
 
 Earlier splits are no longer used. The broker serves ticks only from
 2026-07-08, all inside the locked period, so tick research is not possible yet. Spread only (not prices) was read for 2026

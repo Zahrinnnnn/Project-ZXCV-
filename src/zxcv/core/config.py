@@ -29,9 +29,9 @@ class Config:
     db_path: Path = ROOT / "data" / "zxcv.db"
     broker_timezone: str = "Europe/Athens"
     display_timezone: str = "Asia/Kuala_Lumpur"
-    data_start: date = date(2023, 1, 1)
-    research_end: date = date(2024, 12, 31)
-    validation_end: date = date(2025, 12, 31)
+    data_start: date = date(2026, 1, 1)
+    research_end: date = date(2026, 6, 30)
+    validation_end: date = date(2026, 12, 31)
     mt5_path: str | None = None   # terminal64.exe to attach to, when more than one MT5 is installed
     broker_symbol: str | None = None   # exact broker symbol, when the name matches more than one (never guessed)
 
@@ -79,9 +79,9 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
         raise ConfigError("db_path must be a non-empty string")
     broker_timezone = _zone_name(raw, "broker_timezone", "Europe/Athens")
     display_timezone = _zone_name(raw, "display_timezone", "Asia/Kuala_Lumpur")
-    data_start = _date(raw, "data_start", date(2023, 1, 1))
-    research_end = _date(raw, "research_end", date(2024, 12, 31))
-    validation_end = _date(raw, "validation_end", date(2025, 12, 31))
+    data_start = _date(raw, "data_start", date(2026, 1, 1))
+    research_end = _date(raw, "research_end", date(2026, 6, 30))
+    validation_end = _date(raw, "validation_end", date(2026, 12, 31))
     if not data_start < research_end < validation_end:
         raise ConfigError("dates must satisfy data_start < research_end < validation_end")
 

@@ -25,7 +25,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
-- **Periods (UTC, `config/app.toml`):** research 2023-01-01 to 2024-12-31, validation 2025, final test 2026 onward, LOCKED. **All research uses HFM XAUUSDc (`C:\ZXCV-data\hfm.db`).** The research loader refuses to load the test period. Caveat: 2026 spreads were seen in aggregate before the lock, so it is not fully clean (no strategy was tuned on it).
+- **Periods (UTC, `config/app.toml`):** research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31, final test after 2026-12-31 (locked, no data yet). **All research uses HFM XAUUSDc, 2026 only (`C:\ZXCV-data\hfm.db`).** The user removed the old 2026 lock on 2026-11-27, so no unseen data is left. Honest limit: choices made on research and checked on validation, with nothing untouched behind them. The only clean test now is new data after 2026-12-31 or a forward test.
 - **Cost:** HFM spread is a flat 22 to 34 points (median 22 in 2023, 30 in 2024, 34 since late 2025). Old verdicts below came from an earlier broker's cheaper data and need a rerun on HFM.
 - **Volatility regime (`vol_state`):** works out of sample. Forward volatility orders low < normal < high < abnormal
   in both periods. Usable as a filter.
@@ -85,10 +85,10 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 - Why the market reopened an hour late on 2025-10-26 and had a 2.1 hour daily break in late Oct 2025 and 2026 (not checked).
 - Commission and swap are stated as 0 by the user (not checked against HFM's terms).
-- Research now runs on HFM only (2023 to 2024 research, 2025 validation, 2026 locked); rerun the reports before trusting old verdicts. HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
+- Research now runs on HFM 2026 only (Jan to Jun research, Jul to Dec validation); rerun the reports before trusting old verdicts. HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
 - Slippage for a live account is unknown.
 - Whether HFM the broker allows or reprices scalping. The user must read the terms.
-- Ticks (dataset 4, from 2026-07-08) are stored but unused, since all of them sit in the locked 2026 period.
+- Ticks (dataset 4, from 2026-07-08) are stored but unused. They now sit in the validation period.
 - `trade_tick_value` read 0.0 once. Check before Phase 4 sizing. The terminal reported `trade_allowed: false`.
 - `dev-review` and `dev-ship-check` have not been run, because no order, sizing or secrets code exists yet.
 - Charts and a notebook (needs a yes to a plotting package, see `dev-new-dependency`). CSV export.

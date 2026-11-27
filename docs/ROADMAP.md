@@ -300,6 +300,10 @@ Data is stored in its own database, `C:\ZXCV-data\hfm.db`. The HFM terminal also
 99,999 recent M1 bars (2026-08-18 to 2026-11-27) are stored until "Max bars in chart" is set to Unlimited there.
 Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the same dates, against 26 on the earlier broker (since removed). Not tested on strategies.
 
+### 2026 only, lock removed (2026-11-27, user decision)
+
+Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31 (HFM XAUUSDc). The 2026 final-test lock is gone, so no data is left unseen. Only data after 2026-12-31 is locked, and none exists yet. Reason given: the spread is 34 now, and older years cost less. Costs: about 11 months of bars (about 322,000), so t statistics are weaker. A pass here is not proof: choices made on research and checked on validation have no untouched data behind them. A forward test on new data after the year ends, or a demo forward run, is the clean check. 2026 spread was already seen in aggregate. Not yet rerun.
+
 ### Spread bands and measured slippage (2026-11-27, user decision)
 
 Measured on the real HFM account (read-only, deal history 2026-09-07 to 2026-11-26): spread 34 flat, up to 36 on ticks, 1% of bars above 41, max 46. Stop and target fills: 286 of 286 at the stated level, zero slippage. Market fills against the last quote (97 deals, rough): entry median 1, mean 4, p90 22 points. Exit median 3, mean 9, p90 30. Commission, fee and swap all 0.0. Changes: the spread state is now against the recent median in points (normal up to 2 above, so 34 to 36; wide up to 12 above; abnormal beyond, so above 46), not multiples. Slippage is 5 points in and 8 points out (`SLIPPAGE_POINTS`, `SLIPPAGE_EXIT_POINTS`), widening up to 4 times in fast markets (the p90 fills sit near that cap). Round trip at 34 points: $0.34 + $0.13 = $0.47. Earlier specs used 5 points a side, so their pass bars were lower. Any new strategy version states its own bar. Not rerun on HFM yet.

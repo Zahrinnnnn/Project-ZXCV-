@@ -21,7 +21,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 | Principle | What it means here |
 |-----------|--------------------|
 | 🔬 **Evidence over hope** | Every strategy is a hypothesis. It gets a written spec and a pass bar *before* any code |
-| 🔒 **A locked final exam** | All of 2026 is sealed. The data loader refuses to open it |
+| 🔒 **A locked final exam** | Only data after 2026-12-31 is sealed (nothing exists there yet). The data loader refuses to open it |
 | 💸 **Costs are not optional** | Spread, commission and slippage are in every number, at today's level and not just the cheap past |
 | 🛑 **Risk has veto power** | No signal can bypass risk control (Phase 4) |
 | 🧾 **Everything is reproducible** | Every result saves its git commit and a data fingerprint |
@@ -31,7 +31,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 
 ## 🏁 Scoreboard
 
-*Verdicts below come from an earlier broker's data (since removed). The data is now HFM: research 2023 to 2024, validation 2025, 2026 locked. Reports have not been rerun on HFM yet.*
+*Verdicts below come from an earlier broker's data (since removed). The data is now HFM, 2026 only: research Jan to Jun, validation Jul to Dec. Reports have not been rerun on it yet.*
 
 | Question | Verdict | The number |
 |----------|---------|------------|
@@ -155,7 +155,7 @@ Checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly
 ## ⚙️ Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
-- `config/app.toml` also holds the research periods: research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01 (HFM XAUUSDc only). The final test is locked until Phase 3. Nothing before `data_start` is used.
+- `config/app.toml` also holds the research periods: research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31 (HFM XAUUSDc only). The old 2026 lock was removed by the user, so there is no unseen data left. Only data after 2026-12-31 is locked.
 - `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_MT5_PATH` (which `terminal64.exe` when more than one MT5 is installed), `ZXCV_MT5_SYMBOL` (exact broker symbol when the name is ambiguous), `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## 🔍 What the inspection script does and does not do
@@ -182,7 +182,7 @@ If the symbol name has a broker suffix (for example `XAUUSD.c`), it is found aut
 - Tests use a fake MT5. The real scripts were run against HFM's terminal on 2026-11-27.
 - Data is XAUUSDc from one broker (HFM, real cent account). Spread is a broker-set constant, not a market quote. No CSV export yet.
 - Commission, slippage and swap are unknown.
-- Ticks exist only from 2026-07-08, all inside the locked period, so tick research is not possible yet.
+- Ticks exist only from 2026-07-08, now inside the validation period, so tick research is possible but small.
 - The database holds raw rows, duplicates included. Re-running a collection adds a new dataset, it does not merge.
 - `scripts/inspect_mt5.py` adds `src` to the import path itself, so it also works without the install step.
 - Nothing here is financial advice, and nothing here is a profitable system. Profit is never assumed.
