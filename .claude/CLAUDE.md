@@ -77,13 +77,14 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `src/zxcv/research/spread_gate.py`, `scripts/spread_gate_report.py` | Spread gate: round-trip cost, spread state against its recent median, and allow only if expected move is at least 3 times cost. Research code, no orders |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py` | S001 step 0: reversal by move size, research period only |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 102 tests. Fake MT5, no real terminal |
+| `tests/` | 107 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -105,6 +106,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | Spread gate added (`research/spread_gate.py`). A round trip pays one spread plus slippage on both sides. Gate opens only if the spread is normal against its own trailing median and the expected move (one sd, root-time) is at least 3 times cost. 3, 1.5, 3 and the 5-point slippage guess were fixed before running, not tuned | Makes a strategy adapt to the spread of the day. Says nothing about direction, so a gate that opens is necessary, not sufficient for an edge |
 | 2026-11-27 | Session and news-day cost report added. News is proxied by big-range days (after the fact) and first Fridays, since there is no calendar. Spread is flat across sessions, so only movement differs | Answers where cost against movement is lowest. Adding a news calendar would need `dev-new-dependency` |
 | 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
 | 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |

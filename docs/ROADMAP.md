@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (102 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (107 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -172,6 +172,29 @@ still a fair one, but not as clean as a period nobody had seen.
   to 51% in other sessions in research and 17% to 20% in validation). Session
   definitions are conventional, not measured. No-trade windows (rollover,
   Friday close, Sunday open) cover 3.2% of bars.
+
+**Result, spread gate 2026-11-27** (`research/spread_gate.py`,
+`scripts/spread_gate_report.py`, research and validation only, record
+`results/2026-11-27_spread_gate.json`). Not a strategy: it only says whether the
+expected move beats the cost of a round trip. Cost is one spread plus 5 points
+of slippage on each side (a guess) and no commission (unknown). The gate opens
+when the spread is normal against its own trailing day and the expected move
+(one standard deviation from the last 60 minutes, scaled by the square root of
+the hold) is at least 3 times cost. All four numbers were fixed before running.
+The future-data test passes. Move needed to open it: $0.84 at 18 points, $1.08
+at 26, $1.53 at 41, $1.59 at 43.
+
+- Research, own spread, share of bars open: 3-minute hold 29%, 5-minute 46%,
+  10-minute 71%. The overlap is open 76%, 88% and 94% of the time, Tokyo and
+  off hours far less.
+- Research at a flat 41 points: 6%, 13% and 29%. The overlap carries most of it
+  (25%, 47%, 75%).
+- Validation (2025, gold moved more) is open far more often: 81%, 92%, 98% at
+  its own spread and 42%, 60%, 82% at 41 points.
+- Reading: at today's cost a 3-minute scalp is only worth considering for a
+  few percent of the time, almost all in the overlap. Opening the gate is
+  necessary, not sufficient: direction still needs an edge. Expected move is a
+  random walk estimate. Slippage is a guess. Not a backtest.
 
 **Result, session and news-day cost 2026-11-27** (`scripts/session_report.py`,
 `research/session_cost.py`, research and validation only, record
