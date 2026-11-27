@@ -1,6 +1,6 @@
 # S006: What happens after a large M5 move (15 to 60 minute holds)
 
-**Version:** 0.1 (2026-11-27). **Status: DRAFT, waiting for the user's approval. No code before approval.**
+**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("sure"). REJECTED at step 0 the same day.** See the result at the end.
 **Follows:** PRD section 10. User asked for M5 bars on 2026-11-27 after S001 to S004 were rejected on M1 at holds of 1 to 30 minutes. The stop rule is lifted by that request, for this one idea.
 
 ## 1. Hypothesis
@@ -40,4 +40,22 @@ Validation (Jul to Nov 2026), run once. Then a forward test on new data. Nothing
 - Eleven months of a strong trend year (3,945 to 5,593) can show a drift that is not a market feature. Net of the average drift is reported.
 - Slippage is the same rough estimate as before.
 - Six looks. Even a pass has multiple-testing risk, so validation is a second look, not proof.
-- Versions tried: 0.
+- Versions tried: 1 (rejected).
+
+## Result of step 0 (2026-11-27): REJECTED
+
+`scripts/m5_study.py`, `research/m5follow.py`, record `results/2026-11-27_s006_m5_followthrough_step0.json`. 34,878 M5 bars, 1,501 signals, round trip $0.47, future-data test passes.
+Dollars per ounce per trade, non-overlapping trades, research period.
+
+| Direction, hold | Trades | Gross (t) | Net (t) | Net Jan-Mar / Apr-Jun | Placebo 95th pct | Verdict |
+|---|---|---|---|---|---|---|
+| Continuation 15 min | 1,142 | -0.62 (-1.7) | -1.09 (-2.8) | -1.15 / -1.04 | +0.56 | fail |
+| Continuation 30 min | 940 | -0.51 (-0.7) | -0.98 (-1.5) | -0.66 / -1.30 | +0.73 | fail |
+| Continuation 60 min | 738 | -1.90 (-1.5) | -2.37 (-1.9) | -1.92 / -2.82 | +1.44 | fail |
+| Reversal 15 min | 1,142 | +0.62 (+1.7) | +0.15 (+0.5) | +0.21 / +0.10 | +0.61 | fail |
+| Reversal 30 min | 940 | +0.51 (+0.7) | +0.04 (0.0) | -0.28 / +0.36 | +0.70 | fail |
+| Reversal 60 min | 738 | +1.90 (+1.5) | +1.43 (+1.1) | +0.98 / +1.88 | +1.31 | fail |
+
+Reading: continuation loses at every hold. Reversal leans positive and grows with the hold (gross +0.62, +0.51, +1.90), the same sign as the variance ratio (0.90 at 60 minutes) and the S003 lean. But no cell is near the bar: net t is at most 1.1 (bar 3.0), only the 15-minute cell has 1,000 trades, and the 60-minute gross of +1.90 is just above the placebo 95th percentile (+1.31) only because it is noise-sized against a $7 typical move.
+By session the sign is not stable (reversal 60 min: London, New York and the overlap positive, off hours and Tokyo negative, each on 60 to 260 trades). 
+Not retuned. Not tested: other z bars, other hold lengths, a session filter chosen after seeing this, validation (not loaded). The reversal at 60 minutes is a lean, not a result. Testing it for real needs more trades than 11 months give at this signal size. Stop rule applies again: no new idea without the user's say.

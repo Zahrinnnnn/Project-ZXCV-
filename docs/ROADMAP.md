@@ -302,9 +302,9 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
-### S006 M5 move follow-through: spec written, waiting for approval (2026-11-27)
+### S006 M5 move follow-through: rejected at step 0 (2026-11-27)
 
-`docs/strategies/S006_m5_move_followthrough.md`. Continuation and reversal after a large M5 move, holds 15, 30, 60 minutes, research period only. Requested by the user after four M1 rejections.
+`docs/strategies/S006_m5_move_followthrough.md`. Continuation and reversal after a large M5 move, holds 15, 30, 60 minutes, research period only. Requested by the user after four M1 rejections. Continuation loses at every hold. Reversal leans positive (net +0.15, +0.04, +1.43 at 15, 30, 60 minutes) but net t is at most 1.1 against a bar of 3.0 and only one cell has 1,000 trades. Fifth rejected idea. Record `results/2026-11-27_s006_m5_followthrough_step0.json`.
 
 ### S005 Monte Carlo random-walk null: spec written, waiting for approval (2026-11-27)
 
