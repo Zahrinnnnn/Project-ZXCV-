@@ -2,9 +2,9 @@
 *.db
 *.sqlite
 *.log
-logs/
-data/
-reports/
+/logs/
+/data/
+/reports/
 .claude/settings.local.json
 __pycache__/
 .venv/
