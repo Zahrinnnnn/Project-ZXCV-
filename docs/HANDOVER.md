@@ -66,7 +66,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 4. `python -m pytest -q` should pass (126 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
 6. Rebuild the data. The database is NOT in git. Set "Max bars in chart" to Unlimited in the HFM terminal, restart it and scroll back on an XAUUSDc M1 chart, then run
-   `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about 1.38 million bars from 2023-01-03).
+   `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about 322,000 bars, 2026 only, since `data_start` is 2026-01-01).
    Ticks (`--bars 0 --tick-hours 3700`) are optional and age out of the broker's history. Dataset ids differ on a new database. Scripts pick the latest M1 bars.
    Recollected bars may differ slightly, so `verify()` on old `results/` records can report a changed fingerprint.
 7. `python scripts/validate_data.py` checks bars (it is too slow on the full tick set, skip ticks).

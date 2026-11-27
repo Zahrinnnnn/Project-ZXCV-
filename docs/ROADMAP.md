@@ -302,7 +302,7 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 ### 2026 only, lock removed (2026-11-27, user decision)
 
-Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31 (HFM XAUUSDc). The 2026 final-test lock is gone, so no data is left unseen. Only data after 2026-12-31 is locked, and none exists yet. Reason given: the spread is 34 now, and older years cost less. Costs: about 11 months of bars (about 322,000), so t statistics are weaker. A pass here is not proof: choices made on research and checked on validation have no untouched data behind them. A forward test on new data after the year ends, or a demo forward run, is the clean check. 2026 spread was already seen in aggregate. Not yet rerun.
+Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31 (HFM XAUUSDc). The 2026 final-test lock is gone, so no data is left unseen. Only data after 2026-12-31 is locked, and none exists yet. Reason given: the spread is 34 now, and older years cost less. Costs: about 11 months of bars (about 322,000), so t statistics are weaker. A pass here is not proof: choices made on research and checked on validation have no untouched data behind them. The 1,061,414 bars before 2026 were deleted from `hfm.db` the same day (user decision, recollectable from the broker). A forward test on new data after the year ends, or a demo forward run, is the clean check. 2026 spread was already seen in aggregate. Not yet rerun.
 
 ### Spread bands and measured slippage (2026-11-27, user decision)
 

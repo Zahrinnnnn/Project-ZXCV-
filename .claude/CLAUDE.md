@@ -82,7 +82,7 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/research/breakout.py`, `scripts/breakout_study.py` | S002 step 0: continuation after a break out of a quiet range, research period only, with two placebos |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py`, `scripts/shape_study_gated.py` | S001 step 0: reversal by move size, research period only. The gated script is v0.3 with the spread gate |
-| `C:\ZXCV-data\hfm.db` | Research database, HFM `XAUUSDc` M1 bars from 2023-01-03 (not in git). `.env` sets `ZXCV_DB_PATH` to it |
+| `C:\ZXCV-data\hfm.db` | Research database, HFM `XAUUSDc` M1 bars, 2026 only (not in git). `.env` sets `ZXCV_DB_PATH` to it |
 | `.env` settings | `ZXCV_DB_PATH` (database), `ZXCV_MT5_PATH` (which terminal64.exe, needed with two MT5 installs), `ZXCV_MT5_SYMBOL` (exact broker symbol, needed when the name is ambiguous, for example `XAUUSDc` on HFM), `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER` |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
@@ -110,7 +110,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
-| 2026-11-27 | **Research uses 2026 only and the 2026 lock is removed.** Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31. Only data after 2026-12-31 is locked (none exists yet). Earlier years stay in `hfm.db` but are not loaded | User decision. About 11 months of data, so t statistics are weaker, and nothing unseen remains for a final test. Any later pass needs a forward test on new data | 
+| 2026-11-27 | **Research uses 2026 only and the 2026 lock is removed.** Research 2026-01-01 to 2026-06-30, validation 2026-07-01 to 2026-12-31. Only data after 2026-12-31 is locked (none exists yet). Earlier years were deleted from `hfm.db` on the same day | User decision. About 11 months of data, so t statistics are weaker, and nothing unseen remains for a final test. Any later pass needs a forward test on new data | 
 | 2026-11-27 | Spread state is now in points against the recent median (normal up to 2 above, so 34 to 36; abnormal more than 12 above). Slippage is 5 points in and 8 points out, widening up to 4 times in fast markets. Round trip at 34 points is $0.47 | User decision, from the real HFM deal history: entry median 1 point (p90 22), exit median 3 (p90 30), stops and targets filled at the level, 97 market deals, rough. Replaces the 5-points-a-side guess |
 | 2026-11-27 | **Research data is HFM only** (`XAUUSDc`, `hfm.db`, 2023-01-03 onward). Research 2023 to 2024, validation 2025, final test 2026 locked. The earlier broker and its databases were removed. Reports not yet rerun | User decision. HFM spread rose from 22 to 34 points and is flat at 34 in 2026, so the old strategy verdicts (cheaper earlier-broker 2025 data) need a rerun | 
 | 2026-11-27 | HFM connected through its own MT5 build, chosen by `ZXCV_MT5_PATH` and `ZXCV_MT5_SYMBOL`. Own database `hfm.db`. Spread is a flat 34 points. No orders, read-only | The generic MT5 does not list HFM. The code never guesses between `XAUUSDc` and `XAUUSD247c` |
