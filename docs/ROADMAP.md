@@ -231,6 +231,17 @@ back to 26. There is no hour-of-day pattern in that stretch. So the spread numbe
 and a live account may price differently. Even at 8 points the round trip is about $0.18 with the 5-point slippage guess,
 far above the best gross edge found so far ($0.039, S001). Lower spread alone does not rescue S001 or S002.
 
+**Live account 2026-11-27** (`JustMarkets-Live6`, REAL, USC cent, `XAUUSD.c`; `trade_allowed` false, left off).
+Its data is stored in a separate database, `C:\ZXCV-data\live.db` (set `ZXCV_DB_PATH` to use it), because the research
+scripts take the latest M1 bar dataset and would silently switch to it. History starts 2024-11-15 only (707,739 bars,
+no problems, 598 closure gaps). User states commission and swap are 0 on this account (from the user, not checked
+against the broker terms). Real slippage is unknown, adaptive slippage is an assumption, not a measurement.
+Bar spread field, live against demo, median points: live 4 to 5 through 2025, 4 in Q4 2025 and Jan 2026, 8 to 13
+from Feb to Jul 2026, 8 in Aug, then 26 from 2026-08-28. Demo: 18 through 2025, 24 to 36 in 2026, 26 in Sep and Oct,
+41 in Nov. From 2026-08-28 both servers read 26 (same bar 82% to 93% of the time in Sep and Oct). A 60-second
+sample of 171 live ticks was 26 points on every tick. So the live account was far cheaper in history (about $0.04 to
+$0.05 in 2025) but is 26 points ($0.26) now. History is not today's cost. Why the live quote rose is not known.
+
 **Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
 validation periods only):
 

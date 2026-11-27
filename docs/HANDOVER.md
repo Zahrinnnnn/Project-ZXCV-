@@ -92,7 +92,8 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 - Why the market reopened an hour late on 2025-10-26 and had a 2.1 hour daily break in late Oct 2025 and 2026 (not checked).
 - On the demo account the spread is a broker-set constant (26 points, flat 8 points from 2026-07-22 to 08-27, then 26 again, 41 to 43 in Nov). A live account may price differently. See ROADMAP, Phase 2.
-- Commission, slippage and swap for a live account are unknown. The demo cent account's spreads may differ from live.
+- Live account data lives in `C:\ZXCV-data\live.db`, not the main database. User states commission and swap are 0 there. Live spread was 4 to 5 points in 2025 and is 26 now. See ROADMAP, Phase 2.
+- Slippage for a live account is unknown. The demo cent account's spreads may differ from live.
 - Broker choice (HFM or JustMarkets) and whether the broker allows or reprices scalping. The user must read the terms.
 - Ticks (dataset 4, from 2026-07-08) are stored but unused, since all of them sit in the locked 2026 period.
 - `trade_tick_value` read 0.0 once. Check before Phase 4 sizing. The terminal reported `trade_allowed: false`.
