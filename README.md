@@ -2,7 +2,7 @@
 
 Research-first Python and MT5 system for XAUUSD. Spec: `docs/Project_ZXCV_PRD.md`. Phases: `docs/ROADMAP.md`.
 
-Current state: Phase 1 built. The app starts in research mode only. No order code exists.
+Current state: Phases 0 to 2 built, Phase 3 started (first strategy tested and rejected). The app starts in research mode only. No order code exists. Starting a new session or laptop: read `HANDOVER.md`.
 
 ## Setup (Windows)
 
@@ -23,7 +23,7 @@ copy .env.example .env
 |---------|--------------|
 | `python -m zxcv.main` | Starts the app in research mode. Places no orders. |
 | `python scripts/inspect_mt5.py` | Reads terminal, account and XAUUSD symbol info and prints a report. Exit code 0 means every check passed. |
-| `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 336` | Stores closed bars from `data_start` and 14 days of ticks. Use `--bars 1000` for the latest bars instead. `0` skips either part. |
+| `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 336` | Stores closed bars from `data_start` and 14 days of ticks (`--tick-hours 3700` takes everything the broker holds, a week at a time). Use `--bars 1000` for the latest bars instead. `0` skips either part. |
 | `python scripts/check_history.py` | Lists unusual bar gaps and checks the weekly reopen against the broker time zone. |
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
 | `python scripts/cost_profile.py` | Spread by New York hour for the research and validation periods, compared with typical 5-minute moves. Writes CSV to `reports/`. |

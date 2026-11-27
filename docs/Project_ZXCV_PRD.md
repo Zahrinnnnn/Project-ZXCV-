@@ -3,7 +3,7 @@
 ## Product Requirements Document (PRD) and Technical Blueprint
 
 **Document status:** Living specification. Implementation in progress: Phase 0 and Phase 1 built (see section 5.1 and `ROADMAP.md`)\
-**Version:** 0.3 (2026-11-27, see document history at the end)\
+**Version:** 0.4 (2026-11-27, see document history at the end)\
 **Project type:** Retail quantitative trading system\
 **Primary instrument:** XAUUSD (Gold)\
 **Core stack:** Python + MetaTrader 5 (MT5)\
@@ -155,13 +155,13 @@ applications or processes.
 | # | Engine | Status | What exists, what is missing |
 |---|--------|--------|------------------------------|
 | 1 | Data | **Built** (Phases 0 and 1), tested on a demo account | Read-only MT5 connection, account and symbol checks, symbol suffix lookup (`XAUUSD.c`), closed bars, ticks, live quote monitor, validation (order, duplicates, crossed quotes, gaps, stale stretches), SQLite storage with broker, server, symbol and time zone on every dataset. Missing: CSV export |
-| 2 | Market Microstructure | **Partly started** (Phase 2) | Bar features built with a future-data test (`research/features.py`, `leakage.py`): returns, volatility, ATR, efficiency, tick activity, spread cost. Not started: tick-level features (only 14 days of ticks exist) |
+| 2 | Market Microstructure | **Partly started** (Phase 2) | Bar features built with a future-data test (`research/features.py`, `leakage.py`): returns, volatility, ATR, efficiency, tick activity, spread cost. Not started: tick-level features. The broker has ticks only from 2026-07-08, all inside the locked 2026 period, so tick research is not possible yet. Those ticks are stored (dataset 4) and not analysed |
 | 3 | Market Regime | **Partly built** (Phase 2) | Volatility regime (`vol_state`) validated out of sample. Trend regime (`trend_state`) failed out of sample and is rejected as defined. Sessions built in local city time |
-| 4 | Signal | Not started | Phase 3 |
+| 4 | Signal | **Started** (Phase 3) | One strategy specified (`docs/strategies/S001_short_term_reversal.md`) and rejected at its first test. No signal code exists. Next idea only if the user says so |
 | 5 | Risk | Not started | Only the mode guard exists: live and demo modes are refused at startup. Risk engine is Phase 4 |
 | 6 | Execution | Not started | No order code exists. A test fails if any order call appears in the source. Phase 5 |
 | 7 | Trade Management | Not started | Phase 5 |
-| 8 | Research & Intelligence | **Started** (Phase 2) | Research, validation and locked final-test periods defined and enforced in the research loader. Cost profile built (`research/costs.py`). Missing: features, regimes, backtesting, walk-forward, metrics |
+| 8 | Research & Intelligence | **Started** (Phase 2) | Research, validation and locked final-test periods defined and enforced in the research loader. Cost profile, trend-persistence test and a shape study built. Experiment records with data fingerprints (`research/experiments.py`, `results/`). Missing: backtesting, walk-forward, metrics, parameter sensitivity |
 
 Supporting code that is built: configuration loading and validation, JSON logging with secrets and the account number masked, the time rules (`core/clock.py`), the safe entry point, and the read-only inspection scripts.
 
@@ -858,7 +858,7 @@ MVP must be able to:
 
 No automated live order placement is required for the MVP.
 
-**MVP status (2026-11-27):** 12 of 14 met, 2 partly.
+**MVP status (2026-11-27):** 13 of 14 met, 1 met in code but not active (item 4).
 
 | # | Item | Status |
 |---|------|--------|
@@ -871,7 +871,7 @@ No automated live order placement is required for the MVP.
 | 7 | Retrieve bars and ticks | Met |
 | 8 | Persist with timestamps and broker metadata | Met |
 | 9 | Detect stale quotes, missing data, malformed rows | Met |
-| 10 | Spread, returns, volatility, tick-frequency features | Partly: spread only. The rest is Phase 2 |
+| 10 | Spread, returns, volatility, tick-frequency features | Met for bars (spread, returns, volatility, ATR, efficiency, tick activity). Tick-level features not possible yet |
 | 11 | Data-quality and collection report | Met |
 | 12 | Disconnect cleanly | Met |
 | 13 | Unit tests for validation and risk primitives | Partly: validation is tested. Risk primitives are Phase 4 |
@@ -932,7 +932,7 @@ No automated live order placement is required for the MVP.
 | Account currency | Demo account is `USC` (US cents). The live account may differ. Sizing code must read it from the broker |
 | Initial risk limits | Open. Needed before Phase 4 |
 | Sessions and time zone policy | Time zone decided (see section 9). Preferred sessions open: plan is Tokyo, London and New York in local city time |
-| Holding horizon and trade frequency | Open |
+| Holding horizon and trade frequency | Decided direction 2026-11-27: scalping, holds of seconds to a few minutes. Evidence so far (no trend persistence, tiny reversal) says costs of $0.19 to $0.41 per trade are too high at that horizon. Slower holds are an open option |
 | Data storage | Decided: SQLite, kept outside OneDrive |
 | Dashboard in MVP | Open. Not needed so far |
 
@@ -1043,5 +1043,6 @@ A robust no-trade decision is a successful system decision.
 | Version | Date | Change |
 |---------|------|--------|
 | 0.1 | 2026-11-27 | Initial specification |
+| 0.4 | 2026-11-27 | Engine status and MVP status refreshed. Scalping direction recorded. S001 rejected. See `HANDOVER.md` |
 | 0.3 | 2026-11-27 | Research periods changed to 2023 to 2025 with all of 2026 locked. Tick limit noted |
 | 0.2 | 2026-11-27 | Added build status per engine (5.1), time zone policy and research periods (section 9), decided technology (section 8), MVP status (section 17) and decision status (section 19). Roadmap moved to `ROADMAP.md`. Repository structure marked as a plan |

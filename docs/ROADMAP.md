@@ -77,7 +77,8 @@ with no problems.
   and 10 gaps over 5 minutes (market closures).
 
 **Open items:** The repeated hour when summer time ends is mapped to its
-first pass. Ticks exist for 14 days only, so tick features are exploratory.
+first pass. The first run stored 14 days of ticks. Later the same day all ticks the broker holds were stored
+(from 2026-07-08, dataset 4). All are inside the locked 2026 period, so tick research is not possible yet.
 
 **Market open in Malaysia time:** the week reopens Monday 07:00 while the US
 is on winter time, and Monday 06:00 while the US is on summer time. For about
@@ -86,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (95 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (100 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -134,7 +135,7 @@ dataset 3 (1,381,790 bars from 2023-01-03, no problems found). The reports
 below were rerun on this split and the numbers are the new ones. The old
 dataset 1 (2024 onward) is kept but no longer used. Ticks exist only from
 2026-07-08, so all of them sit inside the locked period. Tick research is
-therefore not possible yet and the 14 days of ticks stay unused.
+therefore not possible yet and the stored ticks stay unused.
 
 Lock caveat: before this change, validation included 2026 Q1, and the cost
 profile looked at spread by quarter through November 2026. So 2026 was not
@@ -202,7 +203,7 @@ Plan (refined 2026-11-27):
 1. Cost profile first: spread by hour of day and by session. It decides what
    edge could survive.
 2. Feature library on bars first (research period only). Tick features are
-   exploratory because there are only 14 days of ticks.
+   exploratory, since ticks exist only from 2026-07-08 (locked period).
 3. Leakage test for every feature: the value at time T computed on data up
    to T must equal the value computed on the full data.
 4. Sessions (Tokyo, London, New York) defined in each city's local time, so
