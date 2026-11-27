@@ -12,7 +12,8 @@ no strategy has been shown to profit with them.
 from dataclasses import dataclass
 
 from zxcv.research.spread_gate import (
-    ABNORMAL_MULTIPLE, COMMISSION, MIN_RATIO, SLIPPAGE_POINTS, WIDE_MULTIPLE, round_trip_cost)
+    ABNORMAL_BAND_POINTS, COMMISSION, MIN_RATIO, NORMAL_BAND_POINTS, SLIPPAGE_EXIT_POINTS, SLIPPAGE_POINTS,
+    round_trip_cost)
 
 STOP_MULTIPLE = 1.0  # net loss at the stop equals one expected move, so net reward to risk is 1 to 1
 
@@ -37,7 +38,8 @@ def _skip(reason: str, side: str, spread_points: float | None = None, cost: floa
 
 def plan_entry(side: str, bid: float, ask: float, expected_move: float, point: float,
                baseline_spread_points: float | None = None, *, min_ratio: float = MIN_RATIO,
-               slippage_points: float = SLIPPAGE_POINTS, commission: float = COMMISSION) -> EntryPlan:
+               slippage_points: float = SLIPPAGE_POINTS, exit_slippage_points: float = SLIPPAGE_EXIT_POINTS,
+               commission: float = COMMISSION) -> EntryPlan:
     """side is "buy" or "sell". expected_move is the net move in price units the strategy is aiming for.
     baseline_spread_points is the recent normal spread. Without it the plan is refused (fail closed)."""
     if side not in ("buy", "sell"):
@@ -48,17 +50,17 @@ def plan_entry(side: str, bid: float, ask: float, expected_move: float, point: f
         return _skip("no baseline spread", side)
 
     spread_points = round((ask - bid) / point, 6)
-    cost = round_trip_cost(spread_points, point, slippage_points, commission)
+    cost = round_trip_cost(spread_points, point, slippage_points, commission, exit_slippage_points)
     ratio = expected_move / cost
-    multiple = spread_points / baseline_spread_points
-    if multiple >= ABNORMAL_MULTIPLE:
+    above = spread_points - baseline_spread_points
+    if above > ABNORMAL_BAND_POINTS:
         return _skip("spread abnormal against its recent level", side, spread_points, cost, ratio)
-    if multiple >= WIDE_MULTIPLE:
+    if above > NORMAL_BAND_POINTS:
         return _skip("spread wide against its recent level", side, spread_points, cost, ratio)
     if ratio < min_ratio:
         return _skip(f"expected move is only {ratio:.1f} times cost, needs {min_ratio:g}", side, spread_points, cost, ratio)
 
-    extra = 2 * slippage_points * point + commission   # costs other than the spread, which the quote already holds
+    extra = (slippage_points + exit_slippage_points) * point + commission   # costs other than the spread, which the quote already holds
     stop_room = STOP_MULTIPLE * expected_move - extra
     if stop_room <= 0:
         return _skip("stop room is eaten by slippage and commission", side, spread_points, cost, ratio)

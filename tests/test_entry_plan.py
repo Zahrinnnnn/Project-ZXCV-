@@ -6,18 +6,18 @@ POINT = 0.01
 
 
 def test_buy_at_34_points_pays_the_spread_in_the_target_and_stop():
-    plan = plan_entry("buy", bid=3568.00, ask=3568.34, expected_move=2.00, point=POINT, baseline_spread_points=30)
+    plan = plan_entry("buy", bid=3568.00, ask=3568.34, expected_move=2.00, point=POINT, baseline_spread_points=34)
     assert plan.allow and plan.spread_points == pytest.approx(34)
-    assert plan.cost == pytest.approx(0.34 + 0.10)           # spread plus 5 points slippage each side
+    assert plan.cost == pytest.approx(0.34 + 0.13)           # spread plus 5 points in, 8 points out
     assert plan.entry == 3568.34                              # buys fill at the ask
-    assert plan.target == pytest.approx(3568.34 + 2.00 + 0.10)
-    assert plan.stop == pytest.approx(3568.34 - (2.00 - 0.10))
+    assert plan.target == pytest.approx(3568.34 + 2.00 + 0.13)
+    assert plan.stop == pytest.approx(3568.34 - (2.00 - 0.13))
 
 
 def test_sell_mirrors_the_buy_and_fills_at_the_bid():
-    plan = plan_entry("sell", bid=3568.00, ask=3568.34, expected_move=2.00, point=POINT, baseline_spread_points=30)
+    plan = plan_entry("sell", bid=3568.00, ask=3568.34, expected_move=2.00, point=POINT, baseline_spread_points=34)
     assert plan.entry == 3568.00
-    assert plan.target == pytest.approx(3568.00 - 2.10) and plan.stop == pytest.approx(3568.00 + 1.90)
+    assert plan.target == pytest.approx(3568.00 - 2.13) and plan.stop == pytest.approx(3568.00 + 1.87)
 
 
 def test_net_aim_stays_the_same_distance_from_the_fill_and_a_move_too_small_for_the_cost_is_skipped():
@@ -30,8 +30,10 @@ def test_net_aim_stays_the_same_distance_from_the_fill_and_a_move_too_small_for_
 
 
 def test_spread_far_above_its_own_baseline_is_refused():
-    wide = plan_entry("buy", 3568.00, 3568.60, 5.0, POINT, baseline_spread_points=30)       # 60 points, twice normal
-    abnormal = plan_entry("sell", 3568.00, 3569.00, 50.0, POINT, baseline_spread_points=30)  # 100 points
+    ok = plan_entry("buy", 3568.00, 3568.36, 5.0, POINT, baseline_spread_points=34)           # 36 points, still normal
+    wide = plan_entry("buy", 3568.00, 3568.40, 5.0, POINT, baseline_spread_points=34)        # 40 points
+    abnormal = plan_entry("sell", 3568.00, 3568.50, 50.0, POINT, baseline_spread_points=34)  # 50 points
+    assert ok.allow
     assert not wide.allow and "wide" in wide.reason
     assert not abnormal.allow and "abnormal" in abnormal.reason
 

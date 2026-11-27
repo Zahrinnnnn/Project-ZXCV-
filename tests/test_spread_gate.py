@@ -17,14 +17,14 @@ def bars(minutes=3000, spread=20, move=0.3, seed=0):
 
 
 def test_round_trip_cost_is_one_spread_plus_slippage_on_both_sides():
-    assert round_trip_cost(20, POINT, slippage_points=5, commission=0.1) == pytest.approx(0.20 + 0.10 + 0.1)
+    assert round_trip_cost(20, POINT, slippage_points=5, commission=0.1, exit_slippage_points=8) == pytest.approx(0.20 + 0.13 + 0.1)
 
 
 def test_wide_spread_blocks_trading_and_first_bars_are_unknown():
-    spread = pd.Series([20.0] * 600 + [40.0, 70.0, 0.0])
+    spread = pd.Series([34.0] * 600 + [36.0, 37.0, 46.0, 47.0, 0.0])
     state = spread_state(spread)
     assert state.iloc[0] == "unknown" and state.iloc[300] == "normal"
-    assert list(state.iloc[600:]) == ["wide", "abnormal", "unknown"]
+    assert list(state.iloc[600:]) == ["normal", "wide", "wide", "abnormal", "unknown"]   # 34 to 36 is normal
 
 
 def test_bigger_expected_move_opens_the_gate_and_a_wider_spread_closes_it():

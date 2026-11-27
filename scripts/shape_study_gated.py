@@ -14,7 +14,7 @@ from zxcv.data.storage import Storage  # noqa: E402
 from zxcv.research.data import load_bars  # noqa: E402
 from zxcv.research.experiments import record  # noqa: E402
 from zxcv.research.shape import HOLDS, T_BAR, gated_shape_table, passes_gate  # noqa: E402
-from zxcv.research.spread_gate import SLIPPAGE_POINTS  # noqa: E402
+from zxcv.research.spread_gate import SLIPPAGE_EXIT_POINTS, SLIPPAGE_POINTS  # noqa: E402
 
 FLAT_POINTS = 41.0
 
@@ -25,8 +25,8 @@ def main() -> int:
         meta = [d for d in store.list_datasets() if d["kind"] == "bars" and d["timeframe"] == "M1"][-1]
         bars = load_bars(store, meta["id"], cfg, ("research",))
     point = meta["point"]
-    own_cost = float(bars["spread"].median()) * point + 2 * SLIPPAGE_POINTS * point
-    flat_cost = FLAT_POINTS * point + 2 * SLIPPAGE_POINTS * point
+    own_cost = float(bars["spread"].median()) * point + (SLIPPAGE_POINTS + SLIPPAGE_EXIT_POINTS) * point
+    flat_cost = FLAT_POINTS * point + (SLIPPAGE_POINTS + SLIPPAGE_EXIT_POINTS) * point
     results = {}
     for case, flat, cost in (("own spread", None, own_cost), ("flat 41 points", FLAT_POINTS, flat_cost)):
         table, _ = gated_shape_table(bars, point, flat_spread_points=flat)

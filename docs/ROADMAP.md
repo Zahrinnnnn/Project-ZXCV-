@@ -300,6 +300,10 @@ Data is stored in its own database, `C:\ZXCV-data\hfm.db`. The HFM terminal also
 99,999 recent M1 bars (2026-08-18 to 2026-11-27) are stored until "Max bars in chart" is set to Unlimited there.
 Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the same dates, against 26 on the earlier broker (since removed). Not tested on strategies.
 
+### Spread bands and measured slippage (2026-11-27, user decision)
+
+Measured on the real HFM account (read-only, deal history 2026-09-07 to 2026-11-26): spread 34 flat, up to 36 on ticks, 1% of bars above 41, max 46. Stop and target fills: 286 of 286 at the stated level, zero slippage. Market fills against the last quote (97 deals, rough): entry median 1, mean 4, p90 22 points. Exit median 3, mean 9, p90 30. Commission, fee and swap all 0.0. Changes: the spread state is now against the recent median in points (normal up to 2 above, so 34 to 36; wide up to 12 above; abnormal beyond, so above 46), not multiples. Slippage is 5 points in and 8 points out (`SLIPPAGE_POINTS`, `SLIPPAGE_EXIT_POINTS`), widening up to 4 times in fast markets (the p90 fills sit near that cap). Round trip at 34 points: $0.34 + $0.13 = $0.47. Earlier specs used 5 points a side, so their pass bars were lower. Any new strategy version states its own bar. Not rerun on HFM yet.
+
 ### HFM as the only research source (2026-11-27, user decision)
 
 After "Max bars in chart" was set to Unlimited, HFM `XAUUSDc` M1 history loaded: 1,383,709 bars, 2023-01-03 to 2026-11-27, in `hfm.db` (dataset 3). Periods: research 2023-01-01 to 2024-12-31, validation 2025, final test 2026 locked. Median spread by quarter rose from 22 (2023 Q1) to 30 (2024) to 34 (since 2025 Q4), flat at 34 all of 2026. No quality problems; 1,111 gaps are weekends and holidays. 2026 spread was seen in aggregate before the lock, so the lock is not fully clean. Not yet rerun: gate, S001, S002 and regime reports on HFM data. Open: HFM scalping terms, commission, `trade_allowed` is false.

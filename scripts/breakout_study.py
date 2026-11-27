@@ -18,7 +18,7 @@ from zxcv.research.data import load_bars  # noqa: E402
 from zxcv.research.experiments import record  # noqa: E402
 from zxcv.research.leakage import find_lookahead  # noqa: E402
 from zxcv.research.shape import forward_change  # noqa: E402
-from zxcv.research.spread_gate import SLIPPAGE_POINTS  # noqa: E402
+from zxcv.research.spread_gate import SLIPPAGE_EXIT_POINTS, SLIPPAGE_POINTS  # noqa: E402
 
 
 def main() -> int:
@@ -33,7 +33,7 @@ def main() -> int:
     if leaks:
         return 1
 
-    cost = float(bars["spread"].median()) * point + 2 * SLIPPAGE_POINTS * point
+    cost = float(bars["spread"].median()) * point + (SLIPPAGE_POINTS + SLIPPAGE_EXIT_POINTS) * point
     direction = signal(bars)
     print(f"dataset {meta['id']}, research bars {len(bars)}, breakout signals {int((direction != 0).sum())}")
     print(f"bar: continuation above ${cost:.2f} with t > {T_BAR} and at least {MIN_TRADES} trades, "
