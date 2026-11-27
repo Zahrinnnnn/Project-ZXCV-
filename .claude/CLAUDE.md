@@ -30,6 +30,7 @@ Working rules on top of the skills:
 - Reply terse and in plain English (`dev-terse`, `dev-report`). Plain English wins if the two clash.
 - Make the smallest complete change. Close with what you skipped and any risk (`dev-lean`).
 - Mark a deliberate shortcut with `# shortcut: <limit>, <when to upgrade>`. List them with `git grep -nE '#\s*shortcut:'`.
+- Always update `docs/ROADMAP.md` when a phase step starts, finishes or changes: tick the box, add the date and any open items. Do it in the same commit as the work.
 - Stage named files only, never `git add -A`. Do not push unless the user says so.
 
 ---

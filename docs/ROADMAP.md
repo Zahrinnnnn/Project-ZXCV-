@@ -4,17 +4,31 @@ Split out of `Project_ZXCV_PRD.md` section 15. The PRD stays the source for scop
 
 ### Phase 0: Project foundation
 
-**Status:** Built 2026-11-27, awaiting review. Not yet done: architecture
-documentation (the PRD serves until then).
+**Status:** Built and pushed 2026-11-27 (commit e7c60b7). Awaiting your
+review. Phase 1 does not start until then.
 
-Deliverables: - Repository structure. - Python environment and
-dependency management. - Configuration system. - Logging. - Test
-framework. - Architecture documentation. - MT5 connectivity proof of
-concept. - Account/symbol metadata inspection.
+Deliverables:
+
+- [x] Repository structure.
+- [x] Python environment and dependency management (`pyproject.toml`).
+- [x] Configuration system (`config/app.toml`, `.env`).
+- [x] Logging (JSON, secrets masked).
+- [x] Test framework (30 tests, fake MT5).
+- [ ] Architecture documentation (the PRD serves until then).
+- [x] MT5 connectivity proof of concept (`scripts/inspect_mt5.py`).
+- [x] Account/symbol metadata inspection.
 
 **Exit criteria:** Application can connect to the selected MT5 terminal,
 identify the account and XAUUSD symbol, and disconnect safely without
 placing orders.
+
+**Result 2026-11-27:** Met on a demo account (JustMarkets-Demo6, USC
+cent account, symbol `XAUUSD.c`). Account identity was not checked
+because `.env` has no login or server yet.
+
+**Open items from the run:** `trade_tick_value` read 0.0, check before
+Phase 4 sizing. Terminal reports `trade_allowed: false`, matters at
+Phase 5. Broker choice is still open (PRD section 19).
 
 ### Phase 1: Data Engine
 
