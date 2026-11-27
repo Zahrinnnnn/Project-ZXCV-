@@ -77,10 +77,11 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 92 tests. Fake MT5, no real terminal |
+| `tests/` | 95 tests. Fake MT5, no real terminal |
 
-Phases 0 and 1 are pushed. Phase 2 is mostly built: costs, features, leakage test, sessions, a regime baseline and the horizon test. Not done: tick features, versioning, charts.
+Phases 0 and 1 are pushed. Phase 2 is built except tick features and charts: costs, features, leakage test, sessions, a regime baseline, the horizon test and experiment versioning.
 
 ### Commands
 
@@ -104,6 +105,9 @@ No linter is set up yet.
 | 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |
 | 2026-11-27 | Only data from 2024-01-01 is used. Periods: research to 2025-06-30, validation to 2026-03-31, final test after, locked until Phase 3. Database moved out of OneDrive via `ZXCV_DB_PATH` | User chose 2024 to 2026. The PRD requires separate research, validation and final test data. A synced folder would re-upload a 200 MB file on every write |
 | 2026-11-27 | Regime baseline: use `vol_state` only. `trend_state` failed out of sample and is rejected as defined. Regime thresholds are trailing quantiles from earlier bars, never fixed numbers | Volatility rose 46% between periods, so fixed thresholds break. Forward volatility ordered correctly by `vol_state` in both periods. Forward efficiency did not follow `trend_state` |
+| 2026-11-27 | Every result that feeds a decision is saved as a record in `results/` (commit, data fingerprint, parameters, results) | Reproducibility is a Phase 2 exit criterion. Records are committed |
+| 2026-11-27 | Broker tick history starts 2026-07-08, all inside the locked final-test period. Open: how to split ticks, see ROADMAP Phase 3 | Probed with 10-minute samples from 2024 to 2026 |
+| 2026-11-27 | Goal confirmed by the user: scalping, holding seconds to a few minutes. Phase 3 strategies target that hold time, tested at the current ~41-point spread as well as a lower one | Answers the open scalping question. Cost is the main hurdle (see ROADMAP Phase 3) |
 | 2026-11-27 | No trend label at M5, M15 or H1. Efficiency does not persist at any of them (all t within noise, both periods). Do not build trend-regime filters on it | Pre-declared test, pass bar t > 2.4 in both periods. Details in `docs/ROADMAP.md` |
 | 2026-11-27 | Every feature and label function must pass the future-data test in `research/leakage.py` | Prevents look-ahead bias (PRD engine 2 and 8) |
 | 2026-11-27 | The research loader cannot load the final-test period. Costs for Phase 3 must not use the research-period spread (18 points). Use a recent or conservative value | Spread was 18 to 20 points through 2025 and is 26 to 41 now, so the locked test period costs about double |

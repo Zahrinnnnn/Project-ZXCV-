@@ -86,10 +86,22 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (92 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (95 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
-failed (below). Not done: tick features, dataset and experiment versioning,
-charts and notebook.
+failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
+Not done: tick features, charts and notebook.
+
+**Result, versioning 2026-11-27** (`research/experiments.py`, records in
+`results/`): each run writes one JSON file with the git commit and whether
+files were uncommitted, a SHA-256 fingerprint of every data frame used (index
+and all values), the research periods, parameters, results, and Python, pandas
+and numpy versions. `verify` compares a record with the data now and lists any
+frame that changed. The horizon test is the first user. Its record reloaded
+from the database and matched. Limits: the fingerprint covers the data used,
+not the database file, so collecting more bars does not break old records
+unless the loaded period changes. Records are not signed, so they show what
+was run but cannot prove nobody edited them. Only `horizon_report.py` writes
+records so far. Other reports will when they feed a decision.
 
 **Result, trend persistence at M5, M15, H1 2026-11-27**
 (`scripts/horizon_report.py`, `research/horizons.py`, research and validation
