@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-134%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-141%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -41,6 +41,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 | **S001**: fade a big 1-minute move | ❌ **Rejected at step 0**, three versions | Bounce of about **$0.05** after drops, but t = 0.35. The bar was $0.05 (spread only) and $0.15 with slippage |
 | **S002**: break out of a quiet range | ❌ **Rejected at step 0** | Best $0.048 at 15 minutes (t 1.94) against a **$0.15** bar and the placebo |
 | **V001**: forecast the size of the next 5, 10, 30 minutes of movement | ✅ **Passed** research and validation | R-squared 0.37 to 0.52, beats persistence at every horizon. Size only, not direction |
+| **S004**: volatility-driven orders (breakout straddle and limit fade) | ❌ **Rejected at step 0**, both | Net -$0.98 and -$0.45 per trade. The fade loses about one cost, so before cost it is zero |
 | **S003**: follow a big 5-minute move, all sessions | ❌ **Rejected at step 0** | Continuation -$0.08 to -$0.24 against a **$0.47** bar. Big moves leaned to reverse |
 | When is trading cheapest? | 📍 London and New York overlap | Spread is the smallest share of movement there |
 

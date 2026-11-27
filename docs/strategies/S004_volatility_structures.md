@@ -1,6 +1,6 @@
 # S004: Volatility-driven trades (breakout straddle and limit fade)
 
-**Version:** 0.1 (2026-11-27). **Status: DRAFT, waiting for the user's approval. No code before approval.**
+**Version:** 0.1 (2026-11-27). **Status: approved by the user 2026-11-27 ("run both, I want to see"). BOTH STRUCTURES REJECTED at step 0 the same day.** See the result at the end.
 **Follows:** PRD section 10, the twelve required items. Uses the V001 volatility forecast (passed) for distances.
 **Search rule:** after S001 to S003 were rejected, no new idea without the user's say. The user asked for volatility-driven trades on 2026-11-27.
 
@@ -86,7 +86,7 @@ Each step saves a record in `results/` (code commit, data fingerprint, parameter
 
 ## 12. Strategy version
 
-S004 v0.1. Versions tried so far: 0. Fixed values: decision every 10 minutes, order life 10 bars, hold 10 minutes after fill, D equal to one forecast 10-minute move, stop 1 D (A) or 2 D (B), gate at 2 times cost, t bar 3.0, 1,000 trades. None are tuned.
+S004 v0.1. Versions tried so far: 1 (both rejected). Fixed values: decision every 10 minutes, order life 10 bars, hold 10 minutes after fill, D equal to one forecast 10-minute move, stop 1 D (A) or 2 D (B), gate at 2 times cost, t bar 3.0, 1,000 trades. None are tuned.
 
 ## Known limits
 
@@ -96,3 +96,25 @@ S004 v0.1. Versions tried so far: 0. Fixed values: decision every 10 minutes, or
 - The V001 forecast was passed on the same year of data. No unseen data remains.
 - Whether HFM accepts or changes pending orders and scalping is unchecked. The user must read the terms.
 - A positive result would still need a forward test before real money.
+
+## Result of step 0 (2026-11-27): BOTH REJECTED
+
+`scripts/structure_study.py`, `research/volstructures.py`, record `results/2026-11-27_s004_volatility_structures_step0.json`. Test span 2026-02-01 to
+2026-06-30 (121 days, 9,087 decision times for A, 8,532 for B after the gates). Forecast refitted monthly on earlier bars only. Numbers are dollars per ounce per trade.
+
+| Structure, D from V001 | Filled of placed | Win rate | Avg win | Avg loss | Net per trade, conservative (t) | Net, optimistic (t) | Feb-Mar / Apr-Jun (conservative) |
+|---|---|---|---|---|---|---|---|
+| A breakout straddle | 5,883 of 9,087 | 40% | +4.59 | -4.69 | **-0.982** (-4.61) | -0.388 (-0.95) | -1.242 / -0.817 |
+| B limit fade | 5,011 of 8,532 | 51% | +4.48 | -5.52 | **-0.451** (-2.71) | -0.432 (-2.64) | -0.355 / -0.515 |
+
+Placebo with D from plain 60-minute volatility: A -1.012 (conservative), B -0.472. The forecast beats the plain version by about $0.03 and $0.02, which is small.
+By session (conservative, V001): every session is negative for both structures. A is worst in the London and New York overlap (-1.16). B is least bad in London (-0.16).
+Worst trade -36 (A) and -54 (B), maximum drawdown 5,901 and 2,721 dollars per ounce summed over about 5,000 trades, so the tail limits did not matter.
+
+Reading: with a fixed round trip near $0.47, the net loss per trade of B (-$0.45) is about one cost. Before costs, B is close to zero. That is what a
+random walk gives: no way of placing orders around the price, however well sized, earns before cost, and costs take the rest. A under the optimistic rule
+also loses about one cost (-0.39). Under the conservative rule A loses more, but the optimistic rule is the nearer to B's behaviour, so the truth for A
+sits between and neither is a pass. B is not sensitive to the ordering rule (the two differ by $0.02), so the rejection of B is not an artefact of M1 bars.
+Volatility sizing worked as designed (the average win and loss are the same size, about $4.5, as D implies) and still could not make the price move our way.
+Not retuned. Not tested: other multiples of D, other hold lengths, a stop for B other than 2 D. Tick data would settle A's ordering, but even the
+optimistic rule does not pass. Under the stop rule, no new idea without the user's say.

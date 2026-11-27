@@ -302,6 +302,11 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
+### S004 volatility-driven order structures: both rejected at step 0 (2026-11-27)
+
+Spec `docs/strategies/S004_volatility_structures.md`, approved by the user ("run both"). Test span Feb to June 2026, about 5,000 filled trades each, V001 forecast refitted monthly.
+A breakout straddle: -$0.98 per trade (t -4.6) conservative, -$0.39 optimistic. B limit fade: -$0.45 (t -2.7) conservative, -$0.43 optimistic. B's loss is about one round-trip cost, so before cost it is close to zero. The forecast beats plain volatility by only $0.02 to $0.03. Every session negative. Record `results/2026-11-27_s004_volatility_structures_step0.json`. Fourth rejected idea. Not retuned.
+
 ### V001 volatility forecast: passed (2026-11-27)
 
 Spec `docs/strategies/V001_volatility_forecast.md`. Least squares on log realized volatility over 5, 15, 60, 240 and 1,440 bars plus a half-hour-of-day term.
