@@ -1,10 +1,109 @@
-# Project ZXCV
+# ⚡ Project ZXCV
 
-Research-first Python and MT5 system for XAUUSD. Spec: `docs/Project_ZXCV_PRD.md`. Phases: `docs/ROADMAP.md`.
+### *Is there a real edge in gold, or is it just noise with a spread attached?*
 
-Current state: Phases 0 to 2 built, Phase 3 started (first strategy tested and rejected). The app starts in research mode only. No order code exists. Starting a new session or laptop: read `docs/HANDOVER.md`.
+A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
-## Setup (Windows)
+![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-100%20passing-2ea44f)
+![Mode](https://img.shields.io/badge/mode-research%20only-blue)
+![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
+![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
+
+> **A rejected strategy is a valid result.** The first one already was. See the scoreboard below.
+
+---
+
+## 🎯 The idea
+
+Most retail bots start with a strategy and hope. ZXCV starts with the question and tries to kill every answer.
+
+| Principle | What it means here |
+|-----------|--------------------|
+| 🔬 **Evidence over hope** | Every strategy is a hypothesis. It gets a written spec and a pass bar *before* any code |
+| 🔒 **A locked final exam** | All of 2026 is sealed. The data loader refuses to open it |
+| 💸 **Costs are not optional** | Spread, commission and slippage are in every number, at today's level and not just the cheap past |
+| 🛑 **Risk has veto power** | No signal can bypass risk control (Phase 4) |
+| 🧾 **Everything is reproducible** | Every result saves its git commit and a data fingerprint |
+| 🚫 **No order code** | None exists. A test fails the build if any is added |
+
+---
+
+## 🏁 Scoreboard
+
+| Question | Verdict | The number |
+|----------|---------|------------|
+| Does volatility regime (`vol_state`) predict what comes next? | ✅ **Works** | Forward volatility ranks low < normal < high < abnormal in both periods |
+| Does a trend regime (`trend_state`) predict trendiness? | ❌ Rejected | Wrong way round out of sample |
+| Does trendiness persist at M5, M15 or H1? | ❌ Rejected | All \|t\| under 2 in both periods |
+| **S001**: fade a big 1-minute move | ❌ **Rejected at step 0** | Real bounce of **$0.039**, against a **$0.19** spread |
+| When is trading cheapest? | 📍 London and New York overlap | Spread is about 17% of ATR, against 35% to 51% elsewhere |
+
+### 🩸 The cost problem
+
+```
+Broker spread, median per quarter (points, 100 points = $1.00)
+
+2023 to 2025   ██████████████████▌          18 to 20
+2026 Q1        ████████████████████████     24
+2026 Q2 to Q3  ████████████████████████████ 26 to 28
+Nov 2026       █████████████████████████████████████████  41
+```
+
+Gold moves a few dollars in a few minutes. A scalp pays the spread twice in cost terms: once in, once out. At $0.41, a tiny edge is invisible. That is the main enemy of this project.
+
+---
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    MT5[MetaTrader 5<br/>read-only] --> D[Data Engine<br/>validate and store]
+    D --> M[Microstructure<br/>features]
+    D --> R[Regime Engine<br/>vol_state]
+    M --> S[Signal Engine]
+    R --> S
+    S --> K{{Risk Engine<br/>has the veto}}
+    K --> E[Execution<br/>Phase 5]
+    E --> T[Trade Mgmt]
+    D -.-> X[Research Engine<br/>backtest and validation]
+    classDef built fill:#1f6feb,color:#fff,stroke:#1f6feb;
+    classDef todo fill:#30363d,color:#8b949e,stroke:#30363d;
+    class MT5,D,M,R,X built;
+    class S,K,E,T todo;
+```
+
+🟦 built or started · ⬜ not built yet
+
+### 🗓️ The roadmap
+
+| Phase | What | Status |
+|-------|------|--------|
+| 0 | Foundation: config, logging, safe entry point | ✅ Built |
+| 1 | Data engine: MT5 bars and ticks, validation, SQLite, time zones | ✅ Built |
+| 2 | Research foundation: costs, features, future-data test, regimes | ✅ Built (no tick features, no charts) |
+| 3 | Backtesting and first strategy | 🟡 Started. S001 rejected, no backtester yet |
+| 4 | Risk engine and simulation | ⬜ |
+| 5 | MT5 demo execution | ⬜ |
+| 6 | Live readiness (needs your explicit approval) | ⬜ |
+| 7 | Ongoing research | ⬜ |
+
+Full detail and every result: `docs/ROADMAP.md`. Spec: `docs/Project_ZXCV_PRD.md`.
+
+---
+
+## 🛡️ Safety rails
+
+- **Research mode by default.** Only `research` and `simulation` are accepted. Demo and live stop startup.
+- **Fail closed.** Bad, stale or missing data means no trade.
+- **No LLM in the trading path.** Plain Python.
+- **Look-ahead is tested.** Every feature and label must pass the future-data test in `research/leakage.py`. A test checks that it catches a planted peek.
+- **Secrets stay in `.env`.** Logs mask them and the account number.
+- **No auto-tuning.** Parameter changes are never applied automatically.
+
+---
+
+## 🚀 Quick start (Windows)
 
 1. Install Python 3.12 or newer.
 2. Install the MetaTrader 5 terminal, log in to your broker account, and leave it open.
@@ -13,11 +112,17 @@ Current state: Phases 0 to 2 built, Phase 3 started (first strategy tested and r
 ```
 python -m pip install -e ".[dev]"
 copy .env.example .env
+python -m pytest -q
+python scripts/inspect_mt5.py
 ```
 
 4. Optional: put your account number and server name in `.env`. The inspection then checks you are on the right account. No password is ever needed.
 
-## Run
+New session or new laptop? Read `docs/HANDOVER.md` first. The database is not in git, so it must be copied or recollected.
+
+---
+
+## 🧰 Command deck
 
 | Command | What it does |
 |---------|--------------|
@@ -34,26 +139,49 @@ copy .env.example .env
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
 
-## Time zones
+---
+
+## 🕰️ Time zones
 
 Raw rows keep the broker's own server time, exactly as MT5 reports it. Reports convert it to UTC and then to Malaysia time. The broker's zone is `broker_timezone` in `config/app.toml`. It follows the broker's summer time, so UTC+2 in winter and UTC+3 in summer. Malaysia has no summer time. Each run compares the zone with a live tick and records the result as `tz_verified`. A closed market gives "not verified", which is a warning, not an error.
 
-## Settings
+Checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly to Sunday 18:00 New York time.
+
+## ⚙️ Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
 - `config/app.toml` also holds the research periods: research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. The final test is locked until Phase 3. Nothing before `data_start` is used.
 - `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
-## What the inspection script does and does not do
+## 🔍 What the inspection script does and does not do
 
 It only reads. It calls `initialize`, `terminal_info`, `account_info`, `symbol_info`, `symbols_get`, `symbol_info_tick` and `shutdown`. It sends, changes and closes no orders. It does not add symbols to Market Watch. The account number is masked in the output. Tick time is shown as a raw server epoch because the broker timezone is not assumed.
 
 If the symbol name has a broker suffix (for example `XAUUSD.c`), it is found automatically. If several symbols match, the script reports a problem and does not pick one.
 
-## Limits
+## 📁 Map
+
+| Path | What lives there |
+|------|------------------|
+| `src/zxcv/core/` | Config, JSON logging, the clock (the only place broker time becomes UTC), research splits |
+| `src/zxcv/broker/` | Read-only MT5 inspection |
+| `src/zxcv/data/` | Storage (the one database module), validation, collection |
+| `src/zxcv/research/` | Features, regimes, sessions, costs, leakage test, experiment records |
+| `docs/strategies/` | One spec per strategy, approved before any code |
+| `results/` | Saved experiment records |
+| `.claude/` | Project rules and the `dev-*` skills |
+
+## ⚠️ Honest limits
 
 - Logs go to the console only. No log file yet.
 - Tests use a fake MT5. The real scripts were run against a demo account on 2026-11-27.
-- Data is for XAUUSD on one broker. No CSV export yet.
+- Data is for XAUUSD on one broker, a demo cent account. A live account may quote different spreads. No CSV export yet.
+- Commission, slippage and swap are unknown.
+- Ticks exist only from 2026-07-08, all inside the locked period, so tick research is not possible yet.
 - The database holds raw rows, duplicates included. Re-running a collection adds a new dataset, it does not merge.
 - `scripts/inspect_mt5.py` adds `src` to the import path itself, so it also works without the install step.
+- Nothing here is financial advice, and nothing here is a profitable system. Profit is never assumed.
+
+---
+
+<sub>*The system should be comfortable doing nothing. A robust no-trade decision is a successful decision.*</sub>
