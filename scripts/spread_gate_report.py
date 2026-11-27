@@ -16,7 +16,7 @@ from zxcv.data.storage import Storage  # noqa: E402
 from zxcv.research.data import load_bars  # noqa: E402
 from zxcv.research.experiments import record  # noqa: E402
 from zxcv.research.sessions import label_sessions  # noqa: E402
-from zxcv.research.spread_gate import MIN_RATIO, SLIPPAGE_POINTS, round_trip_cost, spread_gate  # noqa: E402
+from zxcv.research.spread_gate import MIN_RATIO, SLIPPAGE_CAP_MULTIPLE, SLIPPAGE_POINTS, round_trip_cost, spread_gate  # noqa: E402
 
 HOLDS = (3, 5, 10)
 FLAT_POINTS = 41.0
@@ -40,8 +40,9 @@ def main() -> int:
         session = pd.Series(label_sessions(bars.index)["session"].to_numpy(), index=bars.index)
         rows = []
         for hold in HOLDS:
-            for case, flat in (("own spread", None), (f"flat {FLAT_POINTS:.0f}", FLAT_POINTS)):
-                gate = spread_gate(bars, point, hold, flat_spread_points=flat)
+            for case, flat, adaptive in (("own spread", None, False), (f"flat {FLAT_POINTS:.0f}", FLAT_POINTS, False),
+                                         ("own, adaptive slip", None, True), (f"flat {FLAT_POINTS:.0f}, adaptive slip", FLAT_POINTS, True)):
+                gate = spread_gate(bars, point, hold, flat_spread_points=flat, adaptive=adaptive)
                 valid = gate["ratio"].notna()
                 share = gate["allow"].groupby(session).mean() * 100
                 rows.append({"hold_min": hold, "case": case, "open_pct": 100 * gate["allow"].sum() / max(valid.sum(), 1),
@@ -51,7 +52,7 @@ def main() -> int:
         print(f"\n{period}: share of bars where the gate is open (%)\n{table.to_string(index=False)}")
     path = record("spread_gate", frames=m1, results=results,
                   params={"dataset_id": meta["id"], "min_ratio": MIN_RATIO, "slippage_points": SLIPPAGE_POINTS,
-                          "flat_points": FLAT_POINTS, "holds": HOLDS},
+                          "flat_points": FLAT_POINTS, "holds": HOLDS, "slippage_cap_multiple": SLIPPAGE_CAP_MULTIPLE},
                   notes="Gate open share only. Says nothing about profit. Slippage is a guess. Expected move is one sd, root-time scaled.")
     print(f"\nrecord: {path}")
     return 0

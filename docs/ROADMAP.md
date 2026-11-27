@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (116 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (118 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -198,6 +198,9 @@ at 26, $1.02 at 41, $1.06 at 43.
   direction still needs an edge. Expected move is a random walk estimate.
   Slippage is a guess. Not a backtest. The S001 v0.3 rejection used 3 times and
   was not rerun at 2.
+- Adaptive slippage (rises with 15-minute volatility, up to 4 times the 5-point base) lowers the open
+  share a little: research 3-minute hold 57% to 53% at the bar's own spread and 19% to 14% at 41
+  points; 10-minute hold barely moves. The shape is an assumption until fills are measured.
 
 **Result, session and news-day cost 2026-11-27** (`scripts/session_report.py`,
 `research/session_cost.py`, research and validation only, record

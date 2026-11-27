@@ -45,3 +45,22 @@ def test_gate_uses_no_future_data():
     b = bars(move=1.0)
     b.iloc[1800:1810, b.columns.get_loc("spread")] = 60    # a spread spike in the middle
     assert_no_lookahead(lambda x: spread_gate(x, POINT, 5), b, cuts=[1500, 1805, 2500])
+
+
+def test_adaptive_slippage_is_base_when_calm_rises_in_a_fast_market_and_is_capped():
+    from zxcv.research.spread_gate import SLIPPAGE_CAP_MULTIPLE, SLIPPAGE_POINTS, adaptive_slippage
+    rv = pd.Series([0.001] * 600 + [0.0025, 0.1, np.nan])
+    out = adaptive_slippage(rv)
+    assert out.iloc[300] == SLIPPAGE_POINTS                       # calm: base
+    assert out.iloc[0] == SLIPPAGE_POINTS * SLIPPAGE_CAP_MULTIPLE  # no history yet: worst case
+    assert out.iloc[600] == pytest.approx(SLIPPAGE_POINTS * 2.5)  # 2.5 times the usual volatility
+    assert out.iloc[601] == SLIPPAGE_POINTS * SLIPPAGE_CAP_MULTIPLE
+    assert out.iloc[602] == SLIPPAGE_POINTS * SLIPPAGE_CAP_MULTIPLE
+
+
+def test_adaptive_gate_costs_at_least_the_fixed_gate_and_uses_no_future_data():
+    b = bars(move=1.0)
+    b.iloc[1800:1810, b.columns.get_loc("spread")] = 60
+    fixed, adaptive = spread_gate(b, POINT, 5), spread_gate(b, POINT, 5, adaptive=True)
+    assert (adaptive["cost"].dropna() >= fixed["cost"].dropna() - 1e-12).all()
+    assert_no_lookahead(lambda x: spread_gate(x, POINT, 5, adaptive=True), b, cuts=[1500, 1805, 2500])
