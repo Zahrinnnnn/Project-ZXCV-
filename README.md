@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-118%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-123%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -37,6 +37,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 | Does a trend regime (`trend_state`) predict trendiness? | ❌ Rejected | Wrong way round out of sample |
 | Does trendiness persist at M5, M15 or H1? | ❌ Rejected | All \|t\| under 2 in both periods |
 | **S001**: fade a big 1-minute move | ❌ **Rejected at step 0**, twice | Real bounce of **$0.039** against a **$0.19** spread. With the spread gate on: **$0.038** against a **$0.29** bar |
+| **S002**: break out of a quiet range | ❌ **Rejected at step 0** | No continuation: +$0.002 to -$0.024 against a **$0.29** bar |
 | When is trading cheapest? | 📍 London and New York overlap | Spread is about 17% of ATR, against 35% to 51% elsewhere |
 
 ### 🩸 The cost problem

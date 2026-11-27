@@ -1,0 +1,66 @@
+{
+  "name": "s002_breakout_step0",
+  "run_at_utc": "2026-11-27T10:40:43+00:00",
+  "code": {
+    "commit": "c76997198dc2c2d420258f6e206ddf554f22b968",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "625bcf299a93140e7dc0cfd5da5b27b99ec4be8004e4264f8fe416d692a38de0",
+      "rows": 707094,
+      "first": "2023-01-02T23:00:00+00:00",
+      "last": "2024-12-31T21:56:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "holds": [
+      5,
+      10,
+      15
+    ],
+    "lookback": 30,
+    "compression_quantile": 0.2,
+    "t_bar": 2.8,
+    "min_trades": 1000,
+    "cost_bar": 0.29000000000000004,
+    "slippage_points": 5.0
+  },
+  "results": {
+    "passed": false,
+    "hold_5": {
+      "trades": 3965,
+      "days": 494,
+      "continuation": 0.0018814627994988642,
+      "t": 0.33787454833015285,
+      "placebo95_random_direction": 0.02582446406053277,
+      "placebo95_random_times": 0.026683606557374142,
+      "passed": false
+    },
+    "hold_10": {
+      "trades": 5786,
+      "days": 547,
+      "continuation": -0.02415139993086506,
+      "t": -0.6961225193096054,
+      "placebo95_random_direction": 0.023964223988936443,
+      "placebo95_random_times": 0.035011061182162684,
+      "passed": false
+    },
+    "hold_15": {
+      "trades": 6070,
+      "days": 557,
+      "continuation": -0.014677100494230365,
+      "t": 0.014347331355059504,
+      "placebo95_random_direction": 0.029057166392093103,
+      "placebo95_random_times": 0.04645873146622756,
+      "passed": false
+    }
+  },
+  "notes": ""
+}

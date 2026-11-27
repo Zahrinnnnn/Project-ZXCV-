@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (118 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (123 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -312,7 +312,13 @@ $0.29 (median spread plus 5 points slippage a side) with t above 2.8. Best resul
 minutes (t 2.92), $0.030 over 5, $0.016 over 10. At a flat 41 points the bar is $0.51 and the best
 is $0.027. The gate did not make the reversal bigger. Versions tried: 3. Not retuned, validation and
 2026 not loaded. Next under the stop rule is idea B, only if the user says so.
-Idea B drafted 2026-11-27: `docs/strategies/S002_compression_breakout.md` v0.1 waits for the user's approval. No code until approved. Pass bar fixed in the spec: continuation above $0.29 with t above 2.8, at least 1,000 trades, and above the placebo.
+**S002 (idea B, compression breakout) rejected at step 0, 2026-11-27**
+(`scripts/breakout_study.py`, `research/breakout.py`, record `results/2026-11-27_s002_breakout_step0.json`,
+spec `docs/strategies/S002_compression_breakout.md`, approved by the user, research period only). Bar: continuation above
+$0.29 with t above 2.8, at least 1,000 trades, above both placebos. Result: +$0.002 at 5 minutes (3,965 trades, t +0.34),
+-$0.024 at 10 minutes (t -0.70), -$0.015 at 15 minutes (t +0.01). No continuation after a quiet spell. Under the
+stop rule both scheduled ideas are rejected: stop and rethink. Rethinking could mean slower holds, a cheaper account, or
+not trading. No new idea without the user's say.
 Rerun 2026-11-27 (user request): v0.2 gives the same numbers. v0.3 at a 2 times gate is still
 rejected: best $0.035 over 3 minutes (t 3.58) against $0.29, and $0.046 (t 2.66) against $0.51 at a
 flat 41 points. The 2 times setting was chosen after the 3 times result.

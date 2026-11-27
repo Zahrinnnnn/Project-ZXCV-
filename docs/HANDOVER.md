@@ -8,7 +8,7 @@ decisions log) and `docs/ROADMAP.md` (phase status and every result). This file 
 Project ZXCV is a research system for systematic XAUUSD (gold) trading through MetaTrader 5, built in Python.
 The goal the user confirmed is **scalping** (holds of seconds to a few minutes), but the evidence so far says
 the cost per trade ($0.19 now $0.41) is too high at that horizon. Phases 0 to 2 are built and pushed. Phase 3
-(backtesting and the first strategy) started: strategy S001 was written up and **rejected** at its first test (and again as v0.3 with the spread gate),
+(backtesting and the first strategy) started: strategy S001 was written up and **rejected** at its first test (again as v0.3 with the spread gate, and idea B, S002, was rejected too),
 so no backtester exists. No order code exists anywhere, and a test fails if any is added. Nothing trades.
 
 ## Where things stand
@@ -21,7 +21,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 | 3 Backtest and first strategy | Started. S001 rejected at step 0. Backtester not built (not justified yet) |
 | 4 to 7 | Not started |
 
-118 tests pass (`python -m pytest -q`).
+123 tests pass (`python -m pytest -q`).
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
@@ -47,7 +47,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
   Malaysia time in US winter and 06:00 in US summer. Conversion lives only in `src/zxcv/core/clock.py`.
 - Regime thresholds are trailing quantiles from earlier bars, never fixed numbers.
 - Every feature and label function must pass the future-data test (`research/leakage.py`).
-- Search cap: S001, then idea B (compression breakout), then stop and rethink. No new idea without the user's say.
+- Search cap: S001, then idea B (compression breakout), then stop and rethink. Both are rejected, so the cap is reached. No new idea without the user's say.
 - Any result that feeds a decision is saved in `results/` with the commit and a data fingerprint.
 
 ## How the user wants me to work
@@ -67,7 +67,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 2. `git clone https://github.com/Zahrinnnnn/Project-ZXCV-.git`, then `python -m pip install -e ".[dev]"`.
 3. Copy `.env.example` to `.env`. Set `ZXCV_DB_PATH` to a folder outside OneDrive (for example `C:\ZXCV-data\zxcv.db`).
    Leave login and server empty unless you want the account check on. Never commit `.env`.
-4. `python -m pytest -q` should pass (118 tests, no terminal needed).
+4. `python -m pytest -q` should pass (123 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
 6. Rebuild the data. The database is NOT in git (2.4 GB). Either copy `C:\ZXCV-data\zxcv.db` from the old laptop
    (best, it keeps the ticks), or recollect:
@@ -100,11 +100,14 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 ## What to do next (ask the user, do not assume)
 
-1. **Idea B, compression breakout.** The planned next test under the stop rule. Write a spec in
-   `docs/strategies/` first, with a pre-declared gate, as S001 did. I expect a similar result.
-2. **Slower holds** (tens of minutes to hours), where a $0.19 to $0.41 cost matters much less. This departs from
-   the scalping goal, so it needs the user's decision.
-3. **Check the broker side**: lower-spread or ECN account, commission, scalping rules. This could change the economics more than any strategy.
+S001 (with and without the spread gate) and S002 (compression breakout) are all rejected at step 0, so the stop rule
+says stop and rethink. Options:
+
+1. **Slower holds** (tens of minutes to hours), where a $0.19 to $0.41 cost matters much less. This departs from
+   the scalping goal, so it needs the user's decision. A new spec first.
+2. **Check the broker side**: lower-spread or ECN account, commission, scalping rules. August 2026 showed a median
+   spread of 8 points on this account, cause unknown. This could change the economics more than any strategy.
+3. **Not trading**: a valid result. The data, cost tools and spread gate remain useful.
 4. Possible use of the validated volatility regime as a risk filter in Phase 4, and a placebo (random entry) benchmark when a backtester is built.
 
 Nothing should be built for live trading before a strategy passes validation and the user decides to open the 2026 test.

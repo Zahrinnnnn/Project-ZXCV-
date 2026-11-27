@@ -79,13 +79,14 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
 | `src/zxcv/research/spread_gate.py`, `scripts/spread_gate_report.py` | Spread gate: round-trip cost, spread state against its recent median, optional adaptive slippage, and allow only if expected move is at least 2 times cost. Research code, no orders |
 | `src/zxcv/research/entry_plan.py` | Entry plan that adapts to the live spread: cost, skip if too wide or move too small, entry, stop and target set from bid and ask. Pure function, no orders, no sizing |
+| `src/zxcv/research/breakout.py`, `scripts/breakout_study.py` | S002 step 0: continuation after a break out of a quiet range, research period only, with two placebos |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py`, `scripts/shape_study_gated.py` | S001 step 0: reversal by move size, research period only. The gated script is v0.3 with the spread gate |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
-| `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 rejected, S002 (compression breakout) drafted and waiting for approval |
+| `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 118 tests. Fake MT5, no real terminal |
+| `tests/` | 123 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -107,6 +108,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | S002 (compression breakout) rejected at step 0. No continuation after a quiet spell: +$0.002, -$0.024, -$0.015 at 5, 10, 15 minutes against a $0.29 bar. Both scheduled ideas are now rejected, so the stop rule applies: stop and rethink | Pass bar written in the spec before the run, approved by the user. Details in the spec |
 | 2026-11-27 | Adaptive slippage added (`adaptive_slippage`, `spread_gate(..., adaptive=True)`): 5 points a side in a calm market, rising up to 4 times that as 15-minute volatility rises above its recent norm, blank data gives the cap. Off by default | Slippage is unmeasured, so the shape is an assumption. Replace it with measured fills in Phase 5. Effect on the gate is small: 3-minute hold at 41 points opens 14% of bars against 19% |
 | 2026-11-27 | Gate and entry plan minimum changed from 3 times cost to 2 times cost (`MIN_RATIO`) | User decision, made after seeing the S001 v0.3 result. The S001 v0.3 rejection used 3 and was not rerun at 2 |
 | 2026-11-27 | Adaptive entry plan added (`research/entry_plan.py`): at the moment of a signal it reads bid and ask, costs the round trip, refuses a wide or abnormal spread against the recent baseline or a move under 2 times cost, and moves the target and stop by the spread and slippage. Stop is one expected move net. Placeholders, no strategy uses it yet | User asked for entry that adapts to the current spread (for example 34 points). Sizing stays in Phase 4 |

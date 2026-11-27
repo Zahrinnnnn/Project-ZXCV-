@@ -1,6 +1,6 @@
 # S002: Breakout after a quiet spell (compression breakout)
 
-**Version:** 0.1 (2026-11-27). **Status: DRAFT, waits for the user's approval. No code until then.**
+**Version:** 0.1 (2026-11-27). Approved by the user the same day. **Status: REJECTED at step 0 on 2026-11-27.** See the result at the end.
 **Follows:** PRD section 10, the twelve required items. Hypothesis B, applied at holds of 5 to 15 minutes.
 **Search rule:** this is idea B, the last scheduled idea. After it, stop and rethink (see S001 section 12).
 
@@ -100,7 +100,7 @@ Each step saves a record in `results/` (code commit, data fingerprint, parameter
 ## 12. Strategy version
 
 S002 v0.1. Any change to a rule or fixed value makes a new version and a new pass through section 11. The count of
-versions tried is recorded. Versions tried so far: 1 (not run yet). Fixed values: 30 bars range, 20th percentile,
+versions tried is recorded. Versions tried so far: 1 (rejected). Fixed values: 30 bars range, 20th percentile,
 28,800 bars history, holds 5, 10, 15, gate at 2 times cost, t bar 2.8. None are tuned.
 
 After S002, the stop rule applies: stop and rethink. Rethinking could mean slower holds, a cheaper account, or not trading.
@@ -113,3 +113,21 @@ After S002, the stop rule applies: stop and rethink. Rethinking could mean slowe
 - Whether the broker allows or reprices scalping is unchecked.
 - Slippage is a guess. Real slippage needs demo fills (Phase 5).
 - A positive result would still need a forward test before real money.
+
+## Result of step 0 (2026-11-27): REJECTED
+
+`scripts/breakout_study.py`, `research/breakout.py`, record `results/2026-11-27_s002_breakout_step0.json`. Research period
+only (707,094 bars, 14,827 breakout signals before filters). The future-data test on the signal passes. Bar: continuation
+above $0.29 with t above 2.8, at least 1,000 trades, above both placebos.
+
+| Hold | Trades | Continuation (before cost) | t | Placebo 95th, random direction | Placebo 95th, random times |
+|------|--------|----------------------------|---|------|------|
+| 5 min | 3,965 | +$0.002 | +0.34 | +0.026 | +0.027 |
+| 10 min | 5,786 | -$0.024 | -0.70 | +0.024 | +0.035 |
+| 15 min | 6,070 | -$0.015 | +0.01 | +0.029 | +0.046 |
+
+Reading: after a quiet spell, a break out of the range shows no continuation at all. The average is within a few cents
+of zero and the t statistics are noise. Enough trades, so this is not a small-sample result. It is about $0.30 short
+of the cost bar. The hypothesis is wrong on this data, not just too expensive. Not retuned. Validation and 2026 were not
+loaded. Not tested: other lookbacks, other quiet-spell definitions, bar sizes above M1. Under the stop rule, S001 and
+S002 are both rejected: stop and rethink. No new idea without the user's say.
