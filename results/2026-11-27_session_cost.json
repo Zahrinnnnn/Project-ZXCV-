@@ -1,0 +1,342 @@
+{
+  "name": "session_cost",
+  "run_at_utc": "2026-11-27T10:05:12+00:00",
+  "code": {
+    "commit": "7e2f6f08ad253ab1a3ffdd8b69c21a63ce153832",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "625bcf299a93140e7dc0cfd5da5b27b99ec4be8004e4264f8fe416d692a38de0",
+      "rows": 707094,
+      "first": "2023-01-02T23:00:00+00:00",
+      "last": "2024-12-31T21:56:00+00:00"
+    },
+    "validation": {
+      "sha256": "3a15f9714d6a4e2773c630326ef4bccf602b8d300436c099ff384c504b06d70b",
+      "rows": 353230,
+      "first": "2025-01-01T23:00:00+00:00",
+      "last": "2025-12-31T21:56:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "big_day_quantile": 0.95
+  },
+  "results": {
+    "research": {
+      "by_session": [
+        {
+          "session": "london",
+          "bars": 152025.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.46,
+          "spread_pct_of_range": 41.3
+        },
+        {
+          "session": "london_ny_overlap",
+          "bars": 108507.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.9,
+          "spread_pct_of_range": 20.0
+        },
+        {
+          "session": "new_york",
+          "bars": 152615.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.42,
+          "spread_pct_of_range": 45.24
+        },
+        {
+          "session": "off_hours",
+          "bars": 82306.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 24.0,
+          "m1_range_median": 0.34,
+          "spread_pct_of_range": 55.88
+        },
+        {
+          "session": "tokyo",
+          "bars": 185447.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 22.0,
+          "m1_range_median": 0.36,
+          "spread_pct_of_range": 52.78
+        }
+      ],
+      "by_session_and_big_day": [
+        {
+          "big_day": false,
+          "session": "london",
+          "bars": 143242.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.45,
+          "spread_pct_of_range": 42.22
+        },
+        {
+          "big_day": false,
+          "session": "london_ny_overlap",
+          "bars": 102133.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.88,
+          "spread_pct_of_range": 20.45
+        },
+        {
+          "big_day": false,
+          "session": "new_york",
+          "bars": 143791.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.41,
+          "spread_pct_of_range": 46.34
+        },
+        {
+          "big_day": false,
+          "session": "off_hours",
+          "bars": 78074.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 24.0,
+          "m1_range_median": 0.32,
+          "spread_pct_of_range": 59.37
+        },
+        {
+          "big_day": false,
+          "session": "tokyo",
+          "bars": 176272.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 22.0,
+          "m1_range_median": 0.35,
+          "spread_pct_of_range": 54.29
+        },
+        {
+          "big_day": true,
+          "session": "london",
+          "bars": 8783.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.62,
+          "spread_pct_of_range": 29.03
+        },
+        {
+          "big_day": true,
+          "session": "london_ny_overlap",
+          "bars": 6374.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 1.29,
+          "spread_pct_of_range": 13.95
+        },
+        {
+          "big_day": true,
+          "session": "new_york",
+          "bars": 8824.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 21.0,
+          "m1_range_median": 0.72,
+          "spread_pct_of_range": 25.0
+        },
+        {
+          "big_day": true,
+          "session": "off_hours",
+          "bars": 4232.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 21.0,
+          "m1_range_median": 0.57,
+          "spread_pct_of_range": 31.58
+        },
+        {
+          "big_day": true,
+          "session": "tokyo",
+          "bars": 9175.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 21.0,
+          "m1_range_median": 0.63,
+          "spread_pct_of_range": 30.16
+        }
+      ],
+      "data_window_first_friday": [
+        {
+          "first_friday": false,
+          "bars": 29066.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 20.0,
+          "m1_range_median": 0.91,
+          "spread_pct_of_range": 19.78
+        },
+        {
+          "first_friday": true,
+          "bars": 1340.0,
+          "spread_median_points": 19.0,
+          "spread_p90_points": 21.0,
+          "m1_range_median": 1.6,
+          "spread_pct_of_range": 11.84
+        }
+      ]
+    },
+    "validation": {
+      "by_session": [
+        {
+          "session": "london",
+          "bars": 76068.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.0,
+          "spread_pct_of_range": 18.0
+        },
+        {
+          "session": "london_ny_overlap",
+          "bars": 55309.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.64,
+          "spread_pct_of_range": 10.98
+        },
+        {
+          "session": "new_york",
+          "bars": 76500.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.86,
+          "spread_pct_of_range": 20.93
+        },
+        {
+          "session": "off_hours",
+          "bars": 41246.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.87,
+          "spread_pct_of_range": 20.69
+        },
+        {
+          "session": "tokyo",
+          "bars": 92872.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.96,
+          "spread_pct_of_range": 18.75
+        }
+      ],
+      "by_session_and_big_day": [
+        {
+          "big_day": false,
+          "session": "london",
+          "bars": 71269.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.96,
+          "spread_pct_of_range": 18.75
+        },
+        {
+          "big_day": false,
+          "session": "london_ny_overlap",
+          "bars": 51949.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.59,
+          "spread_pct_of_range": 11.32
+        },
+        {
+          "big_day": false,
+          "session": "new_york",
+          "bars": 71600.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.82,
+          "spread_pct_of_range": 21.95
+        },
+        {
+          "big_day": false,
+          "session": "off_hours",
+          "bars": 38861.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.83,
+          "spread_pct_of_range": 21.69
+        },
+        {
+          "big_day": false,
+          "session": "tokyo",
+          "bars": 87892.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 0.93,
+          "spread_pct_of_range": 19.35
+        },
+        {
+          "big_day": true,
+          "session": "london",
+          "bars": 4799.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.84,
+          "spread_pct_of_range": 9.78
+        },
+        {
+          "big_day": true,
+          "session": "london_ny_overlap",
+          "bars": 3360.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 2.95,
+          "spread_pct_of_range": 6.1
+        },
+        {
+          "big_day": true,
+          "session": "new_york",
+          "bars": 4900.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.94,
+          "spread_pct_of_range": 9.28
+        },
+        {
+          "big_day": true,
+          "session": "off_hours",
+          "bars": 2385.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.9,
+          "spread_pct_of_range": 9.47
+        },
+        {
+          "big_day": true,
+          "session": "tokyo",
+          "bars": 4980.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 2.03,
+          "spread_pct_of_range": 8.87
+        }
+      ],
+      "data_window_first_friday": [
+        {
+          "first_friday": false,
+          "bars": 14717.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 1.61,
+          "spread_pct_of_range": 11.18
+        },
+        {
+          "first_friday": true,
+          "bars": 720.0,
+          "spread_median_points": 18.0,
+          "spread_p90_points": 18.0,
+          "m1_range_median": 2.09,
+          "spread_pct_of_range": 8.59
+        }
+      ]
+    }
+  },
+  "notes": "Big days are picked after the fact. No news calendar. Spread is the bar field, so short spikes may be hidden."
+}

@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-100%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-102%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -136,6 +136,7 @@ New session or new laptop? Read `docs/HANDOVER.md` first. The database is not in
 | `python scripts/shape_study.py` | S001 step 0 on the research period: price change after big 1-minute moves, before costs. Writes a record to `results/`. |
 | `python scripts/horizon_report.py` | Does trendiness persist at M5, M15, H1? Writes a record to `results/`: code commit, data fingerprint, parameters, results. |
 | `python scripts/regime_report.py` | Sessions and baseline regimes: future-data test, what the next 60 minutes did per label, label length, cost by session. |
+| `python scripts/session_report.py` | Spread against movement by session, big-range days and the first-Friday data window. Writes a record to `results/`. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
 

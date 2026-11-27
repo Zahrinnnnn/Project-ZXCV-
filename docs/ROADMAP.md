@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (100 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (102 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -172,6 +172,28 @@ still a fair one, but not as clean as a period nobody had seen.
   to 51% in other sessions in research and 17% to 20% in validation). Session
   definitions are conventional, not measured. No-trade windows (rollover,
   Friday close, Sunday open) cover 3.2% of bars.
+
+**Result, session and news-day cost 2026-11-27** (`scripts/session_report.py`,
+`research/session_cost.py`, research and validation only, record
+`results/2026-11-27_session_cost.json`). Spread against movement, no strategy.
+There is no news calendar, so "news" has two stand-ins: big days (top 5% of days
+by range, picked after the fact, not a live rule) and the first Friday of the
+month at 08:30 to 09:30 New York time (rough jobs report proxy). CPI and FOMC
+are not marked.
+
+- Spread does not change with session or news day: median 18 to 19 points in
+  every session, and also on big days and first Fridays.
+- Movement does. Research, spread as a share of the median 1-minute range:
+  overlap 20%, London 41%, New York 45%, Tokyo 53%, off hours 56%. On big days
+  the overlap falls to 14% and Tokyo to 30%. First-Friday data window 12%
+  against 20% on other days. Validation shows the same order at lower levels
+  (overlap 11%, others 18% to 21%) because gold moved more in 2025.
+- Big days moved a median $63.7 a day against $21.3 (research) and $141.6
+  against $43.1 (validation).
+- Limits: the bar spread field is nearly flat and may hide short spikes (2025
+  p90 equals the median). These are the old $0.19 costs. At about $0.43 now,
+  every share of range roughly doubles. No edge is shown, only where one could
+  survive cost.
 
 **Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
 validation periods only):

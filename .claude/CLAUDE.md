@@ -77,12 +77,13 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py` | S001 step 0: reversal by move size, research period only |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 100 tests. Fake MT5, no real terminal |
+| `tests/` | 102 tests. Fake MT5, no real terminal |
 
 Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: S001 rejected, no backtester yet. See `docs/HANDOVER.md` for the current state and next options.
 
@@ -104,6 +105,7 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | Session and news-day cost report added. News is proxied by big-range days (after the fact) and first Fridays, since there is no calendar. Spread is flat across sessions, so only movement differs | Answers where cost against movement is lowest. Adding a news calendar would need `dev-new-dependency` |
 | 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
 | 2026-11-27 | Time: raw broker server time is stored. Reports convert it to UTC via `broker_timezone = Europe/Athens` and show Malaysia time. Each run checks the zone against a live tick | User is in Malaysia (UTC+8, no summer time). Broker clock and market open both change with summer time. Measured: weekly reopen is Monday 01:00 broker time all year except a few weeks in March and October |
 | 2026-11-27 | **Replaces the row below it.** Use 2023 to 2025, lock 2026. Research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. Bars recollected as dataset 3. Ticks exist only from 2026-07-08 (all locked), so no tick research yet. 2026 Q1 and 2026 spreads were seen in aggregate before this change, so the lock is not fully clean | User decision. Reports rerun on the new split, same verdicts |
