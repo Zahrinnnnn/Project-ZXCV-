@@ -410,6 +410,7 @@ $0.29 with t above 2.8, at least 1,000 trades, above both placebos. Result: +$0.
 -$0.024 at 10 minutes (t -0.70), -$0.015 at 15 minutes (t +0.01). No continuation after a quiet spell. Under the
 stop rule both scheduled ideas are rejected: stop and rethink. Rethinking could mean slower holds, a cheaper account, or
 not trading. No new idea without the user's say.
+**S010 (user's signal: follow the first 5-minute candle of each hour) rejected at step 0, 2026-11-27** (`scripts/hourcandle_study.py`, `research/hourcandle.py`, record `results/2026-11-27_s010_hourly_first_candle_step0.json`, spec `docs/strategies/S010_hourly_first_candle.md`). Medium: 825 trades, net -$0.15 to -$0.45. Big: 202 trades, net positive at 10 and 15 minutes but t near zero and under the placebo bar. Open item: none for this idea. No new idea without the user's say.
 Rerun 2026-11-27 (user request): v0.2 gives the same numbers. v0.3 at a 2 times gate is still
 rejected: best $0.035 over 3 minutes (t 3.58) against $0.29, and $0.046 (t 2.66) against $0.51 at a
 flat 41 points. The 2 times setting was chosen after the 3 times result.

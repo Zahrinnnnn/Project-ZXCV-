@@ -1,0 +1,180 @@
+{
+  "name": "s010_hourly_first_candle_step0",
+  "run_at_utc": "2026-11-27T15:39:50+00:00",
+  "code": {
+    "commit": "d87395d74c2a28f6ef09bb09449681b1fa2ffa28",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "cost": 0.47000000000000003,
+    "levels": {
+      "medium": 1.0,
+      "big": 2.0
+    },
+    "holds": [
+      5,
+      10,
+      15
+    ]
+  },
+  "results": {
+    "verdict": "REJECTED at step 0",
+    "cells": {
+      "medium_5": {
+        "trades": 825,
+        "gross": 0.02350303030302629,
+        "net": -0.44649696969697356,
+        "t": -1.2355112288803436,
+        "days": 133,
+        "half1": -0.5568542199488465,
+        "half2": -0.3470737327189036,
+        "placebo_p95": 0.46862787878789425,
+        "reversal_net": -0.49350303030302634,
+        "checks": {
+          "net_above_zero": false,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      },
+      "medium_10": {
+        "trades": 825,
+        "gross": 0.3223272727272695,
+        "net": -0.14767272727273026,
+        "t": -0.1628289229747417,
+        "days": 133,
+        "half1": -0.13122762148338019,
+        "half2": -0.1624884792626746,
+        "placebo_p95": 0.6953042424242419,
+        "reversal_net": -0.7923272727272695,
+        "checks": {
+          "net_above_zero": false,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      },
+      "medium_15": {
+        "trades": 825,
+        "gross": 0.2599515151515075,
+        "net": -0.21004848484849212,
+        "t": 0.23671220854676692,
+        "days": 133,
+        "half1": -0.23240409207161167,
+        "half2": -0.18990783410139608,
+        "placebo_p95": 0.8086569696969647,
+        "reversal_net": -0.7299515151515075,
+        "checks": {
+          "net_above_zero": false,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      },
+      "big_5": {
+        "trades": 202,
+        "gross": 0.13891089108908838,
+        "net": -0.3310891089109113,
+        "t": -1.0578698976958922,
+        "days": 106,
+        "half1": -0.6092783505154657,
+        "half2": -0.07409523809527527,
+        "placebo_p95": 0.8878465346534723,
+        "reversal_net": -0.6089108910890884,
+        "checks": {
+          "net_above_zero": false,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      },
+      "big_10": {
+        "trades": 202,
+        "gross": 0.8151980198019626,
+        "net": 0.34519801980196296,
+        "t": -0.050466192595625514,
+        "days": 106,
+        "half1": 0.12432989690720404,
+        "half2": 0.5492380952380734,
+        "placebo_p95": 1.396103960396048,
+        "reversal_net": -1.2851980198019626,
+        "checks": {
+          "net_above_zero": true,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": true,
+          "above_placebo_p95": false
+        }
+      },
+      "big_15": {
+        "trades": 202,
+        "gross": 1.0782673267326481,
+        "net": 0.6082673267326486,
+        "t": 0.3814556608952976,
+        "days": 106,
+        "half1": 0.7336082474226528,
+        "half2": 0.49247619047616864,
+        "placebo_p95": 1.838024752475245,
+        "reversal_net": -1.548267326732648,
+        "checks": {
+          "net_above_zero": true,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": true,
+          "above_placebo_p95": false
+        }
+      }
+    },
+    "by_hour": {
+      "0": 1.7142,
+      "1": 2.5628,
+      "2": -0.3728,
+      "3": -1.4626,
+      "4": -5.5314,
+      "5": -1.0867,
+      "6": -1.4616,
+      "7": 0.2252,
+      "8": -1.1066,
+      "9": 0.5231,
+      "10": -0.8935,
+      "11": 2.657,
+      "12": 0.944,
+      "13": 0.1341,
+      "14": -0.6649,
+      "15": 0.1752,
+      "16": -2.99,
+      "17": -0.3566,
+      "18": -0.8159,
+      "19": -1.1519,
+      "20": -1.925,
+      "21": -5.94,
+      "23": 0.3262
+    },
+    "by_session": {
+      "london": -0.1832,
+      "london_ny_overlap": -0.3344,
+      "new_york": -1.1241,
+      "off_hours": -0.0622,
+      "tokyo": 0.6062
+    }
+  },
+  "notes": ""
+}
