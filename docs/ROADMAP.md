@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (108 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (116 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -172,6 +172,8 @@ still a fair one, but not as clean as a period nobody had seen.
   to 51% in other sessions in research and 17% to 20% in validation). Session
   definitions are conventional, not measured. No-trade windows (rollover,
   Friday close, Sunday open) cover 3.2% of bars.
+
+Entry plan 2026-11-27 (`research/entry_plan.py`, 8 tests, no data run): a pure function that, at the moment of a signal, takes bid, ask and the expected move, and returns skip or an entry, stop and target built around the live spread. Not tested on data and no strategy uses it yet.
 
 **Result, spread gate 2026-11-27** (`research/spread_gate.py`,
 `scripts/spread_gate_report.py`, research and validation only, record

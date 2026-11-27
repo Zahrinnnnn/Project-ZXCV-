@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-108%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-116%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -50,7 +50,7 @@ Broker spread, median per quarter (points, 100 points = $1.00)
 Nov 2026       █████████████████████████████████████████  41
 ```
 
-Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.41, a tiny edge is invisible. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost. That is the main enemy of this project.
+Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.41, a tiny edge is invisible. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost, and the entry plan (`research/entry_plan.py`) sets entry, stop and target from the live bid and ask. That is the main enemy of this project.
 
 ---
 
