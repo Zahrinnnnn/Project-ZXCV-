@@ -86,7 +86,31 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Not started. Starts after you review Phase 1.
+**Status:** Started 2026-11-27. Step 1 (cost profile) and step 7 (dependencies)
+done. Steps 2 to 6 not started.
+
+**Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
+validation periods only, 67 tests pass):
+
+- The broker spread is nearly flat by hour in the research period: median 18
+  points ($0.18) in every New York hour, p90 20. Spikes show only in the p99
+  (up to 32 points) around 08:00 to 10:00 and 12:00 to 14:00 New York time.
+  So there is no cheap or expensive time of day in 2024 to 2025. The research
+  and validation medians are identical (0.0 points apart).
+- A spread is 6% of the typical 5-minute range at the US open (09:00 to
+  10:00 New York, 22:00 to 23:00 Malaysia time in US winter) and 20 to 21% in
+  the quietest hours (16:00 and 18:00 to 19:00 New York).
+- **Costs have risen.** Median bar spread by quarter: 18 to 20 points through
+  2025, then 24 (2026 Q1), 28, 26, and 41 in November 2026 (max 500). The
+  final test period (from 2026-04-01) therefore carries about double the
+  research-period cost. Do not use 18 points as the cost assumption for
+  Phase 3. Use a recent or conservative value and test sensitivity to it.
+- The bar `spread` field is reliable: over the last 14 days, per minute, its
+  correlation with the tick spread is 0.9 and the medians are 40 and 43
+  points. This check read values from the locked period but looked at the
+  field only, not at any strategy result.
+- Limits: this is the demo cent account. A live account can quote different
+  spreads. Commission and swap are not known and are not included.
 
 Plan (refined 2026-11-27):
 

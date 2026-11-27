@@ -26,6 +26,7 @@ copy .env.example .env
 | `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 336` | Stores closed bars from `data_start` and 14 days of ticks. Use `--bars 1000` for the latest bars instead. `0` skips either part. |
 | `python scripts/check_history.py` | Lists unusual bar gaps and checks the weekly reopen against the broker time zone. |
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
+| `python scripts/cost_profile.py` | Spread by New York hour for the research and validation periods, compared with typical 5-minute moves. Writes CSV to `reports/`. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
 

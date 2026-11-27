@@ -1,0 +1,52 @@
+"""Load stored bars as a DataFrame for research, indexed by UTC time.
+
+The final-test period cannot be loaded here. It stays locked until Phase 3 and an
+explicit human decision, so research code cannot tune on it by accident.
+"""
+
+import pandas as pd
+
+from zxcv.core.config import Config
+from zxcv.data.storage import Storage
+
+ALLOWED_PERIODS = ("research", "validation")
+COLUMNS = ["open", "high", "low", "close", "tick_volume", "spread", "real_volume"]
+
+
+class ResearchDataError(ValueError):
+    pass
+
+
+def _bounds(cfg: Config) -> dict[str, tuple[pd.Timestamp, pd.Timestamp]]:
+    day = pd.Timedelta(days=1)
+    start = pd.Timestamp(cfg.data_start, tz="UTC")
+    research_end = pd.Timestamp(cfg.research_end, tz="UTC") + day
+    validation_end = pd.Timestamp(cfg.validation_end, tz="UTC") + day
+    return {"research": (start, research_end), "validation": (research_end, validation_end)}
+
+
+def load_bars(store: Storage, dataset_id: int, cfg: Config, periods=("research",)) -> pd.DataFrame:
+    locked = [p for p in periods if p not in ALLOWED_PERIODS]
+    if locked:
+        raise ResearchDataError(f"period {locked} is not available: only {ALLOWED_PERIODS} can be loaded")
+    meta = store.get_dataset(dataset_id)
+    if meta is None or meta["kind"] != "bars":
+        raise ResearchDataError(f"dataset {dataset_id} is not a bars dataset")
+
+    frame = pd.DataFrame(store.load_bars(dataset_id), columns=["time", *COLUMNS])
+    if frame.empty:
+        raise ResearchDataError(f"dataset {dataset_id} has no rows")
+    # Broker clock to UTC with the broker's summer time. "raise" refuses any repeated or missing hour.
+    wall = pd.to_datetime(frame.pop("time"), unit="s")
+    frame.index = pd.DatetimeIndex(wall).tz_localize(
+        meta["broker_timezone"], ambiguous="raise", nonexistent="raise").tz_convert("UTC")
+    frame.index.name = "time_utc"
+    if not frame.index.is_monotonic_increasing or frame.index.has_duplicates:
+        raise ResearchDataError("bar times are not strictly increasing: run validate_data.py")
+
+    bounds = _bounds(cfg)
+    keep = pd.Series(False, index=frame.index)
+    for period in periods:
+        start, end = bounds[period]
+        keep |= (frame.index >= start) & (frame.index < end)
+    return frame[keep.to_numpy()]

@@ -161,7 +161,7 @@ applications or processes.
 | 5 | Risk | Not started | Only the mode guard exists: live and demo modes are refused at startup. Risk engine is Phase 4 |
 | 6 | Execution | Not started | No order code exists. A test fails if any order call appears in the source. Phase 5 |
 | 7 | Trade Management | Not started | Phase 5 |
-| 8 | Research & Intelligence | Not started | Only the research, validation and locked final-test periods are defined (`config/app.toml`, `core/splits.py`). Phase 2 and 3 |
+| 8 | Research & Intelligence | **Started** (Phase 2) | Research, validation and locked final-test periods defined and enforced in the research loader. Cost profile built (`research/costs.py`). Missing: features, regimes, backtesting, walk-forward, metrics |
 
 Supporting code that is built: configuration loading and validation, JSON logging with secrets and the account number masked, the time rules (`core/clock.py`), the safe entry point, and the read-only inspection scripts.
 
