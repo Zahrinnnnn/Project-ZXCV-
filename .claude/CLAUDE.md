@@ -65,15 +65,30 @@ Working principle: research first, validate second, automate execution last. The
 | `docs/Project_ZXCV_PRD.md` | Product requirements and technical blueprint (v0.1) |
 | `docs/ROADMAP.md` | Phases 0 to 7, split out of the PRD (section 15) |
 | `.claude/skills/` | The nine `dev-*` skills above |
+| `config/app.toml` | Mode, symbol, log level. Only research and simulation modes are accepted |
+| `src/zxcv/core/` | `config.py` (load and validate), `logging.py` (JSON logs, secrets removed) |
+| `src/zxcv/main.py` | Safe entry point, research mode |
+| `src/zxcv/broker/mt5_inspect.py` | Read-only MT5 inspection. No order calls |
+| `scripts/inspect_mt5.py` | Runs the inspection and prints a report |
+| `tests/` | 30 tests. Fake MT5, no real terminal |
 
-Nothing else is built yet.
+Phase 0 is built and awaiting review. Nothing past Phase 0 exists.
 
 ### Commands
 
-Not set up yet. Add install, lint, test and run commands here when the code exists.
+| Command | What it does |
+|---------|--------------|
+| `python -m pip install -e ".[dev]"` | Install |
+| `python -m pytest -q` | Tests |
+| `python -m zxcv.main` | Start in research mode |
+| `python scripts/inspect_mt5.py` | Read-only MT5 report. Exit 0 means all checks passed |
+
+No linter is set up yet.
 
 ### Decisions log
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-27 | Config is TOML plus `.env`, no YAML. Account identity is checked by login and server, no password stored | TOML is in the standard library, so no new dependency. The terminal is already logged in |
+| 2026-11-27 | Phase 0 built: config, logging, safe entry point, read-only MT5 inspection, 30 tests | PRD section 20 first task |
 | 2026-11-27 | Project folder created with the PRD v0.1 and the nine `dev-*` skills. Skills are mandatory (see top of this file) | Same working rules as earlier projects, written to work for any project |

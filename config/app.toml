@@ -1,0 +1,4 @@
+# Phase 0 settings. No secrets here: account login and server go in .env.
+mode = "research"   # research or simulation. demo and live do not exist yet.
+symbol = "XAUUSD"   # canonical name. The broker suffix is resolved when inspecting.
+log_level = "INFO"

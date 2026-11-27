@@ -4,6 +4,9 @@ Split out of `Project_ZXCV_PRD.md` section 15. The PRD stays the source for scop
 
 ### Phase 0: Project foundation
 
+**Status:** Built 2026-11-27, awaiting review. Not yet done: architecture
+documentation (the PRD serves until then).
+
 Deliverables: - Repository structure. - Python environment and
 dependency management. - Configuration system. - Logging. - Test
 framework. - Architecture documentation. - MT5 connectivity proof of
