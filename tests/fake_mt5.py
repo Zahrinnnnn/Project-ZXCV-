@@ -42,7 +42,8 @@ class FakeMt5:
         self.closed = False
         self.rates_args = self.ticks_args = None
 
-    def initialize(self):
+    def initialize(self, path=None):
+        self.init_path = path
         return self.init_ok
 
     def last_error(self):

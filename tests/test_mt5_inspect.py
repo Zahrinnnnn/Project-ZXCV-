@@ -65,3 +65,13 @@ def test_no_tick_fails():
 def test_crossed_quote_fails():
     bad = NS(bid=2001.0, ask=2000.0, time=1)
     assert not inspect_mt5(FakeMt5(tick=bad), cfg())["ok"]
+
+
+def test_terminal_path_is_passed_to_initialize_only_when_set():
+    from dataclasses import replace
+    fake = FakeMt5()
+    inspect_mt5(fake, replace(cfg(), mt5_path=r"C:\Other\terminal64.exe"))
+    assert fake.init_path == r"C:\Other\terminal64.exe"
+    plain = FakeMt5()
+    inspect_mt5(plain, cfg())
+    assert plain.init_path is None

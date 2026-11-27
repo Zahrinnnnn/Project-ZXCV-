@@ -100,3 +100,17 @@ def test_non_numeric_login_is_refused(tmp_path, monkeypatch):
     monkeypatch.setenv("ZXCV_MT5_LOGIN", "abc")
     with pytest.raises(ConfigError, match="ZXCV_MT5_LOGIN"):
         load(tmp_path, 'symbol = "XAUUSD"\n')
+
+
+def test_mt5_path_is_read_from_the_environment_and_is_optional(monkeypatch):
+    monkeypatch.delenv("ZXCV_MT5_PATH", raising=False)
+    assert load_config().mt5_path is None
+    monkeypatch.setenv("ZXCV_MT5_PATH", r"C:\Program Files\Other MT5\terminal64.exe")
+    assert load_config().mt5_path == r"C:\Program Files\Other MT5\terminal64.exe"
+
+
+def test_broker_symbol_is_read_from_the_environment_and_is_optional(monkeypatch):
+    monkeypatch.delenv("ZXCV_MT5_SYMBOL", raising=False)
+    assert load_config().broker_symbol is None
+    monkeypatch.setenv("ZXCV_MT5_SYMBOL", "XAUUSDc")
+    assert load_config().broker_symbol == "XAUUSDc"

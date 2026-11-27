@@ -36,7 +36,7 @@ def resolve_symbol(mt5, wanted: str) -> tuple[str | None, list[str]]:
 
 def inspect_mt5(mt5, cfg: Config) -> dict:
     report: dict = {"ok": False, "problems": []}
-    if not mt5.initialize():
+    if not (mt5.initialize(path=cfg.mt5_path) if cfg.mt5_path else mt5.initialize()):
         report["problems"].append(f"MT5 initialize failed: {mt5.last_error()}")
         return report
     try:
@@ -70,7 +70,7 @@ def _fill_report(mt5, cfg: Config, report: dict) -> None:
         if cfg.expected_server is not None and account.server != cfg.expected_server:
             problems.append("account server does not match ZXCV_MT5_SERVER")
 
-    name, candidates = resolve_symbol(mt5, cfg.symbol)
+    name, candidates = resolve_symbol(mt5, cfg.broker_symbol or cfg.symbol)
     report["symbol_candidates"] = candidates
     if name is None:
         problems.append(

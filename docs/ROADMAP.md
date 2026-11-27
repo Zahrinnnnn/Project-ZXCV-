@@ -292,6 +292,16 @@ versioning.
 **Exit criteria:** Features and regime labels can be generated without
 look-ahead leakage and reproduced from stored data.
 
+**HFM account 2026-11-27** (HFM's own MT5 build, `C:\Program Files\HFM Metatrader 5	erminal64.exe`, server
+`HFMarketsGlobal-Live4`, REAL, USC cent, leverage 2000, `trade_allowed` false, left off). The generic MetaTrader 5
+does not list HFM, so HFM's own build is used. Two MT5 terminals now exist, so `ZXCV_MT5_PATH` (terminal64.exe) picks one
+and `ZXCV_MT5_SYMBOL` names the exact symbol. HFM has two gold symbols, `XAUUSDc` and `XAUUSD247c` (24/7), and the code
+refuses to guess, so `XAUUSDc` is set. `trade_tick_value` reads 1.0 here (0.0 on JustMarkets), `trade_freeze_level` 8.
+Data is stored in its own database, `C:\ZXCV-data\hfm.db`. The HFM terminal also caps charts at 100,000 bars, so only
+99,999 recent M1 bars (2026-08-18 to 2026-11-27) are stored until "Max bars in chart" is set to Unlimited there.
+Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) against JustMarkets 26 over the same dates. The
+JustMarkets live account was 8 in August when HFM was 34. The difference is $0.08 per round trip. Not tested on strategies.
+
 ### Live data switch (2026-11-27)
 
 The user decided that all research now uses the live account's history, `JustMarkets-Live6`, database

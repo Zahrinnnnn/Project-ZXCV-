@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-123%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-126%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)
@@ -157,7 +157,7 @@ Checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
 - `config/app.toml` also holds the research periods: research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31, final test from 2026-01-01 (live account data only). The final test is locked until Phase 3. Nothing before `data_start` is used.
-- `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
+- `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_MT5_PATH` (which `terminal64.exe` when more than one MT5 is installed), `ZXCV_MT5_SYMBOL` (exact broker symbol when the name is ambiguous), `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## 🔍 What the inspection script does and does not do
 

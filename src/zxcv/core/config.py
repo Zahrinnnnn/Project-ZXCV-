@@ -32,6 +32,8 @@ class Config:
     data_start: date = date(2024, 11, 15)
     research_end: date = date(2025, 6, 30)
     validation_end: date = date(2025, 12, 31)
+    mt5_path: str | None = None   # terminal64.exe to attach to, when more than one MT5 is installed
+    broker_symbol: str | None = None   # exact broker symbol, when the name matches more than one (never guessed)
 
 
 def _date(raw: dict, key: str, default: date) -> date:
@@ -96,4 +98,6 @@ def load_config(path: Path | None = None, env_file: Path | None = None) -> Confi
 
     return Config(mode, symbol.strip(), log_level, expected_login, expected_server,
                   db_path, broker_timezone, display_timezone,
-                  data_start, research_end, validation_end)
+                  data_start, research_end, validation_end,
+                  os.environ.get("ZXCV_MT5_PATH", "").strip() or None,
+                  os.environ.get("ZXCV_MT5_SYMBOL", "").strip() or None)

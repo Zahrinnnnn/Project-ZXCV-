@@ -40,7 +40,7 @@ class Source:
 @contextmanager
 def session(mt5, cfg: Config, now_utc: datetime):
     """Attach to the running terminal and check account and symbol. Always shuts down."""
-    if not mt5.initialize():
+    if not (mt5.initialize(path=cfg.mt5_path) if cfg.mt5_path else mt5.initialize()):
         raise DataError(f"MT5 initialize failed: {mt5.last_error()}")
     try:
         yield _source(mt5, cfg, now_utc)
@@ -58,7 +58,7 @@ def _source(mt5, cfg: Config, now_utc: datetime) -> Source:
         raise DataError("account login does not match ZXCV_MT5_LOGIN")
     if cfg.expected_server is not None and account.server != cfg.expected_server:
         raise DataError("account server does not match ZXCV_MT5_SERVER")
-    name, candidates = resolve_symbol(mt5, cfg.symbol)
+    name, candidates = resolve_symbol(mt5, cfg.broker_symbol or cfg.symbol)
     if name is None:
         raise DataError(f"symbol {cfg.symbol!r} not found or ambiguous: {candidates}")
     info = mt5.symbol_info(name)
