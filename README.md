@@ -156,7 +156,7 @@ Checked against 148 weekly market reopens from 2024 to 2026: 147 convert exactly
 ## ⚙️ Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
-- `config/app.toml` also holds the research periods: research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31, final test from 2026-01-01 (live account data only). The final test is locked until Phase 3. Nothing before `data_start` is used.
+- `config/app.toml` also holds the research periods: research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01 (HFM XAUUSDc only). The final test is locked until Phase 3. Nothing before `data_start` is used.
 - `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_MT5_PATH` (which `terminal64.exe` when more than one MT5 is installed), `ZXCV_MT5_SYMBOL` (exact broker symbol when the name is ambiguous), `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## 🔍 What the inspection script does and does not do

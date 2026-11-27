@@ -45,7 +45,7 @@ def test_repo_config_has_the_chosen_periods():
     from datetime import date
     cfg = load_config()
     assert (cfg.data_start, cfg.research_end, cfg.validation_end) == (
-        date(2024, 11, 15), date(2025, 6, 30), date(2025, 12, 31))
+        date(2023, 1, 1), date(2024, 12, 31), date(2025, 12, 31))
 
 
 @pytest.mark.parametrize("text", [
@@ -102,15 +102,17 @@ def test_non_numeric_login_is_refused(tmp_path, monkeypatch):
         load(tmp_path, 'symbol = "XAUUSD"\n')
 
 
-def test_mt5_path_is_read_from_the_environment_and_is_optional(monkeypatch):
+def test_mt5_path_is_read_from_the_environment_and_is_optional(monkeypatch, tmp_path):
+    none = tmp_path / "no.env"   # keep the real .env out of the test
     monkeypatch.delenv("ZXCV_MT5_PATH", raising=False)
-    assert load_config().mt5_path is None
+    assert load_config(env_file=none).mt5_path is None
     monkeypatch.setenv("ZXCV_MT5_PATH", r"C:\Program Files\Other MT5\terminal64.exe")
-    assert load_config().mt5_path == r"C:\Program Files\Other MT5\terminal64.exe"
+    assert load_config(env_file=none).mt5_path == r"C:\Program Files\Other MT5\terminal64.exe"
 
 
-def test_broker_symbol_is_read_from_the_environment_and_is_optional(monkeypatch):
+def test_broker_symbol_is_read_from_the_environment_and_is_optional(monkeypatch, tmp_path):
+    none = tmp_path / "no.env"
     monkeypatch.delenv("ZXCV_MT5_SYMBOL", raising=False)
-    assert load_config().broker_symbol is None
+    assert load_config(env_file=none).broker_symbol is None
     monkeypatch.setenv("ZXCV_MT5_SYMBOL", "XAUUSDc")
-    assert load_config().broker_symbol == "XAUUSDc"
+    assert load_config(env_file=none).broker_symbol == "XAUUSDc"

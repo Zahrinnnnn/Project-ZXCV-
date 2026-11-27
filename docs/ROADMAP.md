@@ -302,6 +302,10 @@ Data is stored in its own database, `C:\ZXCV-data\hfm.db`. The HFM terminal also
 Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) against JustMarkets 26 over the same dates. The
 JustMarkets live account was 8 in August when HFM was 34. The difference is $0.08 per round trip. Not tested on strategies.
 
+### HFM as the only research source (2026-11-27, user decision)
+
+After "Max bars in chart" was set to Unlimited, HFM `XAUUSDc` M1 history loaded: 1,383,709 bars, 2023-01-03 to 2026-11-27, in `hfm.db` (dataset 3). Periods: research 2023-01-01 to 2024-12-31, validation 2025, final test 2026 locked. Median spread by quarter rose from 22 (2023 Q1) to 30 (2024) to 34 (since 2025 Q4), flat at 34 all of 2026. No quality problems; 1,111 gaps are weekends and holidays. 2026 spread was seen in aggregate before the lock, so the lock is not fully clean. Not yet rerun: gate, S001, S002 and regime reports on HFM data. Open: HFM scalping terms, commission, `trade_allowed` is false.
+
 ### Live data switch (2026-11-27)
 
 The user decided that all research now uses the live account's history, `JustMarkets-Live6`, database

@@ -93,7 +93,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 - Why the market reopened an hour late on 2025-10-26 and had a 2.1 hour daily break in late Oct 2025 and 2026 (not checked).
 - On the demo account the spread is a broker-set constant (26 points, flat 8 points from 2026-07-22 to 08-27, then 26 again, 41 to 43 in Nov). A live account may price differently. See ROADMAP, Phase 2.
 - Live account data lives in `C:\ZXCV-data\live.db`, not the main database. User states commission and swap are 0 there. Live spread was 4 to 5 points in 2025 and is 26 now. See ROADMAP, Phase 2.
-- HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
+- Research now runs on HFM only (2023 to 2024 research, 2025 validation, 2026 locked); rerun the reports before trusting old verdicts. HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
 - Slippage for a live account is unknown. The demo cent account's spreads may differ from live.
 - Broker choice (HFM or JustMarkets) and whether the broker allows or reprices scalping. The user must read the terms.
 - Ticks (dataset 4, from 2026-07-08) are stored but unused, since all of them sit in the locked 2026 period.

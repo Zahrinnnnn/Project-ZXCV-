@@ -6,9 +6,9 @@ db_path = "data/zxcv.db"
 
 # Research periods, UTC dates. Nothing before data_start is used. The final test period
 # (after validation_end, so all of 2026) stays locked until Phase 3. Changed 2026-11-27 by the user:
-# use the live account only (history starts 2024-11-15), split evenly, lock 2026.
-data_start = "2024-11-15"
-research_end = "2025-06-30"
+# use HFM only (XAUUSDc, history from 2023-01-03). Research 2023 to 2024, validation 2025, lock 2026.
+data_start = "2023-01-01"
+research_end = "2024-12-31"
 validation_end = "2025-12-31"
 
 # Broker server clock. Measured 2026-11-27: UTC+2 now, and the weekly market open stays
