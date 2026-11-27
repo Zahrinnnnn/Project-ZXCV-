@@ -44,7 +44,7 @@ assumed.
     tools before enabling live orders.
 3.  **Risk has veto power:** No signal can bypass risk controls.
 4.  **One active broker:** Connect to one broker/account at a time. Do
-    not split the system across HFM and JustMarkets.
+    not split the system across brokers.
 5.  **Broker portability:** Keep broker-specific logic isolated behind
     an adapter so the active broker can be changed without rewriting the
     research and strategy layers.
@@ -134,7 +134,7 @@ strategies using a retail broker and MT5.
     machine running the connector.
 -   The system initially uses one selected broker and one configured
     trading account at a time.
--   The user may later switch between HFM and JustMarkets, subject to
+-   The user may later switch brokers, subject to
     account eligibility, broker rules, symbol specifications, and
     execution testing.
 -   Broker conditions differ. Symbol names, digits, contract sizes,
@@ -154,7 +154,7 @@ applications or processes.
 
 | # | Engine | Status | What exists, what is missing |
 |---|--------|--------|------------------------------|
-| 1 | Data | **Built** (Phases 0 and 1), tested on a demo account | Read-only MT5 connection, account and symbol checks, symbol suffix lookup (`XAUUSD.c`), closed bars, ticks, live quote monitor, validation (order, duplicates, crossed quotes, gaps, stale stretches), SQLite storage with broker, server, symbol and time zone on every dataset. Missing: CSV export |
+| 1 | Data | **Built** (Phases 0 and 1), tested on a demo account | Read-only MT5 connection, account and symbol checks, symbol suffix lookup (`XAUUSDc`), closed bars, ticks, live quote monitor, validation (order, duplicates, crossed quotes, gaps, stale stretches), SQLite storage with broker, server, symbol and time zone on every dataset. Missing: CSV export |
 | 2 | Market Microstructure | **Partly started** (Phase 2) | Bar features built with a future-data test (`research/features.py`, `leakage.py`): returns, volatility, ATR, efficiency, tick activity, spread cost. Not started: tick-level features. The broker has ticks only from 2026-07-08, all inside the locked 2026 period, so tick research is not possible yet. Those ticks are stored (dataset 4) and not analysed |
 | 3 | Market Regime | **Partly built** (Phase 2) | Volatility regime (`vol_state`) validated out of sample. Trend regime (`trend_state`) failed out of sample and is rejected as defined. Sessions built in local city time |
 | 4 | Signal | **Started** (Phase 3) | One strategy specified (`docs/strategies/S001_short_term_reversal.md`) and rejected at its first test. No signal code exists. Next idea only if the user says so |
@@ -537,18 +537,18 @@ Never assume the broker's server timezone equals Malaysia time or UTC.
 
 ### Research periods (decided 2026-11-27, changed twice the same day)
 
-Latest change by the user: research uses the live account only (`JustMarkets-Live6`), whose history starts 2024-11-15.
+Latest change by the user: research uses HFM `XAUUSDc` only, whose history starts 2023-01-03.
 Periods are UTC dates in `config/app.toml`:
 
 | Period | Dates | Use |
 |--------|-------|-----|
-| Research | 2024-11-15 to 2025-06-30 | Feature and strategy development |
-| Validation | 2025-07-01 to 2025-12-31 | Checking choices made in research |
+| Research | 2023-01-01 to 2024-12-31 | Feature and strategy development |
+| Validation | 2025-01-01 to 2025-12-31 | Checking choices made in research |
 | Final test | 2026-01-01 onward | Locked. Not looked at until Phase 3 and a human decision |
 
-The earlier split (2023 to 2024 research, 2025 validation, demo data) is no longer used. The broker serves ticks only from
+Earlier splits are no longer used. The broker serves ticks only from
 2026-07-08, all inside the locked period, so tick research is not possible yet. Spread only (not prices) was read for 2026
-to compare live and demo and to describe the cost, so the final test is not fully unseen.
+to describe the cost, so the final test is not fully unseen.
 
 ### Data retention
 
@@ -664,7 +664,7 @@ pip value.
 ### Broker policy
 
 -   Use one active broker/account at a time.
--   HFM and JustMarkets are potential broker choices, not simultaneous
+-   Brokers are alternatives, not simultaneous
     connections in the initial design.
 -   Before selecting a broker, verify the exact account type,
     contracting entity, MT5 availability, automated trading rules,
@@ -928,10 +928,10 @@ No automated live order placement is required for the MVP.
 
 | Decision | Status |
 |----------|--------|
-| Initial broker | Open. Development uses a JustMarkets demo account (`JustMarkets-Demo6`). HFM or JustMarkets for live is still to be chosen |
+| Initial broker | HFM (real cent account, `HFMarketsGlobal-Live4`). Live trading stays off |
 | Broker legal entity and account type | Open for live. The demo account is a cent account |
 | MT5 terminal environment | Decided: local Windows 11 machine, terminal installed and logged in |
-| Exact XAUUSD symbol name | Decided for the demo account: `XAUUSD.c`. Re-check on any other account |
+| Exact XAUUSD symbol name | `XAUUSDc` on HFM (`XAUUSD247c` also exists, never guessed). Re-check on any other account |
 | Account currency | Demo account is `USC` (US cents). The live account may differ. Sizing code must read it from the broker |
 | Initial risk limits | Open. Needed before Phase 4 |
 | Sessions and time zone policy | Time zone decided (see section 9). Preferred sessions open: plan is Tokyo, London and New York in local city time |
@@ -944,7 +944,7 @@ The original list follows.
 Do not silently invent these values. Ask the user when a decision is
 needed.
 
--   Initial broker: HFM or JustMarkets.
+-   Initial broker: HFM.
 -   Exact broker legal entity and account type.
 -   MT5 terminal operating environment.
 -   Exact broker XAUUSD symbol name.

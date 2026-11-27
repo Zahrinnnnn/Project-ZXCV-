@@ -31,7 +31,7 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 
 ## 🏁 Scoreboard
 
-*All on the live account's data: research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31. 2026 stays locked.*
+*Verdicts below come from an earlier broker's data (since removed). The data is now HFM: research 2023 to 2024, validation 2025, 2026 locked. Reports have not been rerun on HFM yet.*
 
 | Question | Verdict | The number |
 |----------|---------|------------|
@@ -45,16 +45,15 @@ Most retail bots start with a strategy and hope. ZXCV starts with the question a
 ### 🩸 The cost problem
 
 ```
-Live account spread, median (points, 100 points = $1.00)
+HFM XAUUSDc spread, median (points, 100 points = $1.00)
 
-2025            █████                        4 to 5
-Feb to Jul 2026 ██████████▌                  8 to 13
-Aug 2026        ████████                     8
-Since 28 Aug    ██████████████████████████   26
-(demo account, same dates, for comparison: 18 in 2025, 41 in Nov 2026)
+2023            ██████████████████████       22 to 30
+2024            ██████████████████████████▌  27 to 32
+2025            ███████████████████████████  30 to 34
+2026            ██████████████████████████████ 34
 ```
 
-Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.26 now, a tiny edge is invisible. The 2025 live history was far cheaper ($0.04 to $0.05), but history is not today's cost. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost, and the entry plan (`research/entry_plan.py`) sets entry, stop and target from the live bid and ask. That is the main enemy of this project.
+Gold moves a few dollars in a few minutes. A round trip pays the full spread once (buy at the ask, sell at the bid), plus slippage. At $0.34 for the spread alone (about $0.44 with slippage), a tiny edge is invisible. The spread gate (`research/spread_gate.py`) checks, bar by bar, whether the expected move beats that cost, and the entry plan (`research/entry_plan.py`) sets entry, stop and target from the live bid and ask. That is the main enemy of this project.
 
 ---
 
@@ -180,8 +179,8 @@ If the symbol name has a broker suffix (for example `XAUUSD.c`), it is found aut
 ## ⚠️ Honest limits
 
 - Logs go to the console only. No log file yet.
-- Tests use a fake MT5. The real scripts were run against a demo account on 2026-11-27.
-- Data is for XAUUSD on one broker, a demo cent account. A live account may quote different spreads. No CSV export yet.
+- Tests use a fake MT5. The real scripts were run against HFM's terminal on 2026-11-27.
+- Data is XAUUSDc from one broker (HFM, real cent account). Spread is a broker-set constant, not a market quote. No CSV export yet.
 - Commission, slippage and swap are unknown.
 - Ticks exist only from 2026-07-08, all inside the locked period, so tick research is not possible yet.
 - The database holds raw rows, duplicates included. Re-running a collection adds a new dataset, it does not merge.

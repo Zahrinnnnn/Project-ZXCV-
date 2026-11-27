@@ -25,12 +25,8 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
-- **Periods (UTC, `config/app.toml`):** research 2024-11-15 to 2025-06-30, validation 2025-07-01 to 2025-12-31, final test 2026 onward,
-  LOCKED. **All research now uses the live account's data (`C:\ZXCV-data\live.db`).** The research loader refuses to load the test period. Caveat: 2026 Q1 and 2026 spreads were seen in
-  aggregate before the split changed, so the lock is not fully clean (no strategy was tuned on it).
-- **Cost:** broker spread was a flat 18 to 20 points ($0.18 to $0.20) through 2025, then 24 to 28 points in 2026
-  and about 41 points ($0.41) in Nov 2026. Do not use $0.19 alone as the cost for any 2026 claim.
-  Commission and slippage are unknown.
+- **Periods (UTC, `config/app.toml`):** research 2023-01-01 to 2024-12-31, validation 2025, final test 2026 onward, LOCKED. **All research uses HFM XAUUSDc (`C:\ZXCV-data\hfm.db`).** The research loader refuses to load the test period. Caveat: 2026 spreads were seen in aggregate before the lock, so it is not fully clean (no strategy was tuned on it).
+- **Cost:** HFM spread is a flat 22 to 34 points (median 22 in 2023, 30 in 2024, 34 since late 2025). Old verdicts below came from an earlier broker's cheaper data and need a rerun on HFM.
 - **Volatility regime (`vol_state`):** works out of sample. Forward volatility orders low < normal < high < abnormal
   in both periods. Usable as a filter.
 - **Trend regime (`trend_state`):** fails out of sample and is rejected. Trend persistence also fails at M5, M15
@@ -62,20 +58,17 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 
 ## Set up on the new laptop
 
-1. Install Python 3.12, git and MetaTrader 5. Log in to the same demo account (JustMarkets-Demo6, a USC cent
-   account, symbol `XAUUSD.c`) and keep the terminal running.
+1. Install Python 3.12, git and MetaTrader 5. Use HFM's own MT5 build (not the generic one), log in to the HFM real
+   cent account (symbol `XAUUSDc`) and keep the terminal running.
 2. `git clone https://github.com/Zahrinnnnn/Project-ZXCV-.git`, then `python -m pip install -e ".[dev]"`.
-3. Copy `.env.example` to `.env`. Set `ZXCV_DB_PATH` to a folder outside OneDrive (for example `C:\ZXCV-data\zxcv.db`).
+3. Copy `.env.example` to `.env`. Set `ZXCV_DB_PATH` to a folder outside OneDrive (for example `C:\ZXCV-data\hfm.db`), plus `ZXCV_MT5_PATH` and `ZXCV_MT5_SYMBOL=XAUUSDc`.
    Leave login and server empty unless you want the account check on. Never commit `.env`.
 4. `python -m pytest -q` should pass (126 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
-6. (Old, demo data.) Rebuild the data. The database is NOT in git (2.4 GB). **Now:** log in to the live account, set `ZXCV_DB_PATH=C:\ZXCV-data\live.db` and run `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0`. The live broker has history from 2024-11-15 only. Older steps below describe the demo database. Either copy `C:\ZXCV-data\zxcv.db` from the old laptop
-   (best, it keeps the ticks), or recollect:
-   - `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about a minute, about 1.38 million bars)
-   - `python scripts/collect_history.py --bars 0 --tick-hours 3700` (ticks, takes over 10 minutes, about 2 GB)
-   The broker only keeps about 4.7 months of ticks (from 2026-07-08 as of today) and that window slides, so ticks
-   you do not copy over may age out. Dataset ids will differ on a new database. Scripts pick the latest M1 bars.
-   Recollected bars may differ slightly from the old ones, so `verify()` on old `results/` records can report a changed fingerprint.
+6. Rebuild the data. The database is NOT in git. Set "Max bars in chart" to Unlimited in the HFM terminal, restart it and scroll back on an XAUUSDc M1 chart, then run
+   `python scripts/collect_history.py --timeframe M1 --since config --tick-hours 0` (about 1.38 million bars from 2023-01-03).
+   Ticks (`--bars 0 --tick-hours 3700`) are optional and age out of the broker's history. Dataset ids differ on a new database. Scripts pick the latest M1 bars.
+   Recollected bars may differ slightly, so `verify()` on old `results/` records can report a changed fingerprint.
 7. `python scripts/validate_data.py` checks bars (it is too slow on the full tick set, skip ticks).
 
 ## Gotchas
@@ -91,11 +84,10 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 ## Open items
 
 - Why the market reopened an hour late on 2025-10-26 and had a 2.1 hour daily break in late Oct 2025 and 2026 (not checked).
-- On the demo account the spread is a broker-set constant (26 points, flat 8 points from 2026-07-22 to 08-27, then 26 again, 41 to 43 in Nov). A live account may price differently. See ROADMAP, Phase 2.
-- Live account data lives in `C:\ZXCV-data\live.db`, not the main database. User states commission and swap are 0 there. Live spread was 4 to 5 points in 2025 and is 26 now. See ROADMAP, Phase 2.
+- Commission and swap are stated as 0 by the user (not checked against HFM's terms).
 - Research now runs on HFM only (2023 to 2024 research, 2025 validation, 2026 locked); rerun the reports before trusting old verdicts. HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
-- Slippage for a live account is unknown. The demo cent account's spreads may differ from live.
-- Broker choice (HFM or JustMarkets) and whether the broker allows or reprices scalping. The user must read the terms.
+- Slippage for a live account is unknown.
+- Whether HFM the broker allows or reprices scalping. The user must read the terms.
 - Ticks (dataset 4, from 2026-07-08) are stored but unused, since all of them sit in the locked 2026 period.
 - `trade_tick_value` read 0.0 once. Check before Phase 4 sizing. The terminal reported `trade_allowed: false`.
 - `dev-review` and `dev-ship-check` have not been run, because no order, sizing or secrets code exists yet.

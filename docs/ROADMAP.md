@@ -22,7 +22,7 @@ Deliverables:
 identify the account and XAUUSD symbol, and disconnect safely without
 placing orders.
 
-**Result 2026-11-27:** Met on a demo account (JustMarkets-Demo6, USC
+**Result 2026-11-27:** Met on an earlier broker's demo account (since removed, USC
 cent account, symbol `XAUUSD.c`). Account identity was not checked
 because `.env` has no login or server yet.
 
@@ -231,9 +231,8 @@ back to 26. There is no hour-of-day pattern in that stretch. So the spread numbe
 and a live account may price differently. Even at 8 points the round trip is about $0.18 with the 5-point slippage guess,
 far above the best gross edge found so far ($0.039, S001). Lower spread alone does not rescue S001 or S002.
 
-**Live account 2026-11-27** (`JustMarkets-Live6`, REAL, USC cent, `XAUUSD.c`; `trade_allowed` false, left off).
-Its data is stored in a separate database, `C:\ZXCV-data\live.db` (set `ZXCV_DB_PATH` to use it), because the research
-scripts take the latest M1 bar dataset and would silently switch to it. History starts 2024-11-15 only (707,739 bars,
+**Earlier broker's live account 2026-11-27** (since removed; REAL, USC cent; `trade_allowed` false).
+Its data was stored in a separate database (deleted), because the research scripts take the latest M1 bar dataset and would silently switch to it. History starts 2024-11-15 only (707,739 bars,
 no problems, 598 closure gaps). User states commission and swap are 0 on this account (from the user, not checked
 against the broker terms). Real slippage is unknown, adaptive slippage is an assumption, not a measurement.
 Bar spread field, live against demo, median points: live 4 to 5 through 2025, 4 in Q4 2025 and Jan 2026, 8 to 13
@@ -296,11 +295,10 @@ look-ahead leakage and reproduced from stored data.
 `HFMarketsGlobal-Live4`, REAL, USC cent, leverage 2000, `trade_allowed` false, left off). The generic MetaTrader 5
 does not list HFM, so HFM's own build is used. Two MT5 terminals now exist, so `ZXCV_MT5_PATH` (terminal64.exe) picks one
 and `ZXCV_MT5_SYMBOL` names the exact symbol. HFM has two gold symbols, `XAUUSDc` and `XAUUSD247c` (24/7), and the code
-refuses to guess, so `XAUUSDc` is set. `trade_tick_value` reads 1.0 here (0.0 on JustMarkets), `trade_freeze_level` 8.
+refuses to guess, so `XAUUSDc` is set. `trade_tick_value` reads 1.0 here, `trade_freeze_level` 8.
 Data is stored in its own database, `C:\ZXCV-data\hfm.db`. The HFM terminal also caps charts at 100,000 bars, so only
 99,999 recent M1 bars (2026-08-18 to 2026-11-27) are stored until "Max bars in chart" is set to Unlimited there.
-Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) against JustMarkets 26 over the same dates. The
-JustMarkets live account was 8 in August when HFM was 34. The difference is $0.08 per round trip. Not tested on strategies.
+Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the same dates, against 26 on the earlier broker (since removed). Not tested on strategies.
 
 ### HFM as the only research source (2026-11-27, user decision)
 
@@ -308,8 +306,7 @@ After "Max bars in chart" was set to Unlimited, HFM `XAUUSDc` M1 history loaded:
 
 ### Live data switch (2026-11-27)
 
-The user decided that all research now uses the live account's history, `JustMarkets-Live6`, database
-`C:\ZXCV-data\live.db`. History starts 2024-11-15. Periods (UTC, `config/app.toml`): research 2024-11-15 to
+The user decided that all research uses the earlier broker's live history (database since deleted). History starts 2024-11-15. Periods (UTC, `config/app.toml`): research 2024-11-15 to
 2025-06-30, validation 2025-07-01 to 2025-12-31, final test 2026-01-01 onward, still locked (user choice: even split).
 The 2023 to 2024-10 demo data and the demo database are no longer used. Every report was rerun on the live data and the
 saved records in `results/` now hold the live runs. The demo-data numbers in the sections above are history, kept for the
