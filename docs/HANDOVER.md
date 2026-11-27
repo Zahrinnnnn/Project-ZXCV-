@@ -88,7 +88,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 - Research now runs on HFM 2026 only (Jan to Jun research, Jul to Dec validation); rerun the reports before trusting old verdicts. HFM (own MT5 build) is connected read-only: set `ZXCV_MT5_PATH`, `ZXCV_MT5_SYMBOL=XAUUSDc`, `ZXCV_DB_PATH` to `hfm.db`. Its spread is a flat 34 points. Set "Max bars in chart" to Unlimited in its terminal to get more than 99,999 bars.
 - Slippage for a live account is unknown.
 - Whether HFM the broker allows or reprices scalping. The user must read the terms.
-- Ticks (dataset 4, from 2026-07-08) are stored but unused. They now sit in the validation period.
+- Ticks (dataset 4, `hfm.db`): 3,769,939 ticks, 2026-11-16 to 2026-11-27 (about 8 trading days). HFM serves no older ticks. They sit in the validation period, so they are too few and too late for research. Tick spread is 34 to 36 (61% at 36). Collect more daily if wanted: `python scripts/collect_history.py --bars 0 --tick-hours 336`.
 - `trade_tick_value` read 0.0 once. Check before Phase 4 sizing. The terminal reported `trade_allowed: false`.
 - `dev-review` and `dev-ship-check` have not been run, because no order, sizing or secrets code exists yet.
 - Charts and a notebook (needs a yes to a plotting package, see `dev-new-dependency`). CSV export.
