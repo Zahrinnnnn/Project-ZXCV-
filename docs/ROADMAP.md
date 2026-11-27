@@ -224,6 +224,13 @@ are not marked.
   every share of range roughly doubles. No edge is shown, only where one could
   survive cost.
 
+**Finding 2026-11-27 (spread column only, locked period, no prices or strategy looked at):** on this demo account the
+spread is a constant the broker sets, not a market quote. From 2026-07-15 to 07-21 every bar read 26 points. On 07-22 it
+switched to a flat 8 points and stayed there until 08-27 (89% of August bars at exactly 8, the rest at 26). On 08-28 it went
+back to 26. There is no hour-of-day pattern in that stretch. So the spread numbers measure the account's pricing setting,
+and a live account may price differently. Even at 8 points the round trip is about $0.18 with the 5-point slippage guess,
+far above the best gross edge found so far ($0.039, S001). Lower spread alone does not rescue S001 or S002.
+
 **Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
 validation periods only):
 
