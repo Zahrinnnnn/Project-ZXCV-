@@ -77,6 +77,7 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
 | `tests/` | 95 tests. Fake MT5, no real terminal |

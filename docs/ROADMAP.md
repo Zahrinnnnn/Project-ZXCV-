@@ -224,6 +224,11 @@ look-ahead leakage and reproduced from stored data.
 
 ### Phase 3: Backtesting and first strategy
 
+**Status:** Started 2026-11-27. Phase 2 is closed except tick features (not
+possible yet) and charts. Strategy specification
+`docs/strategies/S001_short_term_reversal.md` v0.1 is written and waits for
+the user's approval. No strategy or backtest code until then.
+
 Deliverables: - Event-driven or otherwise execution-aware backtesting
 framework. - Bid/ask-aware fills where data permits. - Spread,
 commission, swap, and slippage modelling. - One clearly specified
