@@ -172,3 +172,12 @@ cost. At 5 minutes $0.030, at 10 minutes $0.016 on the low tail. The high tail s
 dollar reversal by almost nothing ($0.039 in v0.2, $0.038 now), so selecting bigger-moving bars did not help.
 Not retuned. Validation and 2026 were not loaded. Versions tried: 3. Idea B is next under the stop rule, only
 if the user says so.
+
+### Rerun at a 2 times gate (2026-11-27, asked for by the user)
+
+The gate minimum was lowered from 3 to 2 times cost after the v0.3 result, so v0.3 was rerun. Nothing else changed
+and the pass bar stayed $0.29 with t above 2.8. Still rejected. Best tail: $0.035 over 3 minutes (t 3.58), $0.029
+over 5, $0.016 over 10. At a flat 41 points ($0.51 bar): $0.046 over 3 minutes (t 2.66), $0.032 over 5. The record
+`results/2026-11-27_s001_v03_gated_shape.json` now holds the 2 times run. The 3 times run is in git history.
+v0.2 was rerun unchanged and gave the same numbers ($0.039, t 3.97). The rerun at 2 was chosen after seeing the
+3 times result, so it is a fourth look, not a clean new test.

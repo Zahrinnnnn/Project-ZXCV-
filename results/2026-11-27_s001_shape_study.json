@@ -1,12 +1,12 @@
 {
   "name": "s001_shape_study",
-  "run_at_utc": "2026-11-27T08:53:31+00:00",
+  "run_at_utc": "2026-11-27T10:28:45+00:00",
   "code": {
-    "commit": "a780ba4dfa24fa188b2fbb4d9dfe01133f511945",
+    "commit": "e0ab2320d50daf44322350eb8a13e0ec26589ebd",
     "uncommitted_changes": true
   },
   "environment": {
-    "python": "3.12.10",
+    "python": "3.13.14",
     "pandas": "3.1.1",
     "numpy": "2.5.5"
   },

@@ -309,6 +309,9 @@ $0.29 (median spread plus 5 points slippage a side) with t above 2.8. Best resul
 minutes (t 2.92), $0.030 over 5, $0.016 over 10. At a flat 41 points the bar is $0.51 and the best
 is $0.027. The gate did not make the reversal bigger. Versions tried: 3. Not retuned, validation and
 2026 not loaded. Next under the stop rule is idea B, only if the user says so.
+Rerun 2026-11-27 (user request): v0.2 gives the same numbers. v0.3 at a 2 times gate is still
+rejected: best $0.035 over 3 minutes (t 3.58) against $0.29, and $0.046 (t 2.66) against $0.51 at a
+flat 41 points. The 2 times setting was chosen after the 3 times result.
 
 Deliverables: - Event-driven or otherwise execution-aware backtesting
 framework. - Bid/ask-aware fills where data permits. - Spread,
