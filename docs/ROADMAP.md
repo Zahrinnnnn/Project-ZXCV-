@@ -302,6 +302,13 @@ Bar spread: HFM is a flat 34 points (min 34, p90 34, p99 41, max 46) over the sa
 
 **Ticks 2026-11-27:** HFM serves ticks only from 2026-11-16 (probed 2026-01 to 2026-11, none earlier). Stored 3,769,939 ticks to 2026-11-27 13:45 UTC as dataset 4 (about 8 trading days, 15,000 to 20,000 an hour). Bid and ask are filled, volume is 0. Spread on ticks: 34 to 36, 61% at 36. Too short for tick research yet. Not analysed.
 
+### V001 volatility forecast: passed (2026-11-27)
+
+Spec `docs/strategies/V001_volatility_forecast.md`. Least squares on log realized volatility over 5, 15, 60, 240 and 1,440 bars plus a half-hour-of-day term.
+Research (fit to March, score April to June): R-squared 0.37, 0.45, 0.49 at 5, 10, 30 minutes, t +5.9 to +6.5 against the better persistence baseline.
+Validation once: R-squared 0.38, 0.46, 0.52, t +12.6 to +14.8, top predicted decile moves 3.2 to 3.6 times the bottom. Record `results/2026-11-27_v001_volatility_forecast.json`.
+Forecast of size, not direction. First thing in the project that passed its bar.
+
 ### How gold behaves, 2026 research period (2026-11-27, descriptive, no strategy)
 
 `scripts/gold_behavior.py`, record `results/2026-11-27_gold_behavior.json`. Jan to Jun 2026, 174,638 bars, price 3,945 to 5,593. Validation not loaded.
