@@ -1,7 +1,7 @@
 # S001: Short-term reversal after a large 1-minute move
 
 **Version:** 0.2 (2026-11-27). Approved by the user as "go with your suggestions". Changes from 0.1 are listed at the end.
-**Status: REJECTED at step 0 on 2026-11-27.** Best tail reversal was $0.039 against a $0.19 spread. See ROADMAP Phase 3 and `results/2026-11-27_s001_shape_study.json`. Not retuned.
+**Status: v0.2 REJECTED at step 0 on 2026-11-27. v0.3 (with the spread gate) REJECTED at step 0 the same day, section 13.** Best tail reversal was $0.039 against a $0.19 spread. See ROADMAP Phase 3 and `results/2026-11-27_s001_shape_study.json`. Not retuned.
 **Follows:** PRD section 10, the twelve required items. Hypothesis C, applied at scalping hold times.
 
 ## 1. Market hypothesis
@@ -137,3 +137,38 @@ from 2026-07-08, inside the locked period.
 - The cent demo account's spreads may differ from a live account. Unchecked.
 - Whether the broker allows or reprices scalping is unchecked. This needs the user's reading of the terms.
 - Positive results in the data would still need a forward test before any real money.
+
+## 13. Version 0.3: shape study with the spread gate (2026-11-27, written before it was run)
+
+Asked for by the user: test S001 with the spread gate (`research/spread_gate.py`). v0.2 stays rejected.
+This is a new try, so versions tried is now 3 (0.1 never run, 0.2 rejected, 0.3 below).
+
+Change from 0.2, nothing else:
+- A bar is eligible only if v0.2 eligibility holds AND the spread gate is open for that hold H
+  (expected move at least 3 times the round-trip cost, spread normal against its own trailing day).
+  The gate is computed per hold, from bars up to and including bar T. Gate numbers are the fixed ones in
+  `spread_gate.py`. They are not tuned here.
+- Bucket edges are the research-period deciles of z among the bars eligible for that hold.
+- Cost bar: a tail bucket must reverse by more than the research median spread plus 5 points of slippage on
+  each side. That is $0.29 at the median spread of 19 points. v0.2 used the spread alone ($0.19), so this
+  bar is stricter. t above 2.8, same as before.
+- Research period only. Validation and 2026 are not loaded.
+- Sensitivity, reported and not a pass bar: the same table with the bar spread replaced by a flat 41 points,
+  where the cost is $0.51.
+
+Pass: a tail bucket beats $0.29 with t above 2.8 at some hold. Then and only then step 1 and on of section 11
+run, and validation is opened once. Fail: S001 is rejected again, not retuned. Idea B stays next under the stop
+rule, only if the user says so.
+
+Expectation, stated up front: it will probably fail again. The gate picks bars where gold is moving more, and a
+reversal grows with movement, so the dollar reversal may rise. Whether it rises past $0.29 is the test.
+
+### Result of v0.3 (2026-11-27): REJECTED at step 0
+
+`scripts/shape_study_gated.py`, record `results/2026-11-27_s001_v03_gated_shape.json`, research period only.
+Bar to beat was $0.29. The best tail bucket reversed by $0.038 (3-minute hold, t = 2.92), about an eighth of the
+cost. At 5 minutes $0.030, at 10 minutes $0.016 on the low tail. The high tail shows no reversal (negative at
+10 minutes). At a flat 41 points the bar is $0.51 and the best tail is $0.016 to $0.027. The gate lifted the
+dollar reversal by almost nothing ($0.039 in v0.2, $0.038 now), so selecting bigger-moving bars did not help.
+Not retuned. Validation and 2026 were not loaded. Versions tried: 3. Idea B is next under the stop rule, only
+if the user says so.

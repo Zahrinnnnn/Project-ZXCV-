@@ -13,6 +13,7 @@ import pandas as pd
 from zxcv.research.features import bar_features
 from zxcv.research.regimes import classify
 from zxcv.research.sessions import label_sessions
+from zxcv.research.spread_gate import spread_gate
 
 HOLDS = (3, 5, 10)
 BUCKETS = 10
@@ -49,22 +50,41 @@ def research_edges(z: pd.Series, ok: pd.Series) -> np.ndarray:
     return np.nanquantile(z[ok].to_numpy(), np.linspace(0, 1, BUCKETS + 1)[1:-1])
 
 
+def _bucket_rows(bucket: pd.Series, z: pd.Series, bars: pd.DataFrame, hold: int) -> list[dict]:
+    """One row per bucket for one hold: bars, mean z, mean reversal in price units, day-level t."""
+    frame = pd.DataFrame({"bucket": bucket, "z": z, "change": forward_change(bars, hold),
+                          "day": bars.index.floor("D")}).dropna()
+    rows = []
+    for b, group in frame.groupby("bucket"):
+        sign = -np.sign(group["z"].mean())
+        daily = (sign * group["change"]).groupby(group["day"]).mean()
+        t = daily.mean() / (daily.std(ddof=1) / np.sqrt(len(daily))) if len(daily) > 2 else np.nan
+        rows.append({"hold": hold, "bucket": int(b), "bars": len(group), "mean_z": group["z"].mean(),
+                     "reversal": sign * group["change"].mean(), "days": len(daily), "t": t})
+    return rows
+
+
 def shape_table(bars: pd.DataFrame, point: float, edges: np.ndarray) -> pd.DataFrame:
-    """One row per bucket and hold: bars, mean z, mean reversal in price units, day-level t."""
+    """One row per bucket and hold (v0.2, no gate)."""
     z, ok = move_z(bars, point), eligible(bars, point)
     bucket = pd.Series(np.searchsorted(edges, z.to_numpy()), index=bars.index).where(ok & z.notna())
-    day = bars.index.floor("D")
-    rows = []
+    return pd.DataFrame([r for hold in HOLDS for r in _bucket_rows(bucket, z, bars, hold)])
+
+
+def gated_shape_table(bars: pd.DataFrame, point: float, edges: dict[int, np.ndarray] | None = None,
+                      flat_spread_points: float | None = None) -> tuple[pd.DataFrame, dict[int, np.ndarray]]:
+    """S001 v0.3: v0.2 eligibility plus an open spread gate for each hold. Edges come from these bars
+    when not given, so pass the research edges when looking at another period or cost case."""
+    z, base = move_z(bars, point), eligible(bars, point)
+    rows, used = [], {}
     for hold in HOLDS:
-        change = forward_change(bars, hold)
-        frame = pd.DataFrame({"bucket": bucket, "z": z, "change": change, "day": day}).dropna()
-        for b, group in frame.groupby("bucket"):
-            sign = -np.sign(group["z"].mean())
-            daily = (sign * group["change"]).groupby(group["day"]).mean()
-            t = daily.mean() / (daily.std(ddof=1) / np.sqrt(len(daily))) if len(daily) > 2 else np.nan
-            rows.append({"hold": hold, "bucket": int(b), "bars": len(group), "mean_z": group["z"].mean(),
-                         "reversal": sign * group["change"].mean(), "days": len(daily), "t": t})
-    return pd.DataFrame(rows)
+        ok = base & spread_gate(bars, point, hold, flat_spread_points=flat_spread_points)["allow"]
+        if not (ok & z.notna()).any():
+            continue   # gate closed everywhere: no rows, nothing to measure
+        used[hold] = edges[hold] if edges else research_edges(z, ok)
+        bucket = pd.Series(np.searchsorted(used[hold], z.to_numpy()), index=bars.index).where(ok & z.notna())
+        rows += _bucket_rows(bucket, z, bars, hold)
+    return pd.DataFrame(rows), used
 
 
 def passes_gate(table: pd.DataFrame, spread_price: float) -> pd.DataFrame:

@@ -8,7 +8,7 @@ decisions log) and `docs/ROADMAP.md` (phase status and every result). This file 
 Project ZXCV is a research system for systematic XAUUSD (gold) trading through MetaTrader 5, built in Python.
 The goal the user confirmed is **scalping** (holds of seconds to a few minutes), but the evidence so far says
 the cost per trade ($0.19 now $0.41) is too high at that horizon. Phases 0 to 2 are built and pushed. Phase 3
-(backtesting and the first strategy) started: strategy S001 was written up and **rejected** at its first test,
+(backtesting and the first strategy) started: strategy S001 was written up and **rejected** at its first test (and again as v0.3 with the spread gate),
 so no backtester exists. No order code exists anywhere, and a test fails if any is added. Nothing trades.
 
 ## Where things stand
@@ -21,7 +21,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 | 3 Backtest and first strategy | Started. S001 rejected at step 0. Backtester not built (not justified yet) |
 | 4 to 7 | Not started |
 
-107 tests pass (`python -m pytest -q`).
+108 tests pass (`python -m pytest -q`).
 
 ## Results so far (all in `docs/ROADMAP.md` with numbers)
 
@@ -67,7 +67,7 @@ so no backtester exists. No order code exists anywhere, and a test fails if any 
 2. `git clone https://github.com/Zahrinnnnn/Project-ZXCV-.git`, then `python -m pip install -e ".[dev]"`.
 3. Copy `.env.example` to `.env`. Set `ZXCV_DB_PATH` to a folder outside OneDrive (for example `C:\ZXCV-data\zxcv.db`).
    Leave login and server empty unless you want the account check on. Never commit `.env`.
-4. `python -m pytest -q` should pass (107 tests, no terminal needed).
+4. `python -m pytest -q` should pass (108 tests, no terminal needed).
 5. `python scripts/inspect_mt5.py` should exit 0 (read-only).
 6. Rebuild the data. The database is NOT in git (2.4 GB). Either copy `C:\ZXCV-data\zxcv.db` from the old laptop
    (best, it keeps the ticks), or recollect:

@@ -87,7 +87,7 @@ line up, and the open moves by one hour in broker time.
 
 ### Phase 2: Research foundation
 
-**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (107 tests pass). Step
+**Status:** Started 2026-11-27. Steps 1 to 5 and 7 done (108 tests pass). Step
 6 (reports) is done as text and CSV only. Trend label on longer bars: tested,
 failed (below). Dataset and experiment versioning: done 2026-11-27 (below).
 Not done: tick features, charts and notebook.
@@ -298,6 +298,14 @@ the spread ($0.19) with t above 2.8 in a tail bucket.
   not analysed, since all of them are inside the locked period. The tick
   collector now fetches a week at a time. The tick quality report was not run
   on this dataset because it is too slow on 25 million ticks.
+
+Update 2026-11-27 (later): **S001 v0.3 (with the spread gate) is also rejected at step 0**
+(`scripts/shape_study_gated.py`, record `results/2026-11-27_s001_v03_gated_shape.json`,
+pass bar written in the spec before the run). Bar: a tail bucket must reverse by more than
+$0.29 (median spread plus 5 points slippage a side) with t above 2.8. Best result: $0.038 over 3
+minutes (t 2.92), $0.030 over 5, $0.016 over 10. At a flat 41 points the bar is $0.51 and the best
+is $0.027. The gate did not make the reversal bigger. Versions tried: 3. Not retuned, validation and
+2026 not loaded. Next under the stop rule is idea B, only if the user says so.
 
 Deliverables: - Event-driven or otherwise execution-aware backtesting
 framework. - Bid/ask-aware fills where data permits. - Spread,

@@ -37,3 +37,15 @@ def test_gate_needs_the_reversal_to_beat_the_spread_in_a_tail_bucket_with_a_high
                           "reversal": [0.30, 0.50, 0.10, 0.25], "t": [3.5, 9.0, 4.0, 2.0]})
     kept = passes_gate(table, spread_price=0.19)
     assert list(kept["bucket"]) == [0]              # middle bucket ignored, weak and low-t tails rejected
+
+
+def test_gated_table_is_empty_when_the_spread_is_far_too_wide():
+    from zxcv.research.shape import gated_shape_table
+    rng = np.random.default_rng(1)
+    n = 6000
+    close = 2000 + rng.normal(0, 0.5, n).cumsum()
+    index = pd.date_range("2025-03-03 08:00", periods=n, freq="1min", tz="UTC")
+    b = pd.DataFrame({"open": close, "high": close + 0.2, "low": close - 0.2, "close": close,
+                      "tick_volume": 10, "spread": 20, "real_volume": 0}, index=index)
+    table, _ = gated_shape_table(b, 0.01, flat_spread_points=100_000)
+    assert table.empty
