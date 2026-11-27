@@ -28,6 +28,7 @@ copy .env.example .env
 | `python scripts/monitor_quotes.py --seconds 60` | Stores every live quote change and counts stale stretches. |
 | `python scripts/cost_profile.py` | Spread by New York hour for the research and validation periods, compared with typical 5-minute moves. Writes CSV to `reports/`. |
 | `python scripts/feature_report.py` | Builds bar features on the research and validation data, runs the future-data test and prints a summary. |
+| `python scripts/shape_study.py` | S001 step 0 on the research period: price change after big 1-minute moves, before costs. Writes a record to `results/`. |
 | `python scripts/horizon_report.py` | Does trendiness persist at M5, M15, H1? Writes a record to `results/`: code commit, data fingerprint, parameters, results. |
 | `python scripts/regime_report.py` | Sessions and baseline regimes: future-data test, what the next 60 minutes did per label, label length, cost by session. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |

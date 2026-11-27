@@ -77,10 +77,11 @@ Working principle: research first, validate second, automate execution last. The
 | `scripts/collect_history.py`, `monitor_quotes.py`, `validate_data.py`, `check_history.py` | Collect bars and ticks, watch live quotes, print the quality report, check gaps and time zone |
 | `src/zxcv/research/` | `data.py` (loads bars as UTC DataFrames, refuses the locked final-test period), `costs.py`, `features.py`, `leakage.py` (future-data test), `sessions.py`, `regimes.py` |
 | `scripts/cost_profile.py`, `feature_report.py`, `regime_report.py` | Reports on the research and validation periods |
+| `src/zxcv/research/shape.py`, `scripts/shape_study.py` | S001 step 0: reversal by move size, research period only |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 95 tests. Fake MT5, no real terminal |
+| `tests/` | 100 tests. Fake MT5, no real terminal |
 
 Phases 0 and 1 are pushed. Phase 2 is built except tick features and charts: costs, features, leakage test, sessions, a regime baseline, the horizon test and experiment versioning.
 
@@ -107,6 +108,8 @@ No linter is set up yet.
 | 2026-11-27 | **Replaces the row below it.** Use 2023 to 2025, lock 2026. Research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. Bars recollected as dataset 3. Ticks exist only from 2026-07-08 (all locked), so no tick research yet. 2026 Q1 and 2026 spreads were seen in aggregate before this change, so the lock is not fully clean | User decision. Reports rerun on the new split, same verdicts |
 | 2026-11-27 | (Old, replaced) Only data from 2024-01-01 is used. Periods: research to 2025-06-30, validation to 2026-03-31, final test after, locked until Phase 3. Database moved out of OneDrive via `ZXCV_DB_PATH` | User chose 2024 to 2026. The PRD requires separate research, validation and final test data. A synced folder would re-upload a 200 MB file on every write |
 | 2026-11-27 | Regime baseline: use `vol_state` only. `trend_state` failed out of sample and is rejected as defined. Regime thresholds are trailing quantiles from earlier bars, never fixed numbers | Volatility rose 46% between periods, so fixed thresholds break. Forward volatility ordered correctly by `vol_state` in both periods. Forward efficiency did not follow `trend_state` |
+| 2026-11-27 | S001 (reversal after a large 1-minute move) rejected at step 0. Real but tiny reversal after sharp drops ($0.04 against a $0.19 spread). No backtester built. Next idea (B, breakout) only if the user says so | Pre-declared gate not met on research data. Details in `docs/strategies/S001_short_term_reversal.md` |
+| 2026-11-27 | Ticks from 2026-07-08 stored as dataset 4, not analysed. The collector fetches a week at a time | They age out of the broker's history. All lie inside the locked 2026 period |
 | 2026-11-27 | Every result that feeds a decision is saved as a record in `results/` (commit, data fingerprint, parameters, results) | Reproducibility is a Phase 2 exit criterion. Records are committed |
 | 2026-11-27 | Broker tick history starts 2026-07-08, all inside the locked final-test period. Open: how to split ticks, see ROADMAP Phase 3 | Probed with 10-minute samples from 2024 to 2026 |
 | 2026-11-27 | Goal confirmed by the user: scalping, holding seconds to a few minutes. Phase 3 strategies target that hold time, tested at the current ~41-point spread as well as a lower one | Answers the open scalping question. Cost is the main hurdle (see ROADMAP Phase 3) |

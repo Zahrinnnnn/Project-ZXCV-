@@ -1,6 +1,7 @@
 # S001: Short-term reversal after a large 1-minute move
 
-**Version:** 0.1 DRAFT (2026-11-27). Not approved. No strategy code until the user approves.
+**Version:** 0.2 (2026-11-27). Approved by the user as "go with your suggestions". Changes from 0.1 are listed at the end.
+**Status: REJECTED at step 0 on 2026-11-27.** Best tail reversal was $0.039 against a $0.19 spread. See ROADMAP Phase 3 and `results/2026-11-27_s001_shape_study.json`. Not retuned.
 **Follows:** PRD section 10, the twelve required items. Hypothesis C, applied at scalping hold times.
 
 ## 1. Market hypothesis
@@ -30,12 +31,17 @@ $1.16, so a reversal edge of a few cents is invisible next to the cost. A reject
   not in its own scale). Both come from `research/features.py`.
 - If |z| >= K, enter AGAINST the move at the open of bar T+1: buy after a down move, sell after an up move.
   Buy at the ask (bar open + spread), sell at the bid (bar open).
+- Cost filter, fixed in advance: skip the trade unless the spread is at most 25% of ATR(14) of M1
+  (`spread_to_atr` <= 0.25). Chosen from the cost profile: the London and New York overlap sits near 0.17,
+  other sessions 0.35 or more. One value, not tuned.
 - One position at a time. A signal while a position is open is skipped.
 - K is 2 or 3. Fixed here, both reported, no other values tried.
 
 ## 4. Exit
 
-- Close after H minutes at the open of bar T+1+H. H is 1, 3 or 5. Fixed here, no other values tried.
+- Close after H minutes at the open of bar T+1+H. H is 3, 5 or 10. Fixed here, no other values tried.
+  (0.1 had 1, 3, 5. One minute pays the full spread for almost no movement. 10 is a little past "a few
+  minutes" and the user can veto it.)
 - Closing a buy is at the bid, closing a sell is at the ask, using the spread of the exit bar.
 
 ## 5. Stop-loss
@@ -85,8 +91,18 @@ Reject the strategy, with no retuning, if any one holds:
 
 ## 11. Validation plan
 
-1. **Gross study, research period only.** Average price change from entry to exit before any cost, per
-   combination, with trade count. This is a measurement, not a backtest. If section 10 item 1 holds, stop here.
+0. **Shape study, research period only.** No thresholds. Every eligible M1 bar goes into one of 10 buckets
+   by its z (bucket edges are the research-period deciles). For each bucket, the average price change over
+   the next 3, 5 and 10 minutes, before any cost, with a t statistic from day-level averages. One table shows
+   whether the market reverses, continues or does nothing. Go on only if a tail bucket (the lowest or highest
+   decile) shows a reversal larger than the Case 1 spread (about $0.19) at some H, with t above 2.8. If not,
+   S001 is rejected here and no grid is run. Results are not reported for validation or 2026 at this step.
+1. **Gross study of the 6 combinations, research period only.** Average price change from entry to exit
+   before any cost, per combination, with trade count. A measurement, not a backtest. If section 10
+   item 1 holds, stop here.
+1b. **Placebo.** Random entries with the same trade count, hold times, eligible bars and costs. It should
+   lose about the cost per trade. It checks the simulator: a result that beats the placebo in a broken
+   simulator is a bug. A real edge must also beat the placebo's spread of results by chance.
 2. **Backtest, research period.** Net of costs, Cases 1 and 2, with the stop. Report expectancy per trade,
    win rate, average win and loss, profit factor, maximum drawdown, trade count, time in market, and results
    by session and by volatility state.
@@ -102,8 +118,17 @@ Each step saves a record in `results/` (code commit, data fingerprint, parameter
 
 ## 12. Strategy version
 
-S001 v0.1 (draft). Any change to a rule or a fixed value makes a new version and a new pass through section 11.
+S001 v0.2. Any change to a rule or a fixed value makes a new version and a new pass through section 11.
 The number of versions tried is recorded, so the chance of a lucky result can be judged.
+Versions tried so far: 2 (v0.1 was never run, v0.2 changed the holds before any result).
+
+Stop rule for the search (decided 2026-11-27): S001, then idea B (compression breakout), then stop and
+rethink. Rethinking could mean a slower timeframe, a different source of edge, or not trading. Idea A
+(momentum) needs new evidence first. No new idea is started without the user's say.
+
+Changes from 0.1: shape study added as step 0, placebo added as step 1b, holds changed from 1, 3, 5 to
+3, 5, 10, cost filter added, stop rule added. Ticks are stored but not used: the broker has them only
+from 2026-07-08, inside the locked period.
 
 ## Known limits
 

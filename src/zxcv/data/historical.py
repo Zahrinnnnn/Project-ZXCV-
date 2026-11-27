@@ -17,6 +17,7 @@ from zxcv.data.storage import Storage
 
 log = logging.getLogger("zxcv.data")
 
+TICK_CHUNK_HOURS = 168
 TIMEFRAME_SECONDS = {"M1": 60, "M5": 300, "M15": 900, "M30": 1800, "H1": 3600, "H4": 14400, "D1": 86400}
 
 
@@ -125,19 +126,27 @@ def collect_ticks(mt5, source: Source, store: Storage, hours: float, now_utc: da
     # The range is built from the broker's own latest tick time, so no timezone offset is assumed.
     end = datetime.fromtimestamp(last.time, tz=timezone.utc)
     start = end - timedelta(hours=hours)
-    ticks = mt5.copy_ticks_range(source.symbol, start, end, mt5.COPY_TICKS_ALL)
-    if ticks is None or len(ticks) == 0:
+    dataset_id, total = None, 0
+    # Fetched a week at a time so months of ticks never sit in memory at once.
+    chunk_start = start
+    while chunk_start < end:
+        chunk_end = min(chunk_start + timedelta(hours=TICK_CHUNK_HOURS), end)
+        ticks = mt5.copy_ticks_range(source.symbol, chunk_start, chunk_end, mt5.COPY_TICKS_ALL)
+        if ticks is not None and len(ticks):
+            rows = [
+                (int(t["time_msc"]), float(t["bid"]), float(t["ask"]), float(t["last"]),
+                 int(t["volume"]), int(t["flags"]), None)
+                for t in ticks
+            ]
+            # Guard: if the data sits outside the requested range, the time assumption is broken.
+            if rows[0][0] // 1000 < chunk_start.timestamp() - 1 or rows[-1][0] // 1000 > chunk_end.timestamp() + 1:
+                raise DataError("returned ticks are outside the requested range")
+            if dataset_id is None:
+                dataset_id = new_dataset(store, source, "ticks", now_utc)
+            store.add_ticks(dataset_id, rows)
+            total += len(rows)
+        chunk_start = chunk_end
+    if total == 0:
         raise DataError(f"no ticks returned: {mt5.last_error()}. Try more hours.")
-    rows = [
-        (int(t["time_msc"]), float(t["bid"]), float(t["ask"]), float(t["last"]),
-         int(t["volume"]), int(t["flags"]), None)
-        for t in ticks
-    ]
-    first, final = rows[0][0] // 1000, rows[-1][0] // 1000
-    # Guard: if the data sits outside the requested range, the time assumption is broken.
-    if first < start.timestamp() - 1 or final > end.timestamp() + 1:
-        raise DataError("returned ticks are outside the requested range")
-    dataset_id = new_dataset(store, source, "ticks", now_utc)
-    store.add_ticks(dataset_id, rows)
-    log.info("ticks stored", extra={"fields": {"dataset": dataset_id, "rows": len(rows)}})
+    log.info("ticks stored", extra={"fields": {"dataset": dataset_id, "rows": total}})
     return dataset_id

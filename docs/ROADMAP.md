@@ -229,6 +229,30 @@ possible yet) and charts. Strategy specification
 `docs/strategies/S001_short_term_reversal.md` v0.1 is written and waits for
 the user's approval. No strategy or backtest code until then.
 
+Update 2026-11-27: the user approved the spec with refinements (v0.2). **S001
+is rejected at step 0** (`scripts/shape_study.py`, `research/shape.py`,
+research period only, 168,227 eligible bars, record
+`results/2026-11-27_s001_shape_study.json`). The pass bar was a reversal above
+the spread ($0.19) with t above 2.8 in a tail bucket.
+
+- After a big down move (lowest decile, mean z of -2.06) price rises back by
+  $0.039 over 3 minutes (t = +3.97), $0.035 over 5 and $0.023 over 10. That is
+  statistically real but about a fifth of the spread. It would still lose
+  money at zero commission and zero slippage.
+- After a big up move (highest decile) there is no reversal (t between -0.6
+  and +1.1, and the sign turns negative at 10 minutes).
+- Middle buckets show nothing. The future-data test on z passes.
+- Reading: a small reversal after sharp drops exists on 2023 to 2024 data. It
+  is too small to trade at this broker's cost. Validation and 2026 were not
+  loaded, so nothing was tuned on them. Not tested: ticks (no research-period
+  ticks exist), other bar sizes, other move definitions.
+- Stop rule from the spec: next is idea B (compression breakout), only if the
+  user says so. No backtester has been built, because step 0 did not justify one.
+- Ticks from 2026-07-08 onward are stored (dataset 4, database now 2.4 GB) and
+  not analysed, since all of them are inside the locked period. The tick
+  collector now fetches a week at a time. The tick quality report was not run
+  on this dataset because it is too slow on 25 million ticks.
+
 Deliverables: - Event-driven or otherwise execution-aware backtesting
 framework. - Bid/ask-aware fills where data permits. - Spread,
 commission, swap, and slippage modelling. - One clearly specified

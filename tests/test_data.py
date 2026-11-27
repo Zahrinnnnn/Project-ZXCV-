@@ -176,6 +176,23 @@ def test_collect_ticks_uses_broker_clock_for_range(store):
     assert store.get_dataset(ds)["row_count"] == 5
 
 
+def test_long_tick_ranges_are_fetched_in_chunks_with_no_loss(store):
+    mt5 = live_mt5()
+    stamps = [(NOW_EPOCH - 3600 * h) * 1000 for h in (1, 100, 200, 300, 399)]  # spans 3 weekly chunks
+    calls = []
+
+    def copy_ticks_range(symbol, start, end, flags):
+        calls.append((start, end))
+        lo, hi = start.timestamp() * 1000, end.timestamp() * 1000
+        inside = [s for s in stamps if lo <= s < hi]
+        return make_ticks(inside) if inside else None
+
+    mt5.copy_ticks_range = copy_ticks_range
+    with session(mt5, cfg(), NOW) as source:
+        ds = collect_ticks(mt5, source, store, 400, NOW)
+    assert len(calls) == 3 and store.get_dataset(ds)["row_count"] == 5
+
+
 def test_ticks_outside_requested_range_are_refused(store):
     mt5 = live_mt5()
     mt5.ticks = make_ticks([(NOW_EPOCH - 99999) * 1000])
