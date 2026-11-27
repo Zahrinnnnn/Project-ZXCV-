@@ -25,7 +25,7 @@ def test_net_aim_stays_the_same_distance_from_the_fill_and_a_move_too_small_for_
     wide = plan_entry("buy", 3568.00, 3568.40, 2.0, POINT, baseline_spread_points=40)
     assert (wide.target - wide.entry) == pytest.approx(narrow.target - narrow.entry)   # net aim is the same
     assert wide.stop - wide.entry == pytest.approx(narrow.stop - narrow.entry)
-    small = plan_entry("buy", 3568.00, 3568.34, 1.0, POINT, baseline_spread_points=34)
+    small = plan_entry("buy", 3568.00, 3568.34, 0.8, POINT, baseline_spread_points=34)
     assert not small.allow and "times cost" in small.reason
 
 

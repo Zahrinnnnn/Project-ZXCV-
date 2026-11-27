@@ -137,7 +137,7 @@ New session or new laptop? Read `docs/HANDOVER.md` first. The database is not in
 | `python scripts/horizon_report.py` | Does trendiness persist at M5, M15, H1? Writes a record to `results/`: code commit, data fingerprint, parameters, results. |
 | `python scripts/regime_report.py` | Sessions and baseline regimes: future-data test, what the next 60 minutes did per label, label length, cost by session. |
 | `python scripts/session_report.py` | Spread against movement by session, big-range days and the first-Friday data window. Writes a record to `results/`. |
-| `python scripts/spread_gate_report.py` | How often the spread gate is open: expected move at least 3 times the round-trip cost. Writes a record to `results/`. |
+| `python scripts/spread_gate_report.py` | How often the spread gate is open: expected move at least 2 times the round-trip cost. Writes a record to `results/`. |
 | `python scripts/validate_data.py` | Prints a quality report for every stored dataset, with UTC and Malaysia times. Exit 0 only if all are ok. |
 | `python -m pytest -q` | Runs the tests. They use a fake MT5 and never touch a real terminal. |
 

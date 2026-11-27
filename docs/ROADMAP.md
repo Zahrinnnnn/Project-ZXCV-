@@ -182,21 +182,22 @@ expected move beats the cost of a round trip. Cost is one spread plus 5 points
 of slippage on each side (a guess) and no commission (unknown). The gate opens
 when the spread is normal against its own trailing day and the expected move
 (one standard deviation from the last 60 minutes, scaled by the square root of
-the hold) is at least 3 times cost. All four numbers were fixed before running.
-The future-data test passes. Move needed to open it: $0.84 at 18 points, $1.08
-at 26, $1.53 at 41, $1.59 at 43.
+the hold) is at least 2 times cost (3 until the user changed it the same day, after the S001 v0.3 result). The other numbers were fixed before running.
+The future-data test passes. Move needed to open it at 2 times: $0.56 at 18 points, $0.72
+at 26, $1.02 at 41, $1.06 at 43.
 
-- Research, own spread, share of bars open: 3-minute hold 29%, 5-minute 46%,
-  10-minute 71%. The overlap is open 76%, 88% and 94% of the time, Tokyo and
+- Research, own spread, share of bars open: 3-minute hold 57%, 5-minute 74%,
+  10-minute 90%. The overlap is open 91%, 95% and 96% of the time, Tokyo and
   off hours far less.
-- Research at a flat 41 points: 6%, 13% and 29%. The overlap carries most of it
-  (25%, 47%, 75%).
-- Validation (2025, gold moved more) is open far more often: 81%, 92%, 98% at
-  its own spread and 42%, 60%, 82% at 41 points.
-- Reading: at today's cost a 3-minute scalp is only worth considering for a
-  few percent of the time, almost all in the overlap. Opening the gate is
-  necessary, not sufficient: direction still needs an edge. Expected move is a
-  random walk estimate. Slippage is a guess. Not a backtest.
+- Research at a flat 41 points: 19%, 33% and 58%. The overlap carries most of
+  it (60%, 78%, 91%).
+- Validation (2025, gold moved more) is open far more often: 96%, 99%, 99% at
+  its own spread and 70%, 84%, 96% at 41 points.
+- Reading: at today's cost a 3-minute scalp passes the gate about a fifth of the
+  time, mostly in the overlap. Opening the gate is necessary, not sufficient:
+  direction still needs an edge. Expected move is a random walk estimate.
+  Slippage is a guess. Not a backtest. The S001 v0.3 rejection used 3 times and
+  was not rerun at 2.
 
 **Result, session and news-day cost 2026-11-27** (`scripts/session_report.py`,
 `research/session_cost.py`, research and validation only, record

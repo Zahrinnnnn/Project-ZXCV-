@@ -13,7 +13,7 @@ import pandas as pd
 
 from zxcv.research.features import bar_features
 
-MIN_RATIO = 3.0          # expected move must be at least 3 times the round-trip cost
+MIN_RATIO = 2.0          # expected move must be at least 2 times the round-trip cost (was 3 until the user changed it)
 WIDE_MULTIPLE = 1.5      # spread above 1.5 times its recent median: wide, no trade
 ABNORMAL_MULTIPLE = 3.0  # above 3 times: abnormal, no trade
 BASELINE_BARS = 1_440    # about one trading day of M1 bars, the spread's recent median
