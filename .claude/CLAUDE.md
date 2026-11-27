@@ -82,7 +82,7 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
 | `src/zxcv/research/shape.py`, `scripts/shape_study.py`, `scripts/shape_study_gated.py` | S001 step 0: reversal by move size, research period only. The gated script is v0.3 with the spread gate |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
-| `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code |
+| `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 rejected, S002 (compression breakout) drafted and waiting for approval |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
 | `tests/` | 118 tests. Fake MT5, no real terminal |
