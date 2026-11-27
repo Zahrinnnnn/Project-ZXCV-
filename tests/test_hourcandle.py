@@ -57,3 +57,36 @@ def test_z_uses_only_earlier_candles():
     z_full = candle_table(m1).loc[t, "z"]
     z_cut = candle_table(m1[m1.index < t + pd.Timedelta(minutes=5)]).loc[t, "z"]
     assert np.isclose(z_full, z_cut)
+
+
+def arrays(n=80, price=100.0, spread=0.3):
+    o = np.full(n, price)
+    return o, o.copy(), o.copy(), np.full(n, spread)
+
+
+def test_rr_buy_target_is_twice_stop_and_stop_loses_r():
+    from zxcv.research.hourcandle import simulate_rr
+    from zxcv.research.volstructures import SLIP_IN
+    o, h, l, sp = arrays()
+    h[5] = 100 + 0.3 + SLIP_IN + 4.0 + 0.01
+    assert simulate_rr("conservative", 1, 2, 2.0, o, h, l, sp) == (4.0, "tp")
+    l[3] = 100 + 0.3 + SLIP_IN - 2.0 - 0.01
+    assert simulate_rr("conservative", 1, 2, 2.0, o, h, l, sp) == (-2.0, "sl")
+
+
+def test_rr_same_bar_rule_and_time_exit():
+    from zxcv.research.hourcandle import simulate_rr
+    o, h, l, sp = arrays()
+    h[4], l[4] = 110.0, 90.0
+    assert simulate_rr("conservative", 1, 2, 2.0, o, h, l, sp)[1] == "sl"
+    assert simulate_rr("optimistic", 1, 2, 2.0, o, h, l, sp)[1] == "tp"
+    o, h, l, sp = arrays()
+    pnl, how = simulate_rr("conservative", -1, 2, 2.0, o, h, l, sp)
+    assert how == "time" and pnl < 0                     # flat price, a sell pays spread and both slippages
+
+
+def test_rr_trades_skips_r_under_cost_and_keeps_big_candle():
+    from zxcv.research.hourcandle import rr_trades
+    m1 = make_bars(after=0.0)
+    assert len(rr_trades(m1, 2.0, 0.01, 0.47, "conservative")) == 1       # body 5, R 2.5
+    assert len(rr_trades(m1, 2.0, 0.01, 3.0, "conservative")) == 0        # R 2.5 under a cost of 3

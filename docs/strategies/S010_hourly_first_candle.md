@@ -61,3 +61,28 @@ Record: `results/2026-11-27_s010_hourly_first_candle_step0.json`. Script: `scrip
 
 **Rejected at step 0.** No cell passes. Medium has under 1,000 trades and a negative net in every cell. Big is positive net at 10 and 15 minutes, but on 202 trades the day-level t is near zero and the gross sits well under the random-direction placebo 95th percentile: it is noise at that sample size. Reversal is negative in every cell. By hour and by session the means swing from -$5.9 to +$2.7 on 4 to 79 trades each: noise, not selected.
 Reading: the start of the hour is no different from the S003 finding. Gross continuation is small and positive but never clears cost or noise. Not run on validation (per the spec, only after a pass).
+
+## 8. Version 0.2: 1:2 risk to reward instead of a fixed hold (2026-11-27, written before the run)
+
+User request: "rather than hold do 1:2rr". Same signal, same two sizes, same entry (the :05 open, buy at ask plus 5 points, sell at bid minus 5 points). Only the exit changes. Versions tried becomes 2.
+
+- **Stop (R):** half the first candle's body, measured from the entry price, against the trade. (Price going back through the middle of the first candle voids the idea.)
+- **Target:** 2R in the trade's direction from entry. Stop and target fill at their level, no slippage (measured 286 of 286).
+- **Time exit:** if neither is hit, exit at the market 60 minutes after entry (the chart the user showed ran about an hour). Exit pays 8 points slippage and the spread on a sell.
+- **Skip:** R under one round-trip cost ($0.47), because a target under twice cost is below the gate minimum. Also all the skips in section 3.
+- **Same-bar rule:** a bar that touches both levels counts as the stop (conservative). The optimistic rule is printed, not used for the verdict.
+- **Net:** the result of each trade already includes spread and slippage (they are in the entry and exit prices). No second cost is taken off.
+- **Pass bar:** section 5 items 1 to 5, applied to two cells (medium, big), conservative rule. Item 5 is the placebo: the same hours with a random side, every draw re-simulated with the same R, 500 draws, net must beat the 95th percentile. The 1,000-trade floor stays, so medium (825 trades in v0.1, fewer after the R skip) cannot pass on count and would be reported as not enough data.
+- Also printed: share of trades ending at target, stop and time, average R in dollars, how many were skipped.
+- A random walk with 1:2 gives a target hit rate near 33% before cost, so the rule alone changes nothing about the edge. It only changes the shape (many small losses, fewer larger wins).
+
+### Result of version 0.2 (2026-11-27, research period, step 0)
+
+Record: `results/2026-11-27_s010_v02_rr_step0.json`. Script: `scripts/hourcandle_rr_study.py`. Net includes all costs.
+
+| Level | Trades | Net per trade | Day t | Halves (Jan-Mar / Apr-Jun) | Placebo p95 | Ends: target / stop / time |
+|-------|--------|---------------|-------|----------------------------|-------------|----------------------------|
+| medium | 807 | -0.022 | +1.18 | +0.32 / -0.33 | +0.06 | 31% / 67% / 2% |
+| big | 201 | +0.219 | +0.28 | +0.53 / -0.07 | +0.60 | 31% / 62% / 6% |
+
+**Rejected at step 0.** Under the 1,000-trade floor, t far under 3.0, one half negative in both cells, and big sits under the placebo bar. The optimistic same-bar rule gives the same net (-0.016, +0.219), so the bar-order rule is not the cause. Target is hit 31% of the time, about the one-in-three a random walk gives for 1:2, so the entry adds nothing to the hit rate. Not run on validation.

@@ -5,7 +5,7 @@
 A research-first quant system for **XAUUSD**, built in Python on MetaTrader 5. It does not assume gold can be beaten. It tests whether it can, with the costs left in.
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-138%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-141%20passing-2ea44f)
 ![Mode](https://img.shields.io/badge/mode-research%20only-blue)
 ![Orders](https://img.shields.io/badge/order%20code-none%20exists-critical)
 ![Phase](https://img.shields.io/badge/phase-3%20of%207-orange)

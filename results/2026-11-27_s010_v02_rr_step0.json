@@ -1,0 +1,81 @@
+{
+  "name": "s010_v02_rr_step0",
+  "run_at_utc": "2026-11-27T15:50:57+00:00",
+  "code": {
+    "commit": "9e722f5917155ba2e063b1e7aae3c53ad7ac55e5",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "cost": 0.47000000000000003,
+    "levels": {
+      "medium": 1.0,
+      "big": 2.0
+    },
+    "rr": 2.0,
+    "max_hold": 60
+  },
+  "results": {
+    "verdict": "REJECTED at step 0",
+    "cells": {
+      "medium": {
+        "trades": 807,
+        "net": -0.02208798017347392,
+        "t": 1.1794407231740107,
+        "days": 133,
+        "half1": 0.3232763157894947,
+        "half2": -0.32943793911007363,
+        "placebo_p95": 0.06001951672862025,
+        "optimistic_net": -0.015991325898381453,
+        "ends": {
+          "sl": 0.6716232961586122,
+          "tp": 0.3097893432465923,
+          "time": 0.01858736059479554
+        },
+        "checks": {
+          "net_above_zero": false,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      },
+      "big": {
+        "trades": 201,
+        "net": 0.21932835820893617,
+        "t": 0.2773922735768641,
+        "days": 106,
+        "half1": 0.5271134020618146,
+        "half2": -0.06774038461538313,
+        "placebo_p95": 0.6024266169154261,
+        "optimistic_net": 0.21932835820893617,
+        "ends": {
+          "sl": 0.6218905472636815,
+          "tp": 0.31343283582089554,
+          "time": 0.06467661691542288
+        },
+        "checks": {
+          "net_above_zero": true,
+          "t_above_bar": false,
+          "enough_trades": false,
+          "both_halves_positive": false,
+          "above_placebo_p95": false
+        }
+      }
+    }
+  },
+  "notes": ""
+}
