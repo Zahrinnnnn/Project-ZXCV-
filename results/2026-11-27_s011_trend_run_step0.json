@@ -1,0 +1,72 @@
+{
+  "name": "s011_trend_run_step0",
+  "run_at_utc": "2026-11-27T16:03:56+00:00",
+  "code": {
+    "commit": "759076240cf57ca2397ff6c648754a3eedb0edea",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "research": {
+      "sha256": "45acdb5948aa25fab73c8aef80539c62a8164618db436488e4eb2ec23d009187",
+      "rows": 174638,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "dataset_id": 3,
+    "cost": 0.47000000000000003
+  },
+  "results": {
+    "verdict": "REJECTED at step 0",
+    "A": {
+      "trades": 620,
+      "net": -1.0956935483873071,
+      "t": -0.4675715855081872,
+      "days": 124,
+      "half1": -1.6586990595612425,
+      "half2": -0.49901993355512975,
+      "win_rate": 0.3225806451612903,
+      "ends": {
+        "stop": 0.9919354838709677,
+        "time": 0.008064516129032258
+      },
+      "checks": {
+        "net_above_zero": false,
+        "t_above_bar": false,
+        "enough_trades": true,
+        "both_halves_positive": false,
+        "above_placebo_p95": false
+      },
+      "placebo_p95": 0.3080777999997808
+    },
+    "B": {
+      "trades": 1696,
+      "net": -0.4849825810996617,
+      "t": 0.6867599077005222,
+      "days": 119,
+      "half1": -0.5052009711819049,
+      "half2": -0.47200601515142626,
+      "win_rate": 0.36910377358490565,
+      "ends": {
+        "stop": 0.9811320754716981,
+        "time": 0.018278301886792452,
+        "both": 0.0005896226415094339
+      },
+      "checks": {
+        "net_above_zero": false,
+        "t_above_bar": false,
+        "enough_trades": true,
+        "both_halves_positive": false
+      },
+      "both_touched": 1,
+      "constant_d_net": -1.2493822098404384
+    }
+  },
+  "notes": ""
+}
