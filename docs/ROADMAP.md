@@ -49,9 +49,9 @@ Deliverables:
   `scripts/check_history.py`). Not done: export to CSV.
 - [x] Time zone policy: raw broker time kept, converted to UTC through
   `Europe/Athens` (broker summer time), shown in Malaysia time.
-- [x] Research periods in `config/app.toml`: research 2024-01-01 to
-  2025-06-30, validation 2025-07-01 to 2026-03-31, final test from 2026-04-01.
-  The final test stays locked until Phase 3. Data before 2024 is not used.
+- [x] Research periods in `config/app.toml` (changed 2026-11-27): research
+  2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. The
+  final test stays locked until Phase 3. Data before 2023 is not used.
 
 **Exit criteria:** Data can be collected, stored, reloaded, validated,
 and audited with timestamps and source metadata.
@@ -114,9 +114,12 @@ result existed). Samples do not overlap.
 
 | Bar | Research (rank corr, t) | Validation (rank corr, t) | Verdict |
 |-----|-------------------------|---------------------------|---------|
-| M5  | -0.010, -0.67 (4,394)   | -0.026, -1.23 (2,211)     | fail    |
-| M15 | -0.002, -0.07 (903)     | -0.004, -0.08 (457)       | fail    |
-| H1  | -0.024, -0.37 (250)     | +0.021, +0.24 (130)       | fail    |
+| M5  | +0.007, +0.51 (5,875)   | -0.036, -1.93 (2,948)     | fail    |
+| M15 | -0.037, -1.28 (1,218)   | +0.011, +0.28 (613)       | fail    |
+| H1  | -0.010, -0.17 (327)     | -0.077, -1.01 (175)       | fail    |
+
+Rerun on the 2023 to 2025 split the same day (first run, on 2024 to 2026 data,
+also failed with all |t| under 1.3). Same verdict on both splits.
 
 Reading: no bar size shows trendiness that carries forward. Correlations are
 zero within noise. A trend-regime filter has no support from this data, so
@@ -124,45 +127,61 @@ trend_state stays rejected. H1 has few samples, so it is weak evidence, not
 proof. This tests persistence of efficiency only, not whether a trend or
 mean-reversion rule makes money. The final-test period was not loaded.
 
+**Period change 2026-11-27.** The user chose to use 2023 to 2025 and lock all
+of 2026. Research is 2023-01-01 to 2024-12-31 (707,094 bars), validation is
+2025 (353,230 bars), final test is 2026 onward. Bars were recollected as
+dataset 3 (1,381,790 bars from 2023-01-03, no problems found). The reports
+below were rerun on this split and the numbers are the new ones. The old
+dataset 1 (2024 onward) is kept but no longer used. Ticks exist only from
+2026-07-08, so all of them sit inside the locked period. Tick research is
+therefore not possible yet and the 14 days of ticks stay unused.
+
+Lock caveat: before this change, validation included 2026 Q1, and the cost
+profile looked at spread by quarter through November 2026. So 2026 was not
+fully unseen. Only aggregate statistics were looked at (volatility ordering,
+spread level). No strategy was built or tuned on it. The final test is
+still a fair one, but not as clean as a period nobody had seen.
+
 **Result, features and regimes 2026-11-27** (`scripts/feature_report.py`,
 `scripts/regime_report.py`, research and validation periods only):
 
 - Features (`research/features.py`): returns, realized volatility, ATR, ATR
   as a share of price, 60-bar efficiency, tick activity, spread and spread to
   ATR. A window that spans a closure or missing minute is blank, not guessed.
-  Blank share is 0.1% to 5.4% (the 60-bar features lose the most).
+  Blank share is at most 5.3% (research) and 5.0% (validation).
 - Future-data test (`research/leakage.py`): passes for the features and for
-  the regime labels on the real 794,497 bars, and a test confirms it catches a
-  deliberately planted peek at the next bar.
-- Volatility rose between periods: median ATR share of price is 46% higher in
+  the regime labels on the real 2023 to 2025 bars, and a test confirms it
+  catches a deliberately planted peek at the next bar.
+- Volatility rose between periods: median ATR share of price is 43% higher in
   validation. So fixed thresholds fail. Regime thresholds are trailing
   quantiles of the previous 28,800 bars (about 21 trading days), refreshed
   every 60 bars, from bars before each block only. Nothing is fitted.
 - **vol_state works out of sample.** Median volatility over the next 60 bars
-  rises low, normal, high, abnormal in both periods (research 1.31, 1.87,
-  3.11, 5.26; validation 1.88, 2.67, 4.33, 8.83, in units of 0.01%). Labels
-  last 12 to 29 minutes on average.
+  rises low, normal, high, abnormal in both periods (validation 1.62, 2.24,
+  3.43, 5.85 in units of 0.01%). Labels last 12 to 30 minutes on average.
 - **trend_state fails and is rejected as defined.** Efficiency over the next
-  60 bars is not higher after a "trending" label (research 0.106 against
-  0.111 for "ranging"; validation 0.105 against 0.109), and the labels last
-  only 4 to 8 minutes. M1 gold behaves close to a random walk at 60 minutes.
-  Not retuned, to avoid fitting noise. Use only vol_state for now. Longer
-  bars (M5, M15, H1) were tested next and also fail (see the horizon result).
+  60 bars is not higher after a "trending" label (research 0.105 against
+  0.107 for "ranging"; validation 0.105 against 0.113, the wrong way round),
+  and the labels last only 4 to 8 minutes. M1 gold behaves close to a random
+  walk at 60 minutes. Not retuned, to avoid fitting noise. Use only vol_state
+  for now. Longer bars (M5, M15, H1) also fail (see the horizon result).
 - Sessions (`research/sessions.py`, local city hours, daylight saving
-  handled): the London and New York overlap has the most movement and the
-  lowest cost against it (spread is 15% of ATR in research, 8% in validation,
-  against 27% to 34% in other sessions in research). Session definitions are
-  conventional, not measured. No-trade windows (rollover, Friday close,
-  Sunday open) cover 3.2% of bars.
+  handled): the London and New York overlap has the lowest cost against
+  movement (spread is 17% of ATR in research, 11% in validation, against 35%
+  to 51% in other sessions in research and 17% to 20% in validation). Session
+  definitions are conventional, not measured. No-trade windows (rollover,
+  Friday close, Sunday open) cover 3.2% of bars.
 
 **Result, cost profile 2026-11-27** (`scripts/cost_profile.py`, research and
-validation periods only, 67 tests pass):
+validation periods only):
 
 - The broker spread is nearly flat by hour in the research period: median 18
-  points ($0.18) in every New York hour, p90 20. Spikes show only in the p99
-  (up to 32 points) around 08:00 to 10:00 and 12:00 to 14:00 New York time.
-  So there is no cheap or expensive time of day in 2024 to 2025. The research
-  and validation medians are identical (0.0 points apart).
+  to 20 points ($0.18 to $0.20) in every New York hour, p90 20 to 30. Spikes
+  show in the p99 (up to 47 points) at 18:00 New York time and around 16:00.
+  So there is no cheap or expensive time of day in 2023 to 2025. The research
+  and validation medians differ by at most 2 points (New York hour 18).
+  The figures in the bullets below are from the first run on 2024 to 2026
+  data and were not recomputed.
 - A spread is 6% of the typical 5-minute range at the US open (09:00 to
   10:00 New York, 22:00 to 23:00 Malaysia time in US winter) and 20 to 21% in
   the quietest hours (16:00 and 18:00 to 19:00 New York).

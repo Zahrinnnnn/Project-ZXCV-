@@ -40,7 +40,7 @@ Raw rows keep the broker's own server time, exactly as MT5 reports it. Reports c
 ## Settings
 
 - `config/app.toml`: mode, symbol, log level, database path, time zones. Only `research` and `simulation` are accepted. Anything else stops startup.
-- `config/app.toml` also holds the research periods: research 2024-01-01 to 2025-06-30, validation to 2026-03-31, final test after that. The final test is locked until Phase 3. Nothing before `data_start` is used.
+- `config/app.toml` also holds the research periods: research 2023-01-01 to 2024-12-31, validation 2025, final test from 2026-01-01. The final test is locked until Phase 3. Nothing before `data_start` is used.
 - `.env`: `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER`, `ZXCV_DB_PATH` (keep the database out of OneDrive, for example `C:\ZXCV-data\zxcv.db`). Never commit this file.
 
 ## What the inspection script does and does not do

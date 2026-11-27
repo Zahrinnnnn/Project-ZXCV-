@@ -3,7 +3,7 @@
 ## Product Requirements Document (PRD) and Technical Blueprint
 
 **Document status:** Living specification. Implementation in progress: Phase 0 and Phase 1 built (see section 5.1 and `ROADMAP.md`)\
-**Version:** 0.2 (2026-11-27, see document history at the end)\
+**Version:** 0.3 (2026-11-27, see document history at the end)\
 **Project type:** Retail quantitative trading system\
 **Primary instrument:** XAUUSD (Gold)\
 **Core stack:** Python + MetaTrader 5 (MT5)\
@@ -535,17 +535,17 @@ Never assume the broker's server timezone equals Malaysia time or UTC.
 - Times are shown to the user in Malaysia time (`Asia/Kuala_Lumpur`, UTC+8, no summer time).
 - Sessions (Tokyo, London, New York) will be defined in each city's local time so summer time is handled. The gold market reopens Monday 07:00 Malaysia time while the US is on winter time, and 06:00 while it is on summer time.
 
-### Research periods (decided 2026-11-27)
+### Research periods (decided 2026-11-27, changed the same day)
 
-Only data from 2024-01-01 is used. Periods are UTC dates in `config/app.toml`:
+Only data from 2023-01-01 is used. Periods are UTC dates in `config/app.toml`:
 
 | Period | Dates | Use |
 |--------|-------|-----|
-| Research | 2024-01-01 to 2025-06-30 | Feature and strategy development |
-| Validation | 2025-07-01 to 2026-03-31 | Checking choices made in research |
-| Final test | 2026-04-01 onward | Locked. Not looked at until Phase 3 and a human decision |
+| Research | 2023-01-01 to 2024-12-31 | Feature and strategy development |
+| Validation | 2025-01-01 to 2025-12-31 | Checking choices made in research |
+| Final test | 2026-01-01 onward | Locked. Not looked at until Phase 3 and a human decision |
 
-Ticks are kept for the last 14 days only, so tick-based features are exploratory, not evidence.
+The broker serves ticks only from 2026-07-08, all inside the locked period. So tick research is not possible until a different split or more collected ticks. Before this split, 2026 Q1 was part of validation and 2026 spreads were looked at in aggregate, so the final test is not fully unseen.
 
 ### Data retention
 
@@ -1043,4 +1043,5 @@ A robust no-trade decision is a successful system decision.
 | Version | Date | Change |
 |---------|------|--------|
 | 0.1 | 2026-11-27 | Initial specification |
+| 0.3 | 2026-11-27 | Research periods changed to 2023 to 2025 with all of 2026 locked. Tick limit noted |
 | 0.2 | 2026-11-27 | Added build status per engine (5.1), time zone policy and research periods (section 9), decided technology (section 8), MVP status (section 17) and decision status (section 19). Roadmap moved to `ROADMAP.md`. Repository structure marked as a plan |

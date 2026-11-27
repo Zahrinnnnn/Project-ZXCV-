@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pandas as pd
 import pytest
@@ -9,7 +9,9 @@ from zxcv.data.storage import Storage
 from zxcv.research.costs import profile_stability, spread_profile
 from zxcv.research.data import ResearchDataError, load_bars
 
-CFG = Config("research", "XAUUSD", "INFO", None, None)  # periods: 2024-01-01 / 2025-06-30 / 2026-03-31
+# Fixed dates, so these tests check the logic and not whichever periods the project uses today.
+CFG = Config("research", "XAUUSD", "INFO", None, None,
+             data_start=date(2024, 1, 1), research_end=date(2025, 6, 30), validation_end=date(2026, 3, 31))
 
 
 def server_epoch(year, month, day, hour=0, minute=0):
