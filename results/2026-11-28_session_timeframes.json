@@ -1,0 +1,263 @@
+{
+  "name": "session_timeframes",
+  "run_at_utc": "2026-11-28T00:49:48+00:00",
+  "code": {
+    "commit": "edebb27c89b2cbe05feb827b80405f24e28b7d40",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "m1": {
+      "sha256": "cde3c51d28937e44ad0cc11d030706d720a00fa1f2b8cf06dd4e67d550e0d75e",
+      "rows": 321854,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-11-27T19:44:00+00:00"
+    }
+  },
+  "params": {
+    "sizes": [
+      5,
+      15,
+      30
+    ],
+    "periods": "research+validation"
+  },
+  "results": {
+    "M5": {
+      "tokyo": {
+        "hours": 16920,
+        "share_of_hours": 0.27171120246659813,
+        "share_of_movement": 0.27268927281889815,
+        "range_usd": 6.059252364066193,
+        "median_range": 4.770000000000437,
+        "abs_move_usd": 3.043614066193857,
+        "mean_move_usd": -0.016283096926709983,
+        "t_drift": -0.44438472896093434,
+        "up_share": 0.49403073286052007,
+        "lag1_autocorr": 0.02875039326058145,
+        "spread_pts": 34.0,
+        "range_per_spread": 17.821330482547626,
+        "variance_ratio": 0.9259711972023843
+      },
+      "london": {
+        "hours": 13859,
+        "share_of_hours": 0.2225558838643371,
+        "share_of_movement": 0.19211363938548104,
+        "range_usd": 5.264394977992641,
+        "median_range": 4.210000000000036,
+        "abs_move_usd": 2.6178706977415405,
+        "mean_move_usd": -0.006483151742549141,
+        "t_drift": -0.17832908032598693,
+        "up_share": 0.4949852081679775,
+        "lag1_autocorr": -0.015704674130830057,
+        "spread_pts": 34.0,
+        "range_per_spread": 15.483514641154825,
+        "variance_ratio": 1.0167898732237315
+      },
+      "london_ny_overlap": {
+        "hours": 10110,
+        "share_of_hours": 0.16235226104830422,
+        "share_of_movement": 0.2337899498406505,
+        "range_usd": 8.745304648862513,
+        "median_range": 6.960000000000036,
+        "abs_move_usd": 4.367134520276957,
+        "mean_move_usd": -0.10739169139465782,
+        "t_drift": -1.6109487216861849,
+        "up_share": 0.4942631058358061,
+        "lag1_autocorr": 0.016817754172676173,
+        "spread_pts": 34.0,
+        "range_per_spread": 25.72148426136033,
+        "variance_ratio": 0.9308470572975341
+      },
+      "new_york": {
+        "hours": 13920,
+        "share_of_hours": 0.223535457348407,
+        "share_of_movement": 0.1974082579846994,
+        "range_usd": 5.404982040229881,
+        "median_range": 4.009999999999309,
+        "abs_move_usd": 2.678230603448277,
+        "mean_move_usd": -0.0386889367816077,
+        "t_drift": -1.0196887513416781,
+        "up_share": 0.4899425287356322,
+        "lag1_autocorr": -0.00864257469088115,
+        "spread_pts": 34.0,
+        "range_per_spread": 15.89700600067612,
+        "variance_ratio": 0.9976909937881817
+      },
+      "off_hours": {
+        "hours": 7463,
+        "share_of_hours": 0.11984519527235354,
+        "share_of_movement": 0.10399887997027085,
+        "range_usd": 5.286309794988604,
+        "median_range": 4.050000000000182,
+        "abs_move_usd": 2.6317044084148464,
+        "mean_move_usd": 0.08264370896422728,
+        "t_drift": 1.6101381096943512,
+        "up_share": 0.5075706820313547,
+        "lag1_autocorr": -0.019583670825850174,
+        "spread_pts": 34.0,
+        "range_per_spread": 15.547969985260599,
+        "variance_ratio": 0.6710594213655479
+      }
+    },
+    "M15": {
+      "tokyo": {
+        "hours": 5640,
+        "share_of_hours": 0.27172865677394487,
+        "share_of_movement": 0.2788146708724532,
+        "range_usd": 10.780494680851062,
+        "median_range": 8.415000000000191,
+        "abs_move_usd": 5.459386524822698,
+        "mean_move_usd": -0.05099999999999441,
+        "t_drift": -0.4446840680844324,
+        "up_share": 0.49645390070921985,
+        "lag1_autocorr": -0.006386898727767494,
+        "spread_pts": 34.0,
+        "range_per_spread": 31.707337296620768,
+        "variance_ratio": 1.0079440301251892
+      },
+      "london": {
+        "hours": 4619,
+        "share_of_hours": 0.2225380612834843,
+        "share_of_movement": 0.18771976132599077,
+        "range_usd": 9.281675687378224,
+        "median_range": 7.410000000000309,
+        "abs_move_usd": 4.488170599696904,
+        "mean_move_usd": -0.018445550985058415,
+        "t_drift": -0.16828869846946415,
+        "up_share": 0.5059536696254601,
+        "lag1_autocorr": -0.0961447428028353,
+        "spread_pts": 34.0,
+        "range_per_spread": 27.299046139347716,
+        "variance_ratio": 1.0267657018403715
+      },
+      "london_ny_overlap": {
+        "hours": 3370,
+        "share_of_hours": 0.16236269030641742,
+        "share_of_movement": 0.23755009161485288,
+        "range_usd": 15.525183976261133,
+        "median_range": 12.400000000000318,
+        "abs_move_usd": 7.78453412462909,
+        "mean_move_usd": -0.3177685459940648,
+        "t_drift": -1.5348270279677332,
+        "up_share": 0.49584569732937683,
+        "lag1_autocorr": 0.07048896518030277,
+        "spread_pts": 34.0,
+        "range_per_spread": 45.662305812532736,
+        "variance_ratio": 0.997610072960489
+      },
+      "new_york": {
+        "hours": 4640,
+        "share_of_hours": 0.22354981692040857,
+        "share_of_movement": 0.1930129130082225,
+        "range_usd": 9.536711206896548,
+        "median_range": 7.1599999999998545,
+        "abs_move_usd": 4.593838362068968,
+        "mean_move_usd": -0.12287715517240763,
+        "t_drift": -1.1153767203378955,
+        "up_share": 0.49310344827586206,
+        "lag1_autocorr": 0.010849820435571016,
+        "spread_pts": 34.0,
+        "range_per_spread": 28.04915060851926,
+        "variance_ratio": 0.9345754184552798
+      },
+      "off_hours": {
+        "hours": 2487,
+        "share_of_hours": 0.11982077471574484,
+        "share_of_movement": 0.1029025631784806,
+        "range_usd": 9.354431041415358,
+        "median_range": 7.240000000000691,
+        "abs_move_usd": 4.569384800965013,
+        "mean_move_usd": 0.2484439083232802,
+        "t_drift": 1.6776423739105253,
+        "up_share": 0.5034177724165662,
+        "lag1_autocorr": 0.028265144240558426,
+        "spread_pts": 34.0,
+        "range_per_spread": 27.51303247475105,
+        "variance_ratio": 0.6205355363833822
+      }
+    },
+    "M30": {
+      "tokyo": {
+        "hours": 2820,
+        "share_of_hours": 0.2757137270238561,
+        "share_of_movement": 0.2800372999384348,
+        "range_usd": 15.451712765957446,
+        "median_range": 12.140000000000327,
+        "abs_move_usd": 7.647219858156018,
+        "mean_move_usd": -0.10212056737587653,
+        "t_drift": -0.4492482298626151,
+        "up_share": 0.48900709219858157,
+        "lag1_autocorr": -0.030338976147812627,
+        "spread_pts": 34.0,
+        "range_per_spread": 45.446214017521896,
+        "variance_ratio": 0.9899035973184686
+      },
+      "london": {
+        "hours": 2309,
+        "share_of_hours": 0.2257528353539304,
+        "share_of_movement": 0.18841793020143216,
+        "range_usd": 13.147314854915551,
+        "median_range": 10.38000000000011,
+        "abs_move_usd": 6.283984408835002,
+        "mean_move_usd": -0.03657860545690895,
+        "t_drift": -0.17902788616136184,
+        "up_share": 0.5036812472932005,
+        "lag1_autocorr": 0.007619020426226935,
+        "spread_pts": 34.0,
+        "range_per_spread": 38.6685731026928,
+        "variance_ratio": 0.891778272615742
+      },
+      "london_ny_overlap": {
+        "hours": 1685,
+        "share_of_hours": 0.1647438404380133,
+        "share_of_movement": 0.23977429927240176,
+        "range_usd": 22.32016617210684,
+        "median_range": 18.0,
+        "abs_move_usd": 10.958207715133524,
+        "mean_move_usd": -0.6433946587537154,
+        "t_drift": -1.5032424192368172,
+        "up_share": 0.486646884272997,
+        "lag1_autocorr": 0.0005624028341766192,
+        "spread_pts": 34.0,
+        "range_per_spread": 65.64754756502012,
+        "variance_ratio": 1.0658467252015713
+      },
+      "new_york": {
+        "hours": 2259,
+        "share_of_hours": 0.22086429409464217,
+        "share_of_movement": 0.19204884364866762,
+        "range_usd": 13.778224878264707,
+        "median_range": 10.300000000000182,
+        "abs_move_usd": 6.546848162903945,
+        "mean_move_usd": -0.18002213368746794,
+        "t_drift": -0.7983511210987787,
+        "up_share": 0.48428508189464364,
+        "lag1_autocorr": 0.014760933821006787,
+        "spread_pts": 34.0,
+        "range_per_spread": 40.52419081842561,
+        "variance_ratio": 0.9531195872466872
+      },
+      "off_hours": {
+        "hours": 1155,
+        "share_of_hours": 0.11292530308955807,
+        "share_of_movement": 0.09972162693906361,
+        "range_usd": 13.544121212121201,
+        "median_range": 10.460000000000036,
+        "abs_move_usd": 6.648813852813843,
+        "mean_move_usd": 0.4631861471861657,
+        "t_drift": 1.5207148945494338,
+        "up_share": 0.5168831168831168,
+        "lag1_autocorr": 0.06260594069939251,
+        "spread_pts": 34.0,
+        "range_per_spread": 39.83565062388588,
+        "variance_ratio": 0.6095375352929375
+      }
+    }
+  },
+  "notes": ""
+}

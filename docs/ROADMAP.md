@@ -1,5 +1,10 @@
 # Project ZXCV Roadmap
 
+> **Project abandoned 2026-11-28 (user decision).** No strategy survived cost and validation across seventeen ideas and
+> searches, from seconds to four-hour holds. Phases 0 to 2 are built. Phase 3 stopped with no backtester because none
+> earned one. Phases 4 to 7 (risk, execution, paper and live trading) are cancelled and nothing was built for them. The
+> phase blocks below are kept as the record. Reopening needs the user's say.
+
 Split out of `Project_ZXCV_PRD.md` section 15. The PRD stays the source for scope and rules. This file tracks phases only.
 
 ### Phase 0: Project foundation
@@ -424,6 +429,71 @@ baseline strategy. - Out-of-sample and walk-forward reports.
 **Exit criteria:** The strategy has a documented result, including
 costs, sample size, drawdown, uncertainty, and limitations. Passing is
 not guaranteed.
+
+**Result, S017 intraday regime detector (bullish, bearish, ranging), 2026-11-28 (rejected).** Two statistical models on
+M15 bars from M1 (dataset 4), fitted or set on 2025 and tested on 2026 with frozen numbers. H: three-state Gaussian hidden
+Markov model on volatility-standardised returns, forward filter only. T: t-statistic of the 16-bar (4-hour) slope of log
+price, bullish above +2, bearish below -2. Test: does the label predict the next hour (hourly samples, day totals for t,
+bar t above 2.3) and is ranging less efficient next hour. H found size states, not direction (rare high-volatility
+"bearish" state, 90 to 106 samples a year). T has stable labels but no prediction: pooled direction edge +0.45 bp (2025,
+t 1.07) and +0.06 bp (2026, t 0.10). Ranging is not choppier than the others (efficiency 0.50 to 0.52 everywhere). Labels
+describe the last 4 hours and say nothing about the next one. Spec `docs/strategies/S017_intraday_regime.md`, record
+`results/2026-11-28_regime_models.json`. Versions tried: 1. Rerun with `statsmodels` Markov switching in place of the numpy hidden Markov model gave the same result
+(2026 pooled edge -1.08 bp, t -1.47), so the code was not the cause.
+
+**Result, S016 intraday search, 1-hour hold or 1:1.5, 2025 search and 2026 test, 2026-11-28 (rejected).** M1 bars
+from 2025-01-02 recollected from HFM as dataset 4. 32 signals with two exits each, 64 tries: each broker-clock hour
+(side learned on 2025), London and New York 30-minute opening range follow and fade, Asian range at London follow and
+fade, prior-day high and low break and sweep. Cost $0.47. Screen on 2025 (150 trades, t above 3.0, both halves positive):
+none passed. Best: hour 22 broker time long (15:00 New York), 1-hour hold, 228 trades, net +$0.87, t 2.02. That is about
+what the best of 64 random tries gives. Look only on 2026, not a pass: hour 22 long 207 trades, net +$0.32, t 0.27,
+halves +$2.06 / -$1.22. Its 1:1.5 version net +$0.04. Prior-day break 1:1.5 net -$0.57. All under the random-side 95th
+percentile. Gold rose about 50% in 2025, so a long-only hour gets some drift for free. Spec
+`docs/strategies/S016_intraday_search.md`, record `results/2026-11-28_intraday_search.json`. Versions tried: 1.
+
+**Result, S015 OU mean reversion, M15 signal, M5 entry, 2026-11-28 (not enough trades, no pass).** OU fit on the
+last 64 M15 closes, fade when price is 2 or more spread units from the centre and the half-life is 2 to 16 bars,
+enter on the first M5 bar that closes back toward the centre. Version A (1-hour hold): 65 trades, net -$4.36, t -1.37,
+wins 48%. Version B (stop 1 ATR, target 1.5 ATR, 1-hour cap): 86 trades, net -$1.92, t -0.97, wins 37%. Both under the
+300-trade floor, both negative in net and far below the random-side 95th percentile only because the samples are tiny
+(random-side 95th percentile +$4.2 and +$2.8). A stretch of 2 or more happens on 4.9% of bars, and clusters, so one
+trade at a time leaves few trades. No claim either way. Loosening the stretch or the half-life would be a new
+version, only with the user's say. Spec `docs/strategies/S015_ou_reversion.md`, record `results/2026-11-28_ou_reversion.json`.
+**v0.2 (stretch 1.5, user's say, bar written first, t bar 2.5):** still under 300 trades. A: 206 trades, net -$2.65,
+t -2.14, wins 46%, both halves negative, random-side mean -$0.42. B: 268 trades, net -$1.17, t -1.19, wins 42%, both
+halves negative, random-side mean -$0.15. Both lose more than random sides, so stretches did not snap back at 1 hour
+(a lean to continuation, not tested as an idea). Verdict: not enough trades, no edge seen, the idea stops here as the
+spec said. Record `results/2026-11-28_ou_reversion_v02.json`.
+
+**Result, S014 intraday momentum with a 4-hour hold, 2026-11-28 (rejected at step 0).** Daily momentum made
+intraday: H1 bars, direction from the last 4, 12 or 24 hours, fixed 4-hour hold, no stop, volatility-scaled, cost 1.2
+bp round trip. Research 2018-04 to 2022-12, 7,091 trades each. Gross +0.23, +0.11, +0.11 bp against a 1.2 bp cost, net
+-0.97, -1.09, -1.09 bp, t -3.04, -2.54, -2.99. Every year negative, both halves negative. Beats always-long (-1.30 bp)
+only because that is negative too, and is under the random-side 95th percentile. Validation not run. 2026 only
+(asked by the user, 1,353 trades, reported only, not unseen): L4 net -0.98 bp (t -0.46), L12 net +2.51 bp (t 1.54,
+both halves positive, above the placebo 95th percentile), L24 net -0.13 bp (t -0.46). L12 misses the t bar of 2.4
+and was negative in 2018 to 2022, so it is not a pass. 2025 only (asked by the user; inside the validation window,
+so that look is now used, reported only): 1,489 trades, L4 net -0.18 bp, L12 -0.41 bp (t -0.64), L24 +0.31 bp (t 0.81);
+always long +1.36 bp. The best lookback changes every period (L12 in 2026, L24 in 2025, none in 2018 to 2022), the
+sign of a result that is noise. Spec
+`docs/strategies/S014_intraday_momentum_4h.md`, record `results/2026-11-28_intraday_momentum.json`.
+
+**Result, S013 volatility-scaled momentum on M15, 2026-11-28 (rejected at step 0).** Enter with an 8-bar move of at
+least 1 normalised unit, stop at 1 ATR, target 1.5 or 2 times that, 4-hour cap, research period only. 1:1.5: 614
+trades, net -$1.78, t -2.15, wins 39%. 1:2: 551 trades, net -$2.23, t -2.50, wins 32%. Both halves negative, both
+under the random-side 95th percentile (+$0.43 and +$0.41). Win rates are what a random walk gives for those ratios.
+The random-side runs average -$0.67 and -$0.90, below one cost, because the same-bar rule assumes the stop first.
+Momentum entries lose more than random ones, a small lean to reversal. Spec: `docs/strategies/S013_vol_scaled_momentum_m15.md`,
+record `results/2026-11-28_momentum_rr.json`. Not run on validation.
+
+**Result, S012 trend or reversal after a bar, 2026-11-28 (rejected at step 0).** After a finished M5, M15 or M30
+bar, trade the next bar with it (trend) or against it (reversal), by session, all bars or big moves only. 60 cells,
+research period only, cost $0.47. Pass bar (1,000 trades, net above 0, day-level t above 3.3, both halves positive)
+written in `docs/strategies/S012_trend_vs_reversal.md` before the run. None passed. Gross before cost is between
+-$1.34 and +$0.66 per trade, mostly under $0.20 at M5, so no cell reaches the cost. The best net cells have under
+350 trades and t under 1.2. Validation not run. Record: `results/2026-11-28_persistence_edge.json`. Also added
+descriptive session studies: `scripts/session_behavior.py` (H1, 2024 to 2026) and `scripts/session_timeframes.py`
+(M5, M15, M30, 2026).
 
 **Result, second laptop setup and cost checks 2026-11-28.** The HFM database was rebuilt on a new
 machine (M1 321,854 bars from 2026-01-01, D1 and H1 from 2017). V001 was rerun there and

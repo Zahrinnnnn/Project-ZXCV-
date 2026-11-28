@@ -1,5 +1,15 @@
 # Handover: Project ZXCV (2026-11-28)
 
+**PROJECT ABANDONED (user decision, 2026-11-28).** Research found no strategy that beats cost on XAUUSD at any hold from
+seconds to four hours. Seventeen ideas or searches were tried and none passed (S001 to S004, S007 to S017, several with more
+than one version). No code is live, no order code exists, and nothing trades. Do not restart work unless the user says so.
+The repo stays as a record: data tools, cost model, the V001 volatility forecast (passed, gives size and not direction),
+the regime labels, and every spec and result. The sections below describe the state at the point of stopping. Their
+"What to do next" list is for the case the user reopens the project. Latest work not listed below: S012 to S017 (trend
+versus reversal, volatility-scaled momentum, intraday momentum, OU mean reversion, a 64-try intraday search on 2025 and 2026,
+intraday regime detectors). All rejected. Details are in the decisions log in `.claude/CLAUDE.md`. M1 bars from 2025 are
+dataset 4 in the database. `statsmodels` was added as a dependency for the S017 check. 172 tests pass.
+
 Second laptop (2026-11-28): set up with the HFM terminal and `C:\ZXCV-data\hfm.db` (M1 dataset 1, D1 dataset 2, H1 dataset 3). The old JustMarkets database was deleted. V001 reproduces here. Ticks are not collected on this laptop.
 
 Read this first in a new Claude Code session, then `.claude/CLAUDE.md` (project rules, mandatory skills, decisions log with every result) and `docs/ROADMAP.md` (phase status). This file is the short version.

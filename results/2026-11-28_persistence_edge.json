@@ -1,0 +1,578 @@
+{
+  "name": "persistence_edge",
+  "run_at_utc": "2026-11-28T00:57:47+00:00",
+  "code": {
+    "commit": "edebb27c89b2cbe05feb827b80405f24e28b7d40",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "m1": {
+      "sha256": "06298442d76fe70a07d11997a889925406c01a9c3fdcae98adb84b9a2750b223",
+      "rows": 173690,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "cost": 0.47,
+    "sizes": [
+      5,
+      15,
+      30
+    ],
+    "t_bar": 3.3,
+    "min_trades": 1000,
+    "spec": "S012 v0.1"
+  },
+  "results": {
+    "cells": {
+      "M5|all|tokyo|trend": {
+        "trades": 9132,
+        "gross": 0.06587056504598666,
+        "net": -0.40412943495401316,
+        "t_day": -7.328329726304888,
+        "net_first_half": -0.36384481634426996,
+        "net_second_half": -0.44503641580226483,
+        "passes": false
+      },
+      "M5|all|tokyo|reversal": {
+        "trades": 9132,
+        "gross": -0.06587056504598666,
+        "net": -0.5358705650459865,
+        "t_day": -9.711709711612075,
+        "net_first_half": -0.5761551836557296,
+        "net_second_half": -0.49496358419773484,
+        "passes": false
+      },
+      "M5|all|london|trend": {
+        "trades": 7431,
+        "gross": -0.04922486879289438,
+        "net": -0.5192248687928941,
+        "t_day": -9.256880188902196,
+        "net_first_half": -0.4676025150355404,
+        "net_second_half": -0.56927378743705,
+        "passes": false
+      },
+      "M5|all|london|reversal": {
+        "trades": 7431,
+        "gross": 0.04922486879289438,
+        "net": -0.42077513120710547,
+        "t_day": -7.4688759891092955,
+        "net_first_half": -0.4723974849644591,
+        "net_second_half": -0.37072621256294963,
+        "passes": false
+      },
+      "M5|all|london_ny_overlap|trend": {
+        "trades": 5510,
+        "gross": 0.0265662431941938,
+        "net": -0.44343375680580593,
+        "t_day": -4.746343569429964,
+        "net_first_half": -0.3390826648064155,
+        "net_second_half": -0.5566288308740057,
+        "passes": false
+      },
+      "M5|all|london_ny_overlap|reversal": {
+        "trades": 5510,
+        "gross": -0.0265662431941938,
+        "net": -0.4965662431941935,
+        "t_day": -5.297084599467563,
+        "net_first_half": -0.6009173351935837,
+        "net_second_half": -0.38337116912599384,
+        "passes": false
+      },
+      "M5|all|new_york|trend": {
+        "trades": 7343,
+        "gross": -0.0268323573471279,
+        "net": -0.49683235734712766,
+        "t_day": -10.235202222864698,
+        "net_first_half": -0.49486629526461084,
+        "net_second_half": -0.4987130295763404,
+        "passes": false
+      },
+      "M5|all|new_york|reversal": {
+        "trades": 7343,
+        "gross": 0.0268323573471279,
+        "net": -0.44316764265287184,
+        "t_day": -9.293594526349704,
+        "net_first_half": -0.44513370473538866,
+        "net_second_half": -0.4412869704236593,
+        "passes": false
+      },
+      "M5|all|off_hours|trend": {
+        "trades": 4045,
+        "gross": 0.040590852904820104,
+        "net": -0.4294091470951797,
+        "t_day": -5.3130362048342805,
+        "net_first_half": -0.40986918604650935,
+        "net_second_half": -0.4497677940434157,
+        "passes": false
+      },
+      "M5|all|off_hours|reversal": {
+        "trades": 4045,
+        "gross": -0.040590852904820104,
+        "net": -0.5105908529048199,
+        "t_day": -6.104672755335917,
+        "net_first_half": -0.5301308139534902,
+        "net_second_half": -0.4902322059565839,
+        "passes": false
+      },
+      "M5|big|tokyo|trend": {
+        "trades": 1715,
+        "gross": 0.1759883381924199,
+        "net": -0.2940116618075798,
+        "t_day": -1.9350613386699536,
+        "net_first_half": -0.03030487804877544,
+        "net_second_half": -0.5356201117318474,
+        "passes": false
+      },
+      "M5|big|tokyo|reversal": {
+        "trades": 1715,
+        "gross": -0.1759883381924199,
+        "net": -0.6459883381924195,
+        "t_day": -4.237352336669027,
+        "net_first_half": -0.9096951219512237,
+        "net_second_half": -0.4043798882681521,
+        "passes": false
+      },
+      "M5|big|london|trend": {
+        "trades": 1347,
+        "gross": -0.32691165553081386,
+        "net": -0.7969116555308137,
+        "t_day": -4.791187589873627,
+        "net_first_half": -0.8743500000000052,
+        "net_second_half": -0.7347121820615834,
+        "passes": false
+      },
+      "M5|big|london|reversal": {
+        "trades": 1347,
+        "gross": 0.32691165553081386,
+        "net": -0.14308834446918586,
+        "t_day": -0.9118510483963216,
+        "net_first_half": -0.0656499999999941,
+        "net_second_half": -0.2052878179384162,
+        "passes": false
+      },
+      "M5|big|london_ny_overlap|trend": {
+        "trades": 1976,
+        "gross": 0.1230161943319741,
+        "net": -0.3469838056680255,
+        "t_day": -1.9859496281779898,
+        "net_first_half": -0.3127254509018149,
+        "net_second_half": -0.38194274028630587,
+        "passes": false
+      },
+      "M5|big|london_ny_overlap|reversal": {
+        "trades": 1976,
+        "gross": -0.1230161943319741,
+        "net": -0.5930161943319737,
+        "t_day": -3.2823878222412484,
+        "net_first_half": -0.627274549098184,
+        "net_second_half": -0.5580572597136936,
+        "passes": false
+      },
+      "M5|big|new_york|trend": {
+        "trades": 1130,
+        "gross": -0.233628318584074,
+        "net": -0.7036283185840736,
+        "t_day": -3.71618358994824,
+        "net_first_half": -0.7778240740740657,
+        "net_second_half": -0.6038796680498105,
+        "passes": false
+      },
+      "M5|big|new_york|reversal": {
+        "trades": 1130,
+        "gross": 0.233628318584074,
+        "net": -0.2363716814159257,
+        "t_day": -1.1873862285647243,
+        "net_first_half": -0.16217592592593358,
+        "net_second_half": -0.3361203319501888,
+        "passes": false
+      },
+      "M5|big|off_hours|trend": {
+        "trades": 602,
+        "gross": 0.3764950166113049,
+        "net": -0.09350498338869478,
+        "t_day": -0.34455459633300545,
+        "net_first_half": -0.1983385579937104,
+        "net_second_half": 0.024664310954061398,
+        "passes": false
+      },
+      "M5|big|off_hours|reversal": {
+        "trades": 602,
+        "gross": -0.3764950166113049,
+        "net": -0.8464950166113047,
+        "t_day": -2.94280664566407,
+        "net_first_half": -0.7416614420062887,
+        "net_second_half": -0.964664310954061,
+        "passes": false
+      },
+      "M15|all|tokyo|trend": {
+        "trades": 3048,
+        "gross": 0.15304461942257935,
+        "net": -0.3169553805774203,
+        "t_day": -1.9698483293346456,
+        "net_first_half": -0.1556575520833435,
+        "net_second_half": -0.4808134920634664,
+        "passes": false
+      },
+      "M15|all|tokyo|reversal": {
+        "trades": 3048,
+        "gross": -0.15304461942257935,
+        "net": -0.623044619422579,
+        "t_day": -3.872164594381204,
+        "net_first_half": -0.7843424479166555,
+        "net_second_half": -0.45918650793653304,
+        "passes": false
+      },
+      "M15|all|london|trend": {
+        "trades": 2477,
+        "gross": -0.3385547032700783,
+        "net": -0.808554703270078,
+        "t_day": -5.634486084125386,
+        "net_first_half": -0.889803117309259,
+        "net_second_half": -0.7298251192368811,
+        "passes": false
+      },
+      "M15|all|london|reversal": {
+        "trades": 2477,
+        "gross": 0.3385547032700783,
+        "net": -0.1314452967299214,
+        "t_day": -0.9141455644318985,
+        "net_first_half": -0.05019688269074039,
+        "net_second_half": -0.21017488076311822,
+        "passes": false
+      },
+      "M15|all|london_ny_overlap|trend": {
+        "trades": 1838,
+        "gross": -0.08638737758432942,
+        "net": -0.5563873775843289,
+        "t_day": -1.5700826448642156,
+        "net_first_half": -0.8791004184100528,
+        "net_second_half": -0.20659863945576623,
+        "passes": false
+      },
+      "M15|all|london_ny_overlap|reversal": {
+        "trades": 1838,
+        "gross": 0.08638737758432942,
+        "net": -0.3836126224156702,
+        "t_day": -1.0830703321500967,
+        "net_first_half": -0.06089958158994573,
+        "net_second_half": -0.7334013605442329,
+        "passes": false
+      },
+      "M15|all|new_york|trend": {
+        "trades": 2366,
+        "gross": -0.0008537616229877717,
+        "net": -0.47085376162298737,
+        "t_day": -2.4264669407450628,
+        "net_first_half": -0.11414359861591672,
+        "net_second_half": -0.8116446280991642,
+        "passes": false
+      },
+      "M15|all|new_york|reversal": {
+        "trades": 2366,
+        "gross": 0.0008537616229877717,
+        "net": -0.4691462383770119,
+        "t_day": -2.434565161021478,
+        "net_first_half": -0.8258564013840826,
+        "net_second_half": -0.12835537190083535,
+        "passes": false
+      },
+      "M15|all|off_hours|trend": {
+        "trades": 1347,
+        "gross": 0.31408314773571483,
+        "net": -0.1559168522642848,
+        "t_day": -0.6149284371284787,
+        "net_first_half": -0.24043604651162664,
+        "net_second_half": -0.06767830045522383,
+        "passes": false
+      },
+      "M15|all|off_hours|reversal": {
+        "trades": 1347,
+        "gross": -0.31408314773571483,
+        "net": -0.7840831477357144,
+        "t_day": -3.0850328544251786,
+        "net_first_half": -0.6995639534883723,
+        "net_second_half": -0.8723216995447757,
+        "passes": false
+      },
+      "M15|big|tokyo|trend": {
+        "trades": 591,
+        "gross": 0.06798646362099572,
+        "net": -0.40201353637900383,
+        "t_day": -0.7657430386077637,
+        "net_first_half": 0.4784191176470469,
+        "net_second_half": -1.1527272727272353,
+        "passes": false
+      },
+      "M15|big|tokyo|reversal": {
+        "trades": 591,
+        "gross": -0.06798646362099572,
+        "net": -0.5379864636209952,
+        "t_day": -1.0248454277265957,
+        "net_first_half": -1.4184191176470458,
+        "net_second_half": 0.21272727272723588,
+        "passes": false
+      },
+      "M15|big|london|trend": {
+        "trades": 375,
+        "gross": -1.3407199999999926,
+        "net": -1.8107199999999923,
+        "t_day": -2.3521053489622696,
+        "net_first_half": -2.398648648648615,
+        "net_second_half": -1.238263157894755,
+        "passes": false
+      },
+      "M15|big|london|reversal": {
+        "trades": 375,
+        "gross": 1.3407199999999926,
+        "net": 0.8707199999999929,
+        "t_day": 1.1459577459490544,
+        "net_first_half": 1.4586486486486159,
+        "net_second_half": 0.29826315789475527,
+        "passes": false
+      },
+      "M15|big|london_ny_overlap|trend": {
+        "trades": 649,
+        "gross": 0.34246533127888673,
+        "net": -0.1275346687211126,
+        "t_day": -0.16144672930029902,
+        "net_first_half": 0.002716417910423232,
+        "net_second_half": -0.2664968152866045,
+        "passes": false
+      },
+      "M15|big|london_ny_overlap|reversal": {
+        "trades": 649,
+        "gross": -0.34246533127888673,
+        "net": -0.812465331278886,
+        "t_day": -1.0213892050215148,
+        "net_first_half": -0.9427164179104215,
+        "net_second_half": -0.6735031847133944,
+        "passes": false
+      },
+      "M15|big|new_york|trend": {
+        "trades": 352,
+        "gross": 0.6054545454545607,
+        "net": 0.13545454545456104,
+        "t_day": 0.22506892017465055,
+        "net_first_half": 0.6103932584269843,
+        "net_second_half": -0.3504022988505616,
+        "passes": false
+      },
+      "M15|big|new_york|reversal": {
+        "trades": 352,
+        "gross": -0.6054545454545607,
+        "net": -1.07545454545456,
+        "t_day": -1.7330476311578409,
+        "net_first_half": -1.5503932584269833,
+        "net_second_half": -0.5895977011494377,
+        "passes": false
+      },
+      "M15|big|off_hours|trend": {
+        "trades": 221,
+        "gross": 0.4573755656108553,
+        "net": -0.012624434389143966,
+        "t_day": -0.012817193193040083,
+        "net_first_half": -0.505702479338825,
+        "net_second_half": 0.5839999999999698,
+        "passes": false
+      },
+      "M15|big|off_hours|reversal": {
+        "trades": 221,
+        "gross": -0.4573755656108553,
+        "net": -0.9273755656108545,
+        "t_day": -0.9449891041780666,
+        "net_first_half": -0.4342975206611738,
+        "net_second_half": -1.5239999999999685,
+        "passes": false
+      },
+      "M30|all|tokyo|trend": {
+        "trades": 1524,
+        "gross": 0.4330118110236312,
+        "net": -0.03698818897636833,
+        "t_day": -0.10037483812235026,
+        "net_first_half": 0.20861979166668063,
+        "net_second_half": -0.2864947089947036,
+        "passes": false
+      },
+      "M30|all|tokyo|reversal": {
+        "trades": 1524,
+        "gross": -0.4330118110236312,
+        "net": -0.9030118110236307,
+        "t_day": -2.4505029000467315,
+        "net_first_half": -1.1486197916666794,
+        "net_second_half": -0.6535052910052954,
+        "passes": false
+      },
+      "M30|all|london|trend": {
+        "trades": 1240,
+        "gross": -0.16787096774193316,
+        "net": -0.6378709677419326,
+        "t_day": -1.797957689856494,
+        "net_first_half": -0.17029508196721593,
+        "net_second_half": -1.0906031746031661,
+        "passes": false
+      },
+      "M30|all|london|reversal": {
+        "trades": 1240,
+        "gross": 0.16787096774193316,
+        "net": -0.3021290322580663,
+        "t_day": -0.8532532912719193,
+        "net_first_half": -0.7697049180327827,
+        "net_second_half": 0.15060317460316708,
+        "passes": false
+      },
+      "M30|all|london_ny_overlap|trend": {
+        "trades": 919,
+        "gross": 0.3688900979325366,
+        "net": -0.10110990206746272,
+        "t_day": -0.19093867991831215,
+        "net_first_half": 0.21343096234309178,
+        "net_second_half": -0.4420408163265219,
+        "passes": false
+      },
+      "M30|all|london_ny_overlap|reversal": {
+        "trades": 919,
+        "gross": -0.3688900979325366,
+        "net": -0.8388900979325359,
+        "t_day": -1.582247134131169,
+        "net_first_half": -1.1534309623430905,
+        "net_second_half": -0.4979591836734768,
+        "passes": false
+      },
+      "M30|all|new_york|trend": {
+        "trades": 1081,
+        "gross": 0.3435800185013942,
+        "net": -0.1264199814986053,
+        "t_day": -0.3419993291806976,
+        "net_first_half": -0.038448598130814866,
+        "net_second_half": -0.21261904761905948,
+        "passes": false
+      },
+      "M30|all|new_york|reversal": {
+        "trades": 1081,
+        "gross": -0.3435800185013942,
+        "net": -0.8135800185013938,
+        "t_day": -2.200286305987682,
+        "net_first_half": -0.901551401869184,
+        "net_second_half": -0.7273809523809399,
+        "passes": false
+      },
+      "M30|all|off_hours|trend": {
+        "trades": 629,
+        "gross": 0.6562321144674245,
+        "net": 0.18623211446742488,
+        "t_day": 0.33300893947224947,
+        "net_first_half": 0.7159384615384825,
+        "net_second_half": -0.38006578947367303,
+        "passes": false
+      },
+      "M30|all|off_hours|reversal": {
+        "trades": 629,
+        "gross": -0.6562321144674245,
+        "net": -1.1262321144674239,
+        "t_day": -2.0164148951827325,
+        "net_first_half": -1.655938461538482,
+        "net_second_half": -0.5599342105263264,
+        "passes": false
+      },
+      "M30|big|tokyo|trend": {
+        "trades": 291,
+        "gross": -0.06797250859102848,
+        "net": -0.5379725085910279,
+        "t_day": -0.5587118922716938,
+        "net_first_half": -0.3418840579709652,
+        "net_second_half": -0.7148366013071625,
+        "passes": false
+      },
+      "M30|big|tokyo|reversal": {
+        "trades": 291,
+        "gross": 0.06797250859102848,
+        "net": -0.40202749140897076,
+        "t_day": -0.4157241389451237,
+        "net_first_half": -0.598115942029033,
+        "net_second_half": -0.22516339869283647,
+        "passes": false
+      },
+      "M30|big|london|trend": {
+        "trades": 188,
+        "gross": 1.9085638297872434,
+        "net": 1.438563829787244,
+        "t_day": 0.8276287955517182,
+        "net_first_half": 3.8730851063829586,
+        "net_second_half": -0.9959574468084721,
+        "passes": false
+      },
+      "M30|big|london|reversal": {
+        "trades": 188,
+        "gross": -1.9085638297872434,
+        "net": -2.3785638297872427,
+        "t_day": -1.3454880849823394,
+        "net_first_half": -4.81308510638296,
+        "net_second_half": 0.05595744680847275,
+        "passes": false
+      },
+      "M30|big|london_ny_overlap|trend": {
+        "trades": 312,
+        "gross": -0.18884615384614678,
+        "net": -0.6588461538461464,
+        "t_day": -0.5736326077650832,
+        "net_first_half": -0.9780624999999936,
+        "net_second_half": -0.3228289473684123,
+        "passes": false
+      },
+      "M30|big|london_ny_overlap|reversal": {
+        "trades": 312,
+        "gross": 0.18884615384614678,
+        "net": -0.2811538461538527,
+        "t_day": -0.24568837066668664,
+        "net_first_half": 0.03806249999999434,
+        "net_second_half": -0.6171710526315867,
+        "passes": false
+      },
+      "M30|big|new_york|trend": {
+        "trades": 170,
+        "gross": 0.3734705882353169,
+        "net": -0.0965294117646822,
+        "t_day": -0.07429101558038553,
+        "net_first_half": 1.8247311827957082,
+        "net_second_half": -2.4170129870129458,
+        "passes": false
+      },
+      "M30|big|new_york|reversal": {
+        "trades": 170,
+        "gross": -0.3734705882353169,
+        "net": -0.8434705882353161,
+        "t_day": -0.6505659627750529,
+        "net_first_half": -2.7647311827957064,
+        "net_second_half": 1.477012987012947,
+        "passes": false
+      },
+      "M30|big|off_hours|trend": {
+        "trades": 117,
+        "gross": 0.8576923076923575,
+        "net": 0.38769230769235835,
+        "t_day": 0.2833111954119767,
+        "net_first_half": 1.3965000000000884,
+        "net_second_half": -0.6742105263157792,
+        "passes": false
+      },
+      "M30|big|off_hours|reversal": {
+        "trades": 117,
+        "gross": -0.8576923076923575,
+        "net": -1.3276923076923564,
+        "t_day": -0.964290082588185,
+        "net_first_half": -2.336500000000086,
+        "net_second_half": -0.2657894736842206,
+        "passes": false
+      }
+    },
+    "passed": []
+  },
+  "notes": ""
+}

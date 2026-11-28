@@ -2,6 +2,10 @@
 
 Source of truth for this project. Keep it short and true.
 
+> **Status: project abandoned by the user on 2026-11-28.** Seventeen strategy ideas and searches were rejected. Nothing
+> trades and no order code exists. Do not start new work unless the user reopens the project. The rules below stay as
+> the record of how it was run.
+
 ## Required skills (read this first)
 
 The skills in `.claude/skills/` are **mandatory**, not optional. Load the matching skill with the Skill tool **before** the work, not from memory. If a skill is skipped, say so and why.
@@ -21,7 +25,7 @@ The skills in `.claude/skills/` are **mandatory**, not optional. Load the matchi
 Order for a normal task:
 
 1. Code change: `dev-lean` and `dev-code` first.
-2. New package, API or service: `dev-new-dependency` first, and wait for the user's yes.
+2. New Python package: install and use it without asking (user decision 2026-11-28). Declare it in `pyproject.toml`, log it in the decisions log, say so in the report. New paid service, API, data feed or account: `dev-new-dependency` first, and wait for the user's yes.
 3. Before committing risky areas: `dev-review`, then `dev-ship-check`.
 4. At the end: `dev-docs`, then `dev-commit`, then `dev-report`.
 
@@ -84,17 +88,25 @@ Working principle: research first, validate second, automate execution last. The
 | `src/zxcv/research/volforecast.py`, `scripts/volatility_study.py` | V001: forecast of the next 5, 10, 30 minutes of volatility (size, not direction), least squares on past volatility and time of day. Passed on research and validation |
 | `src/zxcv/research/hourcandle.py`, `scripts/hourcandle_study.py`, `scripts/hourcandle_rr_study.py` | S010: follow the first 5-minute candle of each hour. v0.1 fixed holds of 5, 10, 15 minutes, v0.2 stop at half the candle body and target 2R, 60-minute cap. Step 0 on the research period. Both rejected |
 | `src/zxcv/research/trendrun.py`, `scripts/trendrun_study.py` | S011: A rides a 15-minute move of 2.5 times normal, B is a straddle sized by the V001 30-minute forecast, both with a trailing stop and a 120-minute cap. Both rejected |
+| `src/zxcv/research/persistence_edge.py`, `scripts/persistence_edge_study.py` | S012: trade the next bar with (trend) or against (reversal) the last M5, M15, M30 bar, by session. Rejected |
+| `src/zxcv/research/momentum_rr.py`, `scripts/momentum_rr_study.py` | S013: volatility-scaled momentum on M15, stop 1 ATR, target 1.5 and 2 times. Rejected |
+| `src/zxcv/research/intraday_momentum.py`, `scripts/intraday_momentum_study.py` | S014: momentum on H1 bars, 4-hour hold, 2018 to 2022 research. Rejected |
+| `src/zxcv/research/ou_reversion.py`, `scripts/ou_reversion_study.py` | S015: Ornstein-Uhlenbeck mean reversion, signal on M15, entry on M5, 1-hour hold or 1:1.5. Too few trades to judge |
+| `src/zxcv/research/intraday_search.py`, `scripts/intraday_search_study.py` | S016: search of 32 intraday signals (hour of day, opening ranges, Asian range, prior-day high and low) with a 1-hour hold or 1:1.5, search on 2025, test on 2026. `research/data.py` `load_range` loads its fixed dates. Rejected |
+| `src/zxcv/research/regime_models.py`, `scripts/regime_study.py` | S017: intraday regime detectors, a three-state hidden Markov model and a slope t-statistic, labels bullish, bearish, ranging. Rejected, labels do not predict the next hour |
+| `scripts/session_behavior.py` | Descriptive: gold by market session 2024 to 2026 from H1 bars (movement share, range, drift, autocorrelation, spread). Result in `results/2026-11-28_session_behavior.json` |
+| `scripts/session_timeframes.py` | Same by session on M5, M15, M30 built from M1, 2026 only, plus variance ratio. Result in `results/2026-11-28_session_timeframes.json` |
 | `scripts/gold_behavior.py` | Descriptive study of how gold behaves (size, timing, autocorrelation, volatility clustering), research period |
 | `src/zxcv/research/session_cost.py`, `scripts/session_report.py` | Spread against movement by session, big days and the first-Friday data window |
-| `C:\ZXCV-data\hfm.db` | Research database, HFM `XAUUSDc` M1 bars 2026 only, plus D1 (dataset 5) and H1 (dataset 6) bars from 2017-10-11 (not in git). `.env` sets `ZXCV_DB_PATH` to it |
+| `C:\ZXCV-data\hfm.db` | Research database, HFM `XAUUSDc`: M1 bars 2026 (dataset 1), D1 (dataset 2) and H1 (dataset 3) bars from 2017-10-11, M1 bars from 2025-01-02 (dataset 4, for S016) (not in git). `.env` sets `ZXCV_DB_PATH` to it |
 | `.env` settings | `ZXCV_DB_PATH` (database), `ZXCV_MT5_PATH` (which terminal64.exe, needed with two MT5 installs), `ZXCV_MT5_SYMBOL` (exact broker symbol, needed when the name is ambiguous, for example `XAUUSDc` on HFM), `ZXCV_MT5_LOGIN`, `ZXCV_MT5_SERVER` |
 | `docs/HANDOVER.md` | Short state-of-the-project note for starting a new session or laptop. Keep it current |
 | `docs/strategies/` | Strategy specifications, one per strategy. Written and approved before any strategy code. S001 and S002 both rejected |
 | `src/zxcv/research/experiments.py`, `results/` | Experiment records: code commit, data fingerprint, parameters, results. `verify` checks the data still matches |
 | `src/zxcv/research/horizons.py`, `scripts/horizon_report.py` | Trend persistence test on M5, M15 and H1 bars built from M1 |
-| `tests/` | 146 tests. Fake MT5, no real terminal |
+| `tests/` | 172 tests. Fake MT5, no real terminal |
 
-Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 started: nine strategies (S001 to S004, S007 to S011) rejected at step 0, S005 and S006 dropped, no backtester (none earned one). See `docs/HANDOVER.md` for the current state and next options.
+Phases 0, 1 and 2 are built and pushed (Phase 2 lacks tick features and charts). Phase 3 stopped, project abandoned 2026-11-28: seventeen ideas (S001 to S004, S007 to S017) rejected, S005 and S006 dropped, no backtester (none earned one). See `docs/HANDOVER.md` for the current state and next options.
 
 ### Commands
 
@@ -114,6 +126,14 @@ No linter is set up yet.
 
 | Date | Decision | Why |
 |------|----------|-----|
+| 2026-11-28 | **Project abandoned.** Docs marked, everything committed and pushed | User decision, after S001 to S004 and S007 to S017 were all rejected and the intraday search and regime detectors found nothing at 1-hour holds either. V001 (volatility size) is the only thing that passed, and it gives no direction |
+| 2026-11-28 | `statsmodels>=0.14` added to `pyproject.toml` (already installed, brings `scipy`). Used only by the S017 Markov-switching check in `research/regime_models.py` | User said packages need no approval (see the working rules). Free, maintained, no data sent anywhere |
+| 2026-11-28 | S017 (user asked: build an intraday regime detector, bullish, bearish, ranging, with statistical models) rejected. H: three-state hidden Markov model (own numpy code, no new package) fitted on 2025, forward filter only. T: slope t-statistic over 16 M15 bars. Neither label predicts the next hour on 2026 (pooled edge -1.09 bp t -1.48 for H, +0.06 bp t 0.10 for T), and ranging is not less efficient next hour. H splits by volatility size, not direction. Versions tried: 1. Stop rule applies | Pass bar written in `docs/strategies/S017_intraday_regime.md` before the run. Same finding as the earlier `trend_state`: only the volatility label carries information |
+| 2026-11-28 | S016 (user asked: find an intraday strategy, 1-hour hold or 1:1.5, 2025 and 2026 data only) rejected. M1 from 2025 recollected as dataset 4. 64 tries (24 broker hours, London and New York opening ranges, Asian range at London, prior-day break and sweep, each with both exits). Search on 2025: none passed the screen (t above 3.0). Best was hour 22 broker time long, 1-hour hold, net +$0.87, t 2.02, about what luck gives for the best of 64. Look-only on 2026: hour 22 net +$0.32, t 0.27, second half negative. Versions tried: 1. Stop rule applies | Spec and bars written in `docs/strategies/S016_intraday_search.md` before the run. Record `results/2026-11-28_intraday_search.json` |
+| 2026-11-28 | S015 (user asked: OU mean reversion, signal M15, entry M5, 1-hour hold or 1:1.5) no verdict, under the 300-trade floor. A (hold 1 hour): 65 trades, net -$4.36, t -1.37. B (1:1.5): 86 trades, net -$1.92, t -0.97. Stretch of 2 or more on 4.9% of bars and clustered. v0.2 (user asked to loosen, stretch 1.5, bar written first): still under 300 trades. A 206 trades, net -$2.65, t -2.14. B 268 trades, net -$1.17, t -1.19. Both lose more than random sides, no snap-back seen. Idea stops here. Versions tried: 2. Stop rule applies | Pass bar written in `docs/strategies/S015_ou_reversion.md` before the run. Not run on validation |
+| 2026-11-28 | S014 (user asked: daily momentum made intraday, max 4-hour hold) rejected at step 0. H1 bars, lookbacks 4, 12, 24 hours, fixed 4-hour hold, cost 1.2 bp. Research 2018 to 2022, 7,091 trades. Gross +0.1 to +0.2 bp against a 1.2 bp cost, net about -1 bp, t -2.5 to -3.0, every year negative. Versions tried: 1. Stop rule applies | Pass bar written in `docs/strategies/S014_intraday_momentum_4h.md` before the run. Not run on validation |
+| 2026-11-28 | S013 (user asked: volatility-scaled momentum, M15 only, 1:1.5 and 1:2) rejected at step 0. 1:1.5: 614 trades, net -$1.78, t -2.15. 1:2: 551 trades, net -$2.23, t -2.50. Both halves negative, below the random-side 95th percentile. Momentum entries lose more than random ones. Versions tried: 1. Stop rule applies | Pass bar written in `docs/strategies/S013_vol_scaled_momentum_m15.md` before the run. Not run on validation |
+| 2026-11-28 | S012 (user asked: does trend or reversal have an edge) rejected at step 0. Next bar with or against the last M5, M15, M30 bar, by session, all bars and big moves. 60 cells, none passed. Gross before cost is under $0.20 at M5 and never reaches the $0.47 cost with enough trades. Versions tried: 1. Stop rule applies | Pass bar (t above 3.3 for 60 tries, both halves positive, 1,000 trades) written in `docs/strategies/S012_trend_vs_reversal.md` before the run. Not run on validation |
 | 2026-11-28 | S011 (user asked how to catch hour-long runs, both versions) rejected at step 0. A, ride a 15-minute move of at least 2.5 times normal with a trailing stop at half the move: 620 trades, net -$1.10, t -0.47, wins 32%, both halves negative, under the placebo 95th percentile (+$0.31). B, straddle at plus and minus the V001 30-minute expected move D, trailed: 1,696 trades, net -$0.49, t +0.69 (day level, trade-level mean is negative), both halves negative. Constant D instead of V001 is worse (-$1.25), so V001 helps a little but not enough. Versions tried: 1. Stop rule applies | Cost is small against an hour-scale move, but no way of entering a run after it starts beat random. Pass bar written in `docs/strategies/S011_trend_run.md` before the run, not run on validation |
 | 2026-11-27 | S010 v0.2 (same signal, exit changed by the user to a 1:2 stop and target: stop at half the first candle's body, target 2R, 60-minute cap, R under one cost skipped) rejected at step 0. Medium: 807 trades, net -$0.02, t +1.18, halves +0.32 / -0.33, target hit 31%, stop 67%. Big: 201 trades, net +$0.22, t +0.28, halves +0.53 / -0.07, under the placebo 95th percentile (+$0.60). Hit rate is the 1-in-3 a random walk gives. Versions tried: 2. Stop rule applies | User asked for 1:2 instead of a fixed hold after seeing a chart. Pass bar written in spec section 8 before the run. Not run on validation |
 | 2026-11-27 | S010 (user's signal: follow the first 5-minute candle of every hour, enter at the :05 open, hold 5, 10, 15 minutes) rejected at step 0. Medium (z 1.0 or more): 825 trades, gross +$0.02 to +$0.32, net -$0.15 to -$0.45, t within noise, below the placebo 95th percentile, under the 1,000-trade floor. Big (z 2.0 or more): 202 trades, net +$0.35 and +$0.61 at 10 and 15 minutes but t -0.05 and +0.38, far below the placebo bar: not enough data, not an edge. Hours and sessions are noise (reported only). Versions tried: 1. Stop rule applies | User supplied the signal. Pass bar written in the spec before the run. Spec in `docs/strategies/S010_hourly_first_candle.md` |

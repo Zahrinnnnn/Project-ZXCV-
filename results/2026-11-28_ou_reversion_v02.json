@@ -1,0 +1,109 @@
+{
+  "name": "ou_reversion_v02",
+  "run_at_utc": "2026-11-28T01:41:08+00:00",
+  "code": {
+    "commit": "edebb27c89b2cbe05feb827b80405f24e28b7d40",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {
+    "m1": {
+      "sha256": "06298442d76fe70a07d11997a889925406c01a9c3fdcae98adb84b9a2750b223",
+      "rows": 173690,
+      "first": "2026-01-01T13:28:00+00:00",
+      "last": "2026-06-30T23:59:00+00:00"
+    }
+  },
+  "params": {
+    "cost": 0.47,
+    "seeds": 200,
+    "spec": "S015 v0.2",
+    "z_min": 1.5,
+    "t_bar": 2.5
+  },
+  "results": {
+    "A hold 1 hour": {
+      "trades": 206,
+      "gross": -2.181456310679603,
+      "net": -2.651456310679603,
+      "t_day": -2.1370801209607855,
+      "net_first_half": -2.2465909090908895,
+      "net_second_half": -2.953389830508475,
+      "win_rate": 0.46116504854368934,
+      "exits": {
+        "time": 0.9611650485436893,
+        "gap": 0.038834951456310676
+      },
+      "random_mean": -0.41527524271844657,
+      "random_p95": 1.5659271844659959,
+      "passes": false,
+      "per_session": {
+        "london": {
+          "trades": 30,
+          "gross": 0.9299999999999575
+        },
+        "london_ny_overlap": {
+          "trades": 59,
+          "gross": -4.144745762711856
+        },
+        "new_york": {
+          "trades": 60,
+          "gross": -1.3054999999999686
+        },
+        "off_hours": {
+          "trades": 17,
+          "gross": -2.277647058823491
+        },
+        "tokyo": {
+          "trades": 40,
+          "gross": -2.8922500000000015
+        }
+      }
+    },
+    "B stop 1 ATR, target 1.5 ATR, 1 hour cap": {
+      "trades": 268,
+      "gross": -0.6959169776119379,
+      "net": -1.1659169776119376,
+      "t_day": -1.19093680447268,
+      "net_first_half": -2.0153978260869203,
+      "net_second_half": -0.5274183006536174,
+      "win_rate": 0.4216417910447761,
+      "exits": {
+        "stop": 0.4552238805970149,
+        "time": 0.30223880597014924,
+        "target": 0.22388059701492538,
+        "gap": 0.018656716417910446
+      },
+      "random_mean": -0.14521380879096119,
+      "random_p95": 1.126398869907278,
+      "passes": false,
+      "per_session": {
+        "london": {
+          "trades": 40,
+          "gross": 1.043306249999978
+        },
+        "london_ny_overlap": {
+          "trades": 81,
+          "gross": -2.799966049382745
+        },
+        "new_york": {
+          "trades": 74,
+          "gross": 0.020385135135201553
+        },
+        "off_hours": {
+          "trades": 22,
+          "gross": -1.8226931818181706
+        },
+        "tokyo": {
+          "trades": 51,
+          "gross": 0.7284313725489946
+        }
+      }
+    }
+  },
+  "notes": ""
+}
