@@ -425,6 +425,33 @@ baseline strategy. - Out-of-sample and walk-forward reports.
 costs, sample size, drawdown, uncertainty, and limitations. Passing is
 not guaranteed.
 
+**Result, second laptop setup and cost checks 2026-11-28.** The HFM database was rebuilt on a new
+machine (M1 321,854 bars from 2026-01-01, D1 and H1 from 2017). V001 was rerun there and
+reproduces: research R-squared 0.366, 0.446, 0.478 and validation 0.376, 0.464, 0.517 at 5, 10 and
+30 minutes (old record 0.367, 0.449, 0.487). Row counts differ by about 10 bars, so recollected data
+is not byte-identical, and old record fingerprints will not match. Three cost checks:
+
+- **Commission and swap are 0** (`scripts/fill_check.py`): all 2,320 deals in XAUUSDc from
+  2026-09-07 to 2026-11-26 show 0 commission, 0 swap and 0 fee. Confirms the user's statement for
+  this period. Swap was not tested on multi-day holds beyond what these deals contain.
+- **Slippage** (same script, 1,148 market entries and 798 market exits, measured against the order's
+  `price_current`, which equals the tick quote at the request for 91 of 91 deals still inside the
+  tick history): entries median 0 points, mean 2.6, p90 9, p99 35, max 99. Exits median 0, mean 3.6,
+  p90 15, p99 30. 72% fill exactly at the quote and none better. The model (5 in, 8 out) is above
+  the measured means and about at the p90. Not measurable: 184 stops and 102 targets (the close
+  order stores the fill price as its own price and no level), 14 margin stop-outs, 68 pending
+  orders. Stops are where slippage is usually largest, so 8 out may be low for stops. The older
+  claim "stops and targets filled at the level" cannot be shown from this history. HFM keeps ticks
+  for about two weeks only.
+- **Spread 2020 to 2026** (`scripts/spread_history.py`, H1 and M1 bar spread, median points): 17 in
+  2021, 19 in 2023 Q1, 25 in 2023 Q2 to Q4, 27 to 29 in 2024, 27 to 33 in 2025, 34 from 2026 Q1.
+  M1 in 2026 is 34 every month with p99 41 to 54 (max 65). It moves in steps, so it looks like a
+  broker-set value, not a live market quote. In dollars the spread doubled since 2020 ($0.17 to
+  $0.34), but gold tripled in price, so in basis points of price it fell (0.96 in 2020, 1.29 in 2023,
+  0.77 in 2026). Against the typical H1 range it fell from 3.6% to 7.5% (2020 to 2023) down to 2.0%
+  in 2026, because dollar volatility rose faster. The August 2026 median of 8 points mentioned in
+  the handover is not in this data (August 2026 M1 median is 34).
+
 ### Phase 4: Risk and simulation
 
 Deliverables: - Central risk engine. - Position sizing based on broker

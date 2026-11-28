@@ -1,0 +1,63 @@
+{
+  "name": "fill_check",
+  "run_at_utc": "2026-11-28T00:30:58+00:00",
+  "code": {
+    "commit": "38332023a6574a5ba753649e2a403bfdffcdabad",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "data": {},
+  "params": {
+    "symbol": "XAUUSDc",
+    "model_in": 5,
+    "model_out": 8
+  },
+  "results": {
+    "commission_total": 0.0,
+    "swap_total": 0.0,
+    "fee_total": 0.0,
+    "non_zero_deals": {
+      "commission": 0,
+      "swap": 0,
+      "fee": 0
+    },
+    "no_order": 0,
+    "pending_skipped": 68,
+    "stop_target_stopout_skipped": {
+      "4": 184,
+      "5": 102,
+      "6": 14
+    },
+    "tick_cross_check": [
+      91,
+      91
+    ],
+    "slippage_points": {
+      "in market": {
+        "n": 1148,
+        "median": 0.0,
+        "mean": 2.6306620209061053,
+        "p90": 8.999999999950887,
+        "p99": 35.00000000003638,
+        "max": 98.99999999997817,
+        "share_zero": 0.7186411149825784,
+        "share_better": 0.0
+      },
+      "out market": {
+        "n": 798,
+        "median": 0.0,
+        "mean": 3.5889724310818383,
+        "p90": 15.00000000005457,
+        "p99": 30.00000000001819,
+        "max": 57.999999999992724,
+        "share_zero": 0.7180451127819549,
+        "share_better": 0.0
+      }
+    }
+  },
+  "notes": ""
+}

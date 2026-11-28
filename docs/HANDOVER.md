@@ -1,5 +1,7 @@
 # Handover: Project ZXCV (2026-11-28)
 
+Second laptop (2026-11-28): set up with the HFM terminal and `C:\ZXCV-data\hfm.db` (M1 dataset 1, D1 dataset 2, H1 dataset 3). The old JustMarkets database was deleted. V001 reproduces here. Ticks are not collected on this laptop.
+
 Read this first in a new Claude Code session, then `.claude/CLAUDE.md` (project rules, mandatory skills, decisions log with every result) and `docs/ROADMAP.md` (phase status). This file is the short version.
 
 ## One-paragraph state
@@ -73,8 +75,8 @@ Project ZXCV is a research system for systematic XAUUSD (gold) trading through M
 
 ## Open items
 
-- Commission and swap are stated as 0 by the user (not checked against HFM's terms). Swap matters for any multi-day hold.
-- Slippage for a live account is unknown. The model uses 5 points in and 8 out, from 97 real market deals.
+- Commission and swap: 0 in all 2,320 deals of the account history (checked 2026-11-28, `scripts/fill_check.py`), and the user confirmed 0. HFM's written terms are still not checked. Swap on holds longer than the history covers is untested.
+- Slippage measured on 1,148 entries and 798 exits (2026-11-28): mean 2.6 in and 3.6 out, p90 9 and 15. The model (5 in, 8 out) holds for market orders. Stop and target fills cannot be measured from history, so slippage on stops is unknown.
 - Whether HFM allows or reprices scalping. The user must read the terms.
 - Real balance is about 0.64 USC. `trade_tick_value` read 0.0 once. Check before Phase 4 sizing. The terminal reported `trade_allowed: false`.
 - Ticks (dataset 4): 3,769,939 ticks, 2026-11-16 to 2026-11-27, inside the validation period, too few for research. Collect more if wanted: `python scripts/collect_history.py --bars 0 --tick-hours 336`.
@@ -86,7 +88,7 @@ Project ZXCV is a research system for systematic XAUUSD (gold) trading through M
 
 All scalping and short-hold ideas are rejected, so the stop rule applies. Options, roughly by value:
 
-1. **Check the broker side.** A lower-spread or raw/ECN account could change the economics more than any strategy. August 2026 once showed a median spread of 8 points, cause unknown. Note even at zero cost the intraday ideas here are about break-even, so this helps only a strategy that already has a small edge.
+1. **Check the broker side.** A lower-spread or raw/ECN account could change the economics more than any strategy. The bar spread is a stepped broker value, flat at 34 points all of 2026. The 8 points once seen for August 2026 is not in this laptop's data. Note even at zero cost the intraday ideas here are about break-even, so this helps only a strategy that already has a small edge.
 2. **S008 daily momentum, 60-day, one validation look** as an explicit exception to "validation only after a pass". It was the closest idea. Needs the user's decision. Check swap for multi-day holds first.
 3. **Restore more history or run a forward test** on new data after 2026-12-31 (Phase 5 demo work).
 4. **Hours-scale studies** (time-of-day drift, session opens) were never built. They need a new spec with a bar first.
